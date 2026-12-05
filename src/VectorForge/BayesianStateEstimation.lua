@@ -284,7 +284,7 @@ function Filter:Update(Observation)
     if self.AdaptiveNoise then
         MeasurementNoise = ApplyAdaptiveScale(MeasurementNoise, self.AdaptiveNoise.Scale)
     end
-    local Residual = self.ResidualFunction(CopyVector(Observation), PredictedObservation)
+    local Residual = self.MeasurementResidualFunction(CopyVector(Observation), PredictedObservation)
     ValidateVector(Residual, self.MeasurementDimension, "Residual")
     local HP = LinearAlgebra.Multiply(H, self.Covariance)
     local InnovationCovariance = LinearAlgebra.Symmetrize(LinearAlgebra.Add(

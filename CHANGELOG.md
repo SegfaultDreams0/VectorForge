@@ -18,6 +18,10 @@ Changes currently under development and not yet associated with a published vers
 - Module validation now runs in CI on pushes to `main` and on pull requests.
 - Added a core regression runner (`tools/regression_bundle.py` with `tests/core_regressions.luau`) that loads the core modules outside Studio.
 
+### Fixed
+
+- EKF update now uses the measurement residual callback for the innovation instead of the generic residual callback.
+
 ### Added
 
 #### Core Modules

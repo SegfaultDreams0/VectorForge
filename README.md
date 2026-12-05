@@ -71,208 +71,157 @@ lists the operations, parameters, and return values.
 
 ## Core Modules
 
-VectorForge currently explores eight mathematical domains.
+| Module | What it does |
+|---|---|
+| `LieGroupKinematics` | Quaternions, SO(3)/SE(3) poses, exp/log maps, slerp |
+| `SpectralLinearAlgebra` | Dense and sparse linear algebra: LU, QR, Cholesky, SVD, eigen, iterative solvers |
+| `BayesianStateEstimation` | EKF and UKF state estimation with measurement gating |
+| `DifferentialPathGeometry` | Hermite, Bezier, Catmull-Rom, and B-spline curves with arc-length tools |
+| `AutomaticDifferentiation` | Forward-mode dual numbers; derivatives, gradients, Jacobians, Hessians |
+| `RigidBodyDynamics` | Rigid bodies with forces, torques, impulses, and quaternion orientation |
+| `NumericalOptimization` | Gradient descent, Newton, BFGS, and Levenberg-Marquardt minimizers |
+| `TrajectoryPlanning` | Quintic, trapezoidal, and S-curve motion profiles; path time parameterization |
 
-| Module | Mathematical Domain | Main Focus |
-|---|---|---|
-| `LieGroupKinematics` | Lie Theory | Rotations and rigid transformations |
-| `SpectralLinearAlgebra` | Linear Algebra | Matrix operations and numerical solvers |
-| `BayesianStateEstimation` | Probability | State estimation and uncertainty |
-| `DifferentialPathGeometry` | Differential Geometry | Curves, curvature, and path analysis |
-| `AutomaticDifferentiation` | Numerical Calculus | Derivative propagation |
-| `RigidBodyDynamics` | Classical Mechanics | Forces, torques, and rigid-body motion |
-| `NumericalOptimization` | Optimization | Numerical minimization |
-| `TrajectoryPlanning` | Motion Planning | Trajectory construction and evaluation |
+Most modules stand alone. The exceptions are `BayesianStateEstimation` and `NumericalOptimization`, which
+build on `SpectralLinearAlgebra` and `AutomaticDifferentiation`, and `RigidBodyDynamics`, which uses
+`SpectralLinearAlgebra` for inertia solves and `LieGroupKinematics` for orientation. Copy those dependencies
+along when installing a single module by hand; the Rojo project already maps everything.
 
-### 1. LieGroupKinematics
+### LieGroupKinematics
 
-**Lie Groups · Rotation Theory · Rigid-Body Kinematics**
+Rotations are unit quaternions stored as plain `{W, X, Y, Z}` tables. A pose pairs a rotation with a
+translation, and the module covers the usual SO(3) and SE(3) work: composition, inverse, point and vector
+transforms, exp/log maps between twists and poses, slerp, and conversion to and from `CFrame`.
 
-Mathematical representations for rotations and rigid transformations in three-dimensional space.
+```lua
+local Lie = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("LieGroupKinematics"))
 
-Concepts explored:
+local Turn = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
+local Pose = Lie.Pose.New(Turn, Vector3.new(2, 0, 0))
+local Point = Lie.Pose.TransformPoint(Pose, Vector3.new(1, 0, 0))
+-- Point is (2, 1, 0): rotated a quarter turn about Z, then translated
+```
 
-- Quaternion algebra.
-- SO(3) rotation operations.
-- SE(3) rigid-body transformations.
-- Exponential and logarithmic maps.
-- Spherical Linear Interpolation (SLERP).
-- Pose composition and inversion.
-- Twist representations.
+### SpectralLinearAlgebra
 
-**Possible applications**
+Matrices are arrays of row arrays, vectors are flat arrays. `Solve` runs an LU factorization with partial
+pivoting and returns `nil` plus a message for a singular matrix instead of throwing, which makes it easy to
+branch on failure. The module also has QR, Cholesky, SVD with a rank cutoff shared by `Rank`, symmetric eigen
+decomposition, conjugate gradient variants, least squares, and a sparse matrix type.
 
-- Procedural animation.
-- Smooth camera orientation.
-- Robotics-inspired movement.
-- Three-dimensional pose interpolation.
-- Spatial simulation.
+```lua
+local LinearAlgebra = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("SpectralLinearAlgebra"))
 
-### 2. SpectralLinearAlgebra
+local Solution = LinearAlgebra.Solve({{2, 1}, {1, 3}}, {5, 10})
+-- Solution is {1, 3}
+```
 
-**Numerical Linear Algebra · Matrix Computation**
+### BayesianStateEstimation
 
-Numerical methods for manipulating matrices, solving linear systems, and performing mathematical
-decompositions.
+Two filters share one configuration shape: `new` builds an extended Kalman filter and `UKF.new` an unscented
+one. You supply transition and measurement callbacks plus noise covariances; Jacobians come from finite
+differences by default, or from `AutomaticDifferentiation` with `JacobianMethod = "automatic"`. Updates are
+gated, so a wild observation is rejected instead of dragging the estimate with it, and `FuseEstimates`
+combines independent estimates.
 
-Concepts explored:
+```lua
+local Bayesian = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("BayesianStateEstimation"))
 
-- Matrix multiplication and transposition.
-- LU decomposition.
-- Determinant computation.
-- Cholesky decomposition.
-- Householder QR decomposition.
-- Symmetric eigenvalue approximation.
-- Conjugate Gradient methods.
-- Least-squares estimation.
-- Linear-system solving.
+local Filter = Bayesian.new({
+    InitialState = {0},
+    InitialCovariance = {{1}},
+    Transition = function(State) return {State[1]} end,
+    Measurement = function(State) return {State[1]} end,
+    MeasurementNoise = {{0.01}},
+})
+Filter:Update({10})
+local Estimate = Filter:GetEstimate()
+-- Estimate.State[1] is close to 10; the measurement pulled it there
+```
 
-**Possible applications**
+### DifferentialPathGeometry
 
-- Numerical simulation.
-- Polynomial regression.
-- Parameter estimation.
-- Mathematical optimization.
-- Computational modeling.
+`Curve.new` builds a piecewise Hermite curve from points, deriving tangents by finite differences when you do
+not supply them. On top of evaluation and derivatives it provides curvature, torsion, arc length by numerical
+integration, arc-length sampling, parallel-transport frames (which avoid the flips Frenet frames make at
+inflection points), and closest-point lookup. `Bezier`, `CatmullRom`, and `BSpline` constructors build the
+same curve interface from control points.
 
-### 3. BayesianStateEstimation
+```lua
+local PathGeometry = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("DifferentialPathGeometry"))
 
-**Bayesian Inference · Probability · State Estimation**
+local Path = PathGeometry.new({Vector3.new(0, 0, 0), Vector3.new(1, 1, 0), Vector3.new(2, 0, 0)})
+local Length = Path:ArcLength()
+local Midpoint = Path:Evaluate(0.5)
+-- Length is a little over 2; Midpoint sits near (1, 1, 0)
+```
 
-Methods for estimating the internal state of a dynamic system when observations are incomplete or affected by
-uncertainty.
+### AutomaticDifferentiation
 
-Concepts explored:
+Forward-mode differentiation with dual numbers: each value carries its derivative through overloaded
+arithmetic, so a function written with dual-compatible operations yields exact derivatives in one pass.
+`Derivative`, `Gradient`, `Jacobian`, and `Hessian` wrap that up for scalar and vector functions. Inside a
+differentiated function, use the module's `Sin`, `Cos`, `Exp`, and friends instead of `math.*`, which would
+drop the derivative part.
 
-- Extended Kalman Filtering (EKF).
-- State-transition models.
-- Measurement models.
-- Covariance propagation.
-- Numerical Jacobian approximation.
-- Measurement correction.
-- Innovation calculation.
-- Statistical measurement gating.
+```lua
+local AD = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("AutomaticDifferentiation"))
 
-**Possible applications**
+local Slope = AD.Derivative(function(X) return X * X end, 3)
+-- Slope is 6
+```
 
-- Noisy object-position tracking.
-- Motion prediction.
-- Sensor simulation.
-- Trajectory estimation.
-- Dynamic system modeling.
+### RigidBodyDynamics
 
-### 4. DifferentialPathGeometry
+A `Body` holds mass, an inertia tensor (a `Vector3` of principal moments or a symmetric 3x3 matrix), position,
+quaternion orientation, and linear and angular velocity. `ApplyForce` at a world point also accumulates the
+resulting torque; `Step(DeltaTime)` integrates velocity and position, solves for angular acceleration through
+the world inertia, and advances orientation with a quaternion exponential increment. Gravity defaults to
+`workspace.Gravity` and can be overridden per body.
 
-**Differential Geometry · Curve Analysis**
+```lua
+local RigidBody = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("RigidBodyDynamics"))
 
-Mathematical analysis of parameterized curves and their geometric properties.
+local Body = RigidBody.new({
+    Mass = 2,
+    Position = Vector3.new(0, 10, 0),
+    Gravity = Vector3.new(0, -196.2, 0),
+})
+local State = Body:Step(1 / 60)
+-- State.Position.Y is below 10; gravity pulled the body down for one step
+```
 
-Concepts explored:
+### NumericalOptimization
 
-- Hermite curve interpolation.
-- First and higher-order derivatives.
-- Curvature and torsion.
-- Numerical arc-length integration.
-- Arc-length parameterization.
-- Frenet frames.
-- Parallel-transport frames.
-- Closest-point estimation.
-- Minimum-jerk trajectory generation.
+Four minimizers over array points: `GradientDescent`, `Newton`, `BFGS`, and `LevenbergMarquardt`. Each takes
+an objective function and returns the point plus a report table with a `Converged` flag. Gradients come from
+`AutomaticDifferentiation` unless you pass your own; when AD cannot evaluate an objective, Newton falls back
+to a finite-difference Hessian, and the line search backtracks instead of aborting when a trial point
+evaluates to NaN or infinity.
 
-**Possible applications**
+```lua
+local Optimization = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("NumericalOptimization"))
 
-- Procedural path generation.
-- Smooth NPC trajectories.
-- Camera rail systems.
-- Vehicle trajectory modeling.
-- Three-dimensional movement analysis.
+local Point, Report = Optimization.Newton(function(P)
+    return (P[1] - 1) ^ 2 + (P[2] - 2) ^ 2
+end, {0, 0})
+-- Report.Converged is true and Point is close to {1, 2}
+```
 
-### 5. AutomaticDifferentiation
+### TrajectoryPlanning
 
-**Automatic Differentiation · Numerical Calculus**
+Scalar motion profiles first: `Quintic` matches position, velocity, and acceleration at both ends,
+`Trapezoidal` and `SCurve` move a distance under velocity, acceleration, and jerk limits. `TimeParameterize`
+then assigns speeds and times to samples along an arc-length path, including the two-sample case, where the
+duration comes from the triangular or trapezoidal profile directly.
 
-Explores derivative computation by propagating derivative information through arithmetic operations and
-supported computational expressions.
+```lua
+local Trajectory = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("TrajectoryPlanning"))
 
-Concepts explored:
-
-- Forward-mode derivative propagation.
-- Computational expression evaluation.
-- Derivative tracking.
-- Sensitivity analysis.
-
-**Possible applications**
-
-- Gradient-based optimization.
-- Parameter fitting.
-- Sensitivity analysis.
-- Differentiable mathematical experiments.
-
-### 6. RigidBodyDynamics
-
-**Classical Mechanics · Physical Simulation**
-
-Explores the mathematical description of rigid-body motion under applied forces, torques, and inertial
-properties.
-
-Concepts explored:
-
-- Linear and angular motion.
-- Mass and inertia representations.
-- Force and torque relationships.
-- Rigid-body state evolution.
-- Translational and rotational dynamics.
-
-**Possible applications**
-
-- Physics experiments.
-- Mechanical system modeling.
-- Robotics-inspired simulation.
-- Motion analysis.
-
-### 7. NumericalOptimization
-
-**Numerical Optimization · Iterative Minimization**
-
-Explores numerical techniques for finding solutions that minimize objective functions under supported
-assumptions and constraints.
-
-Concepts explored:
-
-- Objective-function evaluation.
-- Iterative parameter updates.
-- Gradient-based optimization concepts.
-- Convergence criteria.
-- Numerical minimization.
-
-**Possible applications**
-
-- Parameter estimation.
-- Curve fitting.
-- Mathematical calibration.
-- Optimization experiments.
-
-### 8. TrajectoryPlanning
-
-**Motion Planning · Trajectory Generation**
-
-Focuses on constructing and evaluating paths or time-dependent motion profiles between states or spatial
-targets.
-
-Concepts explored:
-
-- Trajectory construction.
-- Motion-profile evaluation.
-- Boundary-condition handling.
-- Smooth movement planning.
-- Integration with geometric and kinematic representations.
-
-**Possible applications**
-
-- NPC movement.
-- Robotics-inspired path planning.
-- Camera and object motion.
-- Procedural animation.
+local Profile = Trajectory.Trapezoidal(10, 2, 1)
+local Position, Velocity = Profile:Evaluate(3)
+-- Position is 4 and Velocity is 2: two seconds accelerating, then cruising
+```
 
 ---
 

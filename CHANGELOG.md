@@ -14,6 +14,7 @@ Changes currently under development and not yet associated with a published vers
 - Added `tools/validate.py` module validation: counts, duplicate checks, require resolution, and an optional Luau compile pass.
 - Added StyLua and Selene configuration matching the existing code style.
 - README now documents the module layout and the validation command.
+- Formatted `default.project.json` for readability.
 
 ### Added
 

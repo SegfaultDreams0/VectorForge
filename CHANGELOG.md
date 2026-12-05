@@ -21,6 +21,7 @@ Changes currently under development and not yet associated with a published vers
 ### Fixed
 
 - EKF update now uses the measurement residual callback for the innovation instead of the generic residual callback.
+- Two-sample time parameterization now returns the triangular or trapezoidal profile duration instead of failing on zero segment speed.
 
 ### Added
 

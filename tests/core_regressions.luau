@@ -42,6 +42,40 @@ local function Run(Registry: { [string]: any })
         Check("ekf measurement residual", Accepted == true and Filter.State[1] > 9, "state=" .. tostring(Filter.State[1]))
     end)
 
+    Case("trajectory two-sample time parameterization", function()
+        local Path = {}
+        function Path:ArcLength()
+            return 10
+        end
+        function Path:ParameterAtArcLength(Distance: number)
+            return Distance / 10
+        end
+        function Path:Evaluate(Parameter: number)
+            return Vector3.new(10 * Parameter, 0, 0)
+        end
+        function Path:Derivative(_Parameter: number, _Order: number)
+            return Vector3.new(1, 0, 0)
+        end
+        local Trapezoidal = Registry.TrajectoryPlanning.TimeParameterize(Path, 2, 1, 2)
+        Check(
+            "trajectory two-sample trapezoidal duration",
+            #Trapezoidal == 2 and math.abs(Trapezoidal[2].Time - 7) < 1e-9 and Trapezoidal[1].Speed == 0 and Trapezoidal[2].Speed == 0,
+            "time=" .. tostring(Trapezoidal[2] and Trapezoidal[2].Time)
+        )
+        local Triangular = Registry.TrajectoryPlanning.TimeParameterize(Path, 10, 1, 2)
+        Check(
+            "trajectory two-sample triangular duration",
+            #Triangular == 2 and math.abs(Triangular[2].Time - 2 * math.sqrt(10)) < 1e-9,
+            "time=" .. tostring(Triangular[2] and Triangular[2].Time)
+        )
+        local Three = Registry.TrajectoryPlanning.TimeParameterize(Path, 2, 1, 3)
+        Check(
+            "trajectory three-sample behavior unchanged",
+            #Three == 3 and math.abs(Three[3].Time - 10) < 1e-9 and Three[2].Speed == 2,
+            "time=" .. tostring(Three[3] and Three[3].Time) .. " speed=" .. tostring(Three[2] and Three[2].Speed)
+        )
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

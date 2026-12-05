@@ -10,6 +10,7 @@ Changes currently under development and not yet associated with a published vers
 
 ### Repository tooling
 
+- README badges reduced to license, language, and CI status; Darija language link label corrected.
 - Extensions, examples, and repository structure sections trimmed; duplicated structure table removed; added the missing tests/README.md the README links to.
 - Core module sections condensed to short paragraphs with verified usage examples.
 - README overview and quick start rewritten in plainer language.

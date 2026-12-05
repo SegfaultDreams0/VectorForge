@@ -8,17 +8,11 @@
 
 **English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) ·
 [한국어](docs/readme/README_ko.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) ·
-[العربية](docs/readme/README_ar.md) · [MA Darija (9rombo idea)](docs/readme/README_darija.md)
+[العربية](docs/readme/README_ar.md) · [Darija](docs/readme/README_darija.md)
 
-[![Language](https://img.shields.io/badge/Language-Luau-blue?style=flat-square)](https://luau.org/)
-[![Platform](https://img.shields.io/badge/Platform-Roblox-00A2FF?style=flat-square&logo=roblox&logoColor=white)](https://www.roblox.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-![Status](https://img.shields.io/badge/Status-Experimental-orange?style=flat-square)
-![Commit
-activity](https://img.shields.io/github/commit-activity/m/SegfaultDreams0/VectorForge?style=flat-square)
-![Last commit](https://img.shields.io/github/last-commit/SegfaultDreams0/VectorForge?style=flat-square)
-![Contributors](https://img.shields.io/github/contributors/SegfaultDreams0/VectorForge?style=flat-square)
-![Closed issues](https://img.shields.io/github/issues-closed/SegfaultDreams0/VectorForge?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![Language: Luau](https://img.shields.io/badge/Language-Luau-blue?style=flat-square)](https://luau.org/)
+[![Validate modules](https://github.com/SegfaultDreams0/VectorForge/actions/workflows/validate.yml/badge.svg)](https://github.com/SegfaultDreams0/VectorForge/actions/workflows/validate.yml)
 
 </div>
 

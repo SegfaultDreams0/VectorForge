@@ -378,6 +378,22 @@ The shared utilities live in the single root folder `VectorForgeShared/`. In Rob
 | `NumericalKernels.lua` | Shared low-level numerical kernels |
 | `SimulationClock.lua` | Fixed-step simulation timing |
 
+### Module layout
+
+The Rojo project maps the whole library into `ReplicatedStorage`, matching the paths the modules require at runtime:
+
+```text
+ReplicatedStorage
+├── VectorForge            (8 core modules, from src/VectorForge)
+├── VectorForgeShared      (7 shared modules)
+└── VectorForgeDomains     (330 domain modules)
+    ├── ComputationalGeometry
+    ├── ContinuumMechanics
+    └── ... (15 domains, each with analysis/, models/, and solvers/)
+```
+
+Domain modules load shared helpers from `VectorForgeShared`, core modules from `VectorForge`, and sibling domain modules through `VectorForgeDomains/<Domain>`.
+
 ### Integration with the Core Modules
 
 The extension modules are kept separate from `src/VectorForge/`. Their `VectorForgeShared/CoreRegistry.lua` provides a dependency-injection mechanism so a bootstrap script can register the actual Core Module instances.
@@ -623,6 +639,14 @@ The suite provides an initial regression-testing foundation. It does not constit
 See [tests/README.md](tests/README.md).
 
 The module tree itself is checked by `tools/validate.py`, which counts the modules, rejects duplicate names and duplicate bodies, resolves require chains against the Rojo project tree, and can run a Luau compile pass over every module.
+
+### Validation
+
+```bash
+python tools/validate.py --luau-compile /path/to/luau-compile
+```
+
+The script reports the module count per area (345 in total), duplicate names, duplicate normalized bodies, unresolved require chains, and compile results. It exits non-zero when any check fails. The compile pass is optional; without `--luau-compile` the structural checks still run.
 
 ## Performance Considerations
 

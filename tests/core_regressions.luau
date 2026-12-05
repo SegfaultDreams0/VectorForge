@@ -95,6 +95,33 @@ local function Run(Registry: { [string]: any })
         )
     end)
 
+    Case("newton finite-difference hessian", function()
+        local Objective = function(Point: { number })
+            local X, Y = Point[1], Point[2]
+            local Branch = X > 0 and (X - 1) ^ 2 or (X - 1) ^ 2
+            return Branch + (Y - 2) ^ 2
+        end
+        local Point, Report = Registry.NumericalOptimization.Newton(Objective, {0.5, 0}, {
+            Gradient = function(P: { number })
+                return {2 * (P[1] - 1), 2 * (P[2] - 2)}
+            end,
+        })
+        Check(
+            "newton finite-difference hessian converges",
+            Report.Converged == true and math.abs(Point[1] - 1) < 1e-6 and math.abs(Point[2] - 2) < 1e-6,
+            "point=" .. tostring(Point[1]) .. "," .. tostring(Point[2]) .. " converged=" .. tostring(Report.Converged)
+        )
+        local Rosenbrock = function(P: { number })
+            return (1 - P[1]) ^ 2 + 100 * (P[2] - P[1] ^ 2) ^ 2
+        end
+        local RPoint, RReport = Registry.NumericalOptimization.Newton(Rosenbrock, {-1, 1})
+        Check(
+            "newton rosenbrock still converges",
+            RReport.Converged == true and math.abs(RPoint[1] - 1) < 1e-4 and math.abs(RPoint[2] - 1) < 1e-4,
+            "point=" .. tostring(RPoint[1]) .. "," .. tostring(RPoint[2]) .. " converged=" .. tostring(RReport.Converged)
+        )
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

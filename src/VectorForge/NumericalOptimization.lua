@@ -70,6 +70,36 @@ local function Gradient(Function, Point, Options)
     return FiniteDifferenceGradient(Function, Point, Options and Options.DifferenceStep), Evaluate(Function, Point), "finite-difference"
 end
 
+local function FiniteDifferenceHessian(Function, Point, Options)
+    local Dimension = #Point
+    local Result = LinearAlgebra.Zeros(Dimension, Dimension)
+    local Step = Options and Options.HessianStep or 1e-5
+    for Column = 1, Dimension do
+        local Delta = Step * math.max(1, math.abs(Point[Column]))
+        local Positive = table.clone(Point)
+        local Negative = table.clone(Point)
+        Positive[Column] += Delta
+        Negative[Column] -= Delta
+        local PositiveGradient = Gradient(Function, Positive, Options)
+        local NegativeGradient = Gradient(Function, Negative, Options)
+        for Row = 1, Dimension do
+            Result[Row][Column] = (PositiveGradient[Row] - NegativeGradient[Row]) / (2 * Delta)
+        end
+    end
+    return LinearAlgebra.Symmetrize(Result)
+end
+
+local function Hessian(Function, Point, Options)
+    if Options and Options.Hessian then
+        return Options.Hessian(table.clone(Point))
+    end
+    local Success, Result = pcall(AutomaticDifferentiation.Hessian, Function, Point, Options and Options.HessianStep)
+    if Success then
+        return Result
+    end
+    return FiniteDifferenceHessian(Function, Point, Options)
+end
+
 local function Jacobian(ResidualFunction, Point, Step)
     local Base = ResidualFunction(table.clone(Point))
     assert(type(Base) == "table" and #Base > 0, "Residual function must return a non-empty array")
@@ -158,7 +188,7 @@ local function Newton(Function, InitialPoint, Options)
         if GradientNorm <= Tolerance then
             return Point, {Converged = true, Iterations = Iteration - 1, Value = Value, GradientNorm = GradientNorm, History = History}
         end
-        local H = Settings.Hessian and Settings.Hessian(table.clone(Point)) or AutomaticDifferentiation.Hessian(Function, Point, Settings.HessianStep)
+        local H = Hessian(Function, Point, Settings)
         local Direction, Failure = LinearAlgebra.Solve(H, Scale(G, -1), Settings.LinearTolerance)
         if not Direction then
             return Point, {Converged = false, Iterations = Iteration - 1, Value = Value, GradientNorm = GradientNorm, Reason = Failure or "Hessian solve failed", History = History}
@@ -285,6 +315,7 @@ end
 
 NumericalOptimization.Gradient = Gradient
 NumericalOptimization.FiniteDifferenceGradient = FiniteDifferenceGradient
+NumericalOptimization.FiniteDifferenceHessian = FiniteDifferenceHessian
 NumericalOptimization.Jacobian = Jacobian
 NumericalOptimization.GradientDescent = GradientDescent
 NumericalOptimization.Newton = Newton

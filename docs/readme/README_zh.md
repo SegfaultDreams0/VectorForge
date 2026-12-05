@@ -476,7 +476,7 @@ VectorForge 提供一组可在 Roblox 体验中使用的独立数学模块。你
 <a id="experiments"></a>
 ## 实验
 
-`experiments/` 目录包含用于可视化数学概念和研究潜在应用的探索性脚本。
+`examples/experiments/` 目录包含用于可视化数学概念和研究潜在应用的探索性脚本。
 
 | 实验 | 描述 |
 |---|---|
@@ -490,13 +490,13 @@ VectorForge 提供一组可在 Roblox 体验中使用的独立数学模块。你
 
 部分演示使用简化的参考计算或可视化适配器。例如，天体与轨道演示使用简化牛顿模型，而非广义相对论。卡尔曼可视化是简化的平滑演示，并非完整的 EKF 实现。
 
-参阅 [experiments/README.md](../../experiments/README.md)。
+参阅 [experiments/README.md](../../examples/experiments/README.md)。
 
 
 <a id="simulations"></a>
 ## 仿真
 
-项目在 `simulations/` 文件夹中保存几个独立数值模型。它们适用于测试系统随时间的变化，而无需将计算绑定到 Roblox 场景。
+项目在 `examples/simulations/` 文件夹中保存几个独立数值模型。它们适用于测试系统随时间的变化，而无需将计算绑定到 Roblox 场景。
 
 当前脚本涵盖两个不同的问题：
 
@@ -511,7 +511,7 @@ VectorForge 提供一组可在 Roblox 体验中使用的独立数学模块。你
 
 这些模型刻意保持精简。轨道脚本未考虑其他天体、大气阻力、碰撞或相对论效应。振荡器假设线性弹簧和线性黏性阻尼。两者都不应被视为生产级物理引擎。
 
-有关每个脚本的设置、参数和限制，请参阅 [simulations/README.md](../../simulations/README.md)。
+有关每个脚本的设置、参数和限制，请参阅 [simulations/README.md](../../examples/simulations/README.md)。
 
 <a id="datasets"></a>
 ## 数据集
@@ -533,7 +533,7 @@ VectorForge 提供一组可在 Roblox 体验中使用的独立数学模块。你
 <a id="visualizations"></a>
 ## 可视化
 
-`visualizations/` 文件夹包含小型 Roblox 辅助模块，用于在 3D 场景中显示计算结果。其设计理念是将数学计算与绘制分离：仿真或算法生成数值，渲染器再将这些数值转换为可供检查的可视内容。
+`examples/visualizations/` 文件夹包含小型 Roblox 辅助模块，用于在 3D 场景中显示计算结果。其设计理念是将数学计算与绘制分离：仿真或算法生成数值，渲染器再将这些数值转换为可供检查的可视内容。
 
 | 模块 | 显示内容 |
 |---|---|
@@ -544,7 +544,7 @@ VectorForge 提供一组可在 Roblox 体验中使用的独立数学模块。你
 
 这些辅助模块适用于调试和小型演示，而非密集的科学绘图。大量部件可能带来较高开销，尤其是在频繁复制或重建时。请合理控制采样数量，并在 Studio 中分析性能。
 
-有关示例和渲染器选项，请参阅 [visualizations/README.md](../../visualizations/README.md)。
+有关示例和渲染器选项，请参阅 [visualizations/README.md](../../examples/visualizations/README.md)。
 
 ## 基准测试
 
@@ -585,7 +585,7 @@ VectorForge 涉及多个数学学科。
 
 ## 研究笔记
 
-`research/` 目录包含辅助数学笔记和探索性材料。
+`docs/research/` 目录包含辅助数学笔记和探索性材料。
 
 当前主题包括：
 
@@ -596,7 +596,7 @@ VectorForge 涉及多个数学学科。
 
 这些笔记记录开发过程中的理论考虑和可能方案。它们属于补充材料，并非正式的数学验证。
 
-参阅 [research/README.md](../../research/README.md)。
+参阅 [research/README.md](../../docs/research/README.md)。
 
 ---
 
@@ -650,15 +650,15 @@ VectorForge 包含回归测试和综合测试脚本，用于覆盖各模块中�
 ```text
 VectorForge/
 ├── benchmarks/
-├── computational-research/
 ├── datasets/
 ├── docs/
+│   └── research/
 ├── examples/
-│   └── server/
-├── experiments/
-├── research/
-├── simulations/
-├── visualizations/
+│   ├── server/
+│   ├── experiments/
+│   ├── simulations/
+│   ├── visualizations/
+│   └── advanced/
 │
 ├── fluid-dynamics/
 │   ├── analysis/
@@ -720,12 +720,12 @@ VectorForge/
 | `examples/` | 核心模块的实用演示 |
 | `tests/` | 回归测试与数值检查 |
 | `benchmarks/` | 基于工作负载的性能测量 |
-| `experiments/` | 探索性脚本与演示 |
-| `research/` | 研究中的数学笔记与想法 |
-| `computational-research/` | 独立的高级数学与科学脚本 |
-| `simulations/` | 随时间步进的数值模型 |
+| `examples/experiments/` | 探索性脚本与演示 |
+| `docs/research/` | 研究中的数学笔记与想法 |
+| `examples/advanced/` | 独立的高级数学与科学脚本 |
+| `examples/simulations/` | 随时间步进的数值模型 |
 | `datasets/` | 参考常数与示例输入 |
-| `visualizations/` | 用于显示数值结果的 Roblox 辅助模块 |
+| `examples/visualizations/` | 用于显示数值结果的 Roblox 辅助模块 |
 | 科学领域文件夹 | 用于物理、工程、几何、优化和科学计算的实验模块 |
 | `VectorForgeShared/` | 统一的共享工具层与显式核心模块注册 |
 
@@ -757,7 +757,7 @@ VectorForge/
 <details>
 <summary><strong>simulations、datasets 和 visualizations 文件夹有什么用途？</strong></summary>
 
-这些文件夹与核心库并列。`simulations/` 包含小型时间步进模型，`datasets/` 保存参考数据和示例输入，而 `visualizations/` 则包含用于显示结果的 Roblox 辅助模块。它们属于支持材料，不会改变核心模块的安装方式。
+这些文件夹与核心库并列。`examples/simulations/` 包含小型时间步进模型，`datasets/` 保存参考数据和示例输入，而 `examples/visualizations/` 则包含用于显示结果的 Roblox 辅助模块。它们属于支持材料，不会改变核心模块的安装方式。
 
 </details>
 
@@ -771,7 +771,7 @@ VectorForge/
 <details>
 <summary><strong>在哪里可以找到使用示例？</strong></summary>
 
-请查看 `examples/` 目录和 [examples/README.md](../../examples/README.md)。`simulations/` 与 `visualizations/` 文件夹也包含针对特定主题的演示。
+请查看 `examples/` 目录和 [examples/README.md](../../examples/README.md)。`examples/simulations/` 与 `examples/visualizations/` 文件夹也包含针对特定主题的演示。
 
 </details>
 
@@ -811,9 +811,9 @@ VectorForge/
 - [基准测试](../../docs/BENCHMARKING.md) — 基准测试方法与指南。
 - [设计决策](../../docs/DESIGN_DECISIONS.md) — 项目设计考量。
 - [术语表](../../docs/GLOSSARY.md) — 数学与技术术语。
-- [仿真](../../simulations/README.md) — 数值模型与积分细节。
+- [仿真](../../examples/simulations/README.md) — 数值模型与积分细节。
 - [数据集](../../datasets/README.md) — 参考值、单位与示例数据。
-- [可视化](../../visualizations/README.md) — 场景渲染辅助模块与用法。
+- [可视化](../../examples/visualizations/README.md) — 场景渲染辅助模块与用法。
 
 目前，科学扩展文件夹通过源码级说明和本仓库概览介绍模块意图。随着模块逐步得到验证，应补充领域专属 API 参考和验证报告。
 

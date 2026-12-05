@@ -476,7 +476,7 @@ Xem [examples/README.md](../../examples/README.md).
 <a id="experiments"></a>
 ## Thử nghiệm
 
-Thư mục `experiments/` chứa các tập lệnh khám phá để trực quan hóa khái niệm toán học và khảo sát những ứng dụng tiềm năng.
+Thư mục `examples/experiments/` chứa các tập lệnh khám phá để trực quan hóa khái niệm toán học và khảo sát những ứng dụng tiềm năng.
 
 | Thử nghiệm | Mô tả |
 |---|---|
@@ -490,13 +490,13 @@ Các thử nghiệm này phục vụ mục đích khám phá, không phải mô 
 
 Một số bản minh họa sử dụng phép tính tham chiếu đã giản lược hoặc bộ chuyển đổi trực quan hóa. Ví dụ, các bản minh họa thiên thể và quỹ đạo dùng mô hình Newton đơn giản hóa, không phải thuyết tương đối rộng. Phần trực quan hóa Kalman là minh họa làm trơn giản lược, không phải triển khai EKF hoàn chỉnh.
 
-Xem [experiments/README.md](../../experiments/README.md).
+Xem [experiments/README.md](../../examples/experiments/README.md).
 
 
 <a id="simulations"></a>
 ## Mô phỏng
 
-Thư mục `simulations/` lưu một vài mô hình số độc lập. Chúng hữu ích khi kiểm tra cách một hệ thống thay đổi theo thời gian mà không gắn phép tính với một cảnh Roblox.
+Thư mục `examples/simulations/` lưu một vài mô hình số độc lập. Chúng hữu ích khi kiểm tra cách một hệ thống thay đổi theo thời gian mà không gắn phép tính với một cảnh Roblox.
 
 Các tập lệnh hiện tại bao gồm hai bài toán khác nhau:
 
@@ -511,7 +511,7 @@ Ví dụ quỹ đạo dùng đơn vị SI: mét, mét trên giây, giây và tha
 
 Đây là những mô hình có quy mô nhỏ có chủ ý. Tập lệnh quỹ đạo không tính đến các thiên thể bổ sung, lực cản khí quyển, va chạm hoặc hiệu ứng tương đối tính. Bộ dao động giả định lò xo tuyến tính và giảm chấn nhớt tuyến tính. Không mô hình nào nên được xem là một công cụ vật lý dùng trong môi trường thực tế.
 
-Xem [simulations/README.md](../../simulations/README.md) để biết cách thiết lập, tham số và giới hạn của từng tập lệnh.
+Xem [simulations/README.md](../../examples/simulations/README.md) để biết cách thiết lập, tham số và giới hạn của từng tập lệnh.
 
 <a id="datasets"></a>
 ## Bộ dữ liệu
@@ -533,7 +533,7 @@ Xem [datasets/README.md](../../datasets/README.md) để biết quy ước dữ 
 <a id="visualizations"></a>
 ## Trực quan hóa
 
-Thư mục `visualizations/` chứa các tiện ích Roblox nhỏ để hiển thị kết quả tính toán trong cảnh 3D. Ý tưởng là tách phép toán khỏi phần vẽ: một mô phỏng hoặc thuật toán tạo ra các giá trị, còn bộ kết xuất chuyển chúng thành hình ảnh để bạn kiểm tra.
+Thư mục `examples/visualizations/` chứa các tiện ích Roblox nhỏ để hiển thị kết quả tính toán trong cảnh 3D. Ý tưởng là tách phép toán khỏi phần vẽ: một mô phỏng hoặc thuật toán tạo ra các giá trị, còn bộ kết xuất chuyển chúng thành hình ảnh để bạn kiểm tra.
 
 | Mô-đun | Nội dung hiển thị |
 |---|---|
@@ -544,7 +544,7 @@ Cả hai mô-đun đều tạo một `Model` bên dưới đối tượng cha do
 
 Các tiện ích này dành cho gỡ lỗi và minh họa nhỏ, không dành cho biểu đồ khoa học dày đặc. Số lượng Part lớn có thể tốn tài nguyên, đặc biệt khi chúng được nhân bản hoặc dựng lại thường xuyên. Hãy giữ số mẫu ở mức hợp lý và đo hiệu năng trong Studio.
 
-Xem [visualizations/README.md](../../visualizations/README.md) để biết ví dụ và tùy chọn bộ kết xuất.
+Xem [visualizations/README.md](../../examples/visualizations/README.md) để biết ví dụ và tùy chọn bộ kết xuất.
 
 ## Đánh giá hiệu năng
 
@@ -585,7 +585,7 @@ VectorForge dựa trên một số ngành toán học.
 
 ## Ghi chú nghiên cứu
 
-Thư mục `research/` chứa các ghi chú toán học hỗ trợ và tài liệu khám phá.
+Thư mục `docs/research/` chứa các ghi chú toán học hỗ trợ và tài liệu khám phá.
 
 Các chủ đề hiện tại bao gồm:
 
@@ -596,7 +596,7 @@ Các chủ đề hiện tại bao gồm:
 
 Những ghi chú này ghi lại các cân nhắc lý thuyết và cách tiếp cận khả thi trong quá trình phát triển. Đây là tài liệu bổ trợ, không phải xác minh toán học chính thức.
 
-Xem [research/README.md](../../research/README.md).
+Xem [research/README.md](../../docs/research/README.md).
 
 ---
 
@@ -650,15 +650,15 @@ Triển khai hiện tại vẫn chưa được đánh giá hiệu năng một c�
 ```text
 VectorForge/
 ├── benchmarks/
-├── computational-research/
 ├── datasets/
 ├── docs/
+│   └── research/
 ├── examples/
-│   └── server/
-├── experiments/
-├── research/
-├── simulations/
-├── visualizations/
+│   ├── server/
+│   ├── experiments/
+│   ├── simulations/
+│   ├── visualizations/
+│   └── advanced/
 │
 ├── fluid-dynamics/
 │   ├── analysis/
@@ -720,12 +720,12 @@ VectorForge/
 | `examples/` | Minh họa thực tế cho các mô-đun cốt lõi |
 | `tests/` | Kiểm thử hồi quy và kiểm tra số |
 | `benchmarks/` | Đo hiệu năng theo khối lượng công việc |
-| `experiments/` | Tập lệnh và minh họa khám phá |
-| `research/` | Ghi chú và ý tưởng toán học đang được nghiên cứu |
-| `computational-research/` | Tập lệnh toán học nâng cao và khoa học độc lập |
-| `simulations/` | Mô hình số tiến triển theo bước thời gian |
+| `examples/experiments/` | Tập lệnh và minh họa khám phá |
+| `docs/research/` | Ghi chú và ý tưởng toán học đang được nghiên cứu |
+| `examples/advanced/` | Tập lệnh toán học nâng cao và khoa học độc lập |
+| `examples/simulations/` | Mô hình số tiến triển theo bước thời gian |
 | `datasets/` | Hằng số tham chiếu và dữ liệu đầu vào mẫu |
-| `visualizations/` | Tiện ích Roblox để hiển thị kết quả số |
+| `examples/visualizations/` | Tiện ích Roblox để hiển thị kết quả số |
 | Các thư mục lĩnh vực khoa học | Mô-đun thử nghiệm cho vật lý, kỹ thuật, hình học, tối ưu hóa và tính toán khoa học |
 | `VectorForgeShared/` | Một lớp tiện ích dùng chung và đăng ký Mô-đun cốt lõi tường minh |
 
@@ -757,7 +757,7 @@ Thư viện được tổ chức thành các mô-đun toán học riêng biệt,
 <details>
 <summary><strong>Các thư mục simulations, datasets và visualizations dùng để làm gì?</strong></summary>
 
-Chúng nằm cạnh thư viện cốt lõi. `simulations/` chứa các mô hình nhỏ chạy theo bước thời gian, `datasets/` lưu dữ liệu tham chiếu và đầu vào mẫu, còn `visualizations/` chứa tiện ích Roblox để hiển thị kết quả. Đây là tài liệu hỗ trợ và không làm thay đổi cách cài đặt các mô-đun cốt lõi.
+Chúng nằm cạnh thư viện cốt lõi. `examples/simulations/` chứa các mô hình nhỏ chạy theo bước thời gian, `datasets/` lưu dữ liệu tham chiếu và đầu vào mẫu, còn `examples/visualizations/` chứa tiện ích Roblox để hiển thị kết quả. Đây là tài liệu hỗ trợ và không làm thay đổi cách cài đặt các mô-đun cốt lõi.
 
 </details>
 
@@ -771,7 +771,7 @@ Dự án có các tập lệnh đánh giá cho một số khối lượng công 
 <details>
 <summary><strong>Tôi có thể tìm ví dụ sử dụng ở đâu?</strong></summary>
 
-Xem thư mục `examples/` và [examples/README.md](../../examples/README.md). Các thư mục `simulations/` và `visualizations/` cũng có những bản minh họa tập trung.
+Xem thư mục `examples/` và [examples/README.md](../../examples/README.md). Các thư mục `examples/simulations/` và `examples/visualizations/` cũng có những bản minh họa tập trung.
 
 </details>
 
@@ -811,9 +811,9 @@ Thư mục `docs/` chứa các tài liệu tham khảo kỹ thuật cho VectorFo
 - [Đánh giá hiệu năng](../../docs/BENCHMARKING.md) — Phương pháp và hướng dẫn đánh giá.
 - [Quyết định thiết kế](../../docs/DESIGN_DECISIONS.md) — Các cân nhắc thiết kế dự án.
 - [Bảng thuật ngữ](../../docs/GLOSSARY.md) — Thuật ngữ toán học và kỹ thuật.
-- [Mô phỏng](../../simulations/README.md) — Mô hình số và chi tiết tích phân.
+- [Mô phỏng](../../examples/simulations/README.md) — Mô hình số và chi tiết tích phân.
 - [Bộ dữ liệu](../../datasets/README.md) — Giá trị tham chiếu, đơn vị và dữ liệu mẫu.
-- [Trực quan hóa](../../visualizations/README.md) — Tiện ích kết xuất cảnh và cách sử dụng.
+- [Trực quan hóa](../../examples/visualizations/README.md) — Tiện ích kết xuất cảnh và cách sử dụng.
 
 Các thư mục mở rộng khoa học hiện mô tả mục đích của mô-đun trong phần chú thích ở mã nguồn và tổng quan kho lưu trữ này. Cần bổ sung tài liệu tham khảo API theo từng lĩnh vực và báo cáo kiểm định khi các mô-đun được xác minh.
 

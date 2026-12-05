@@ -476,7 +476,7 @@ Chouf [examples/README.md](../../examples/README.md).
 <a id="experiments"></a>
 ## Experiments
 
-`experiments/` directory fiha exploratory scripts bach tvisualizi mathematical concepts w t9elleb 3la possible applications.
+`examples/experiments/` directory fiha exploratory scripts bach tvisualizi mathematical concepts w t9elleb 3la possible applications.
 
 | Experiment | Description |
 |---|---|
@@ -490,13 +490,13 @@ Had experiments mخصصين l exploration, machi production-ready simulation.
 
 Chi demonstrations kaysta3mlo simplified reference calculations ola visualization adapters. Matalan celestial w orbital demos kaysta3mlo simplified Newtonian models, machi general relativity. Kalman visualization ghir simplified smoothing demonstration, machi full EKF implementation.
 
-Chouf [experiments/README.md](../../experiments/README.md).
+Chouf [experiments/README.md](../../examples/experiments/README.md).
 
 
 <a id="simulations"></a>
 ## Simulations
 
-Folder `simulations/` hiya fin project kay7ett chi standalone numerical models. Kaynf3o bach ttesti kifach system kaytbdel m3a lwa9t bla ma tربط calculation b Roblox scene.
+Folder `examples/simulations/` hiya fin project kay7ett chi standalone numerical models. Kaynf3o bach ttesti kifach system kaytbdel m3a lwa9t bla ma tربط calculation b Roblox scene.
 
 Scripts daba kayghattiyo jouj dyal problems:
 
@@ -511,7 +511,7 @@ Orbit example kaysta3mel SI units: metres, metres per second, seconds, w gravita
 
 Had models sghar b l9asd. Orbit script ma kay7sebch additional bodies, atmospheric drag, collisions, ola relativistic effects. Oscillator kayfترض linear spring w linear viscous damping. Ma khas 7ta wa7d fihom yt7seb production physics engine.
 
-Chouf [simulations/README.md](../../simulations/README.md) bach tchouf setup, parameters, w limitations dyal kol script.
+Chouf [simulations/README.md](../../examples/simulations/README.md) bach tchouf setup, parameters, w limitations dyal kol script.
 
 <a id="datasets"></a>
 ## Datasets
@@ -533,7 +533,7 @@ Chouf [datasets/README.md](../../datasets/README.md) bach tchouf data convention
 <a id="visualizations"></a>
 ## Visualizations
 
-Folder `visualizations/` fiha small Roblox helpers bach t3red calculated results f 3D scene. Lfikra hiya tfessel math 3la drawing: simulation ola algorithm kayproduci values, w renderer kay7awwelhom lchi haja t9der tchoufha w tfحصha.
+Folder `examples/visualizations/` fiha small Roblox helpers bach t3red calculated results f 3D scene. Lfikra hiya tfessel math 3la drawing: simulation ola algorithm kayproduci values, w renderer kay7awwelhom lchi haja t9der tchoufha w tfحصha.
 
 | Module | What it displays |
 |---|---|
@@ -544,7 +544,7 @@ Jouj modules kaycreatew `Model` ta7t parent li kat3tih. Parts dyalhom anchored w
 
 Had helpers mخصصin l debugging w small demos, machi dense scientific plotting. Number kbir dyal parts y9der ykoun expensive, khassatan ila kayt3awd replicate ola rebuild bzzaf. Khalli sample count m3a9ol w profile result f Studio.
 
-Chouf [visualizations/README.md](../../visualizations/README.md) bach tchouf examples w renderer options.
+Chouf [visualizations/README.md](../../examples/visualizations/README.md) bach tchouf examples w renderer options.
 
 ## Benchmarking
 
@@ -585,7 +585,7 @@ Bach explanations aktar, chouf [MATHEMATICS.md](../../docs/MATHEMATICS.md).
 
 ## Research Notes
 
-`research/` directory fiha supporting mathematical notes w exploratory material.
+`docs/research/` directory fiha supporting mathematical notes w exploratory material.
 
 Current topics fihom:
 
@@ -596,7 +596,7 @@ Current topics fihom:
 
 Had notes katوثق theoretical considerations w approaches li ymken ttnfdo waqt development. Huma supplementary material, machi formal mathematical verification.
 
-Chouf [research/README.md](../../research/README.md).
+Chouf [research/README.md](../../docs/research/README.md).
 
 ---
 
@@ -650,15 +650,15 @@ Implementation l7aliya mazal ma dارتش comprehensive benchmarking.
 ```text
 VectorForge/
 ├── benchmarks/
-├── computational-research/
 ├── datasets/
 ├── docs/
+│   └── research/
 ├── examples/
-│   └── server/
-├── experiments/
-├── research/
-├── simulations/
-├── visualizations/
+│   ├── server/
+│   ├── experiments/
+│   ├── simulations/
+│   ├── visualizations/
+│   └── advanced/
 │
 ├── fluid-dynamics/
 │   ├── analysis/
@@ -720,12 +720,12 @@ VectorForge/
 | `examples/` | Practical demonstrations dyal core modules |
 | `tests/` | Regression tests w numerical checks |
 | `benchmarks/` | Workload-based performance measurements |
-| `experiments/` | Exploratory scripts w demonstrations |
-| `research/` | Mathematical notes w ideas li mazal kaytدرسo |
-| `computational-research/` | Standalone advanced mathematics w scientific scripts |
-| `simulations/` | Time-stepped numerical models |
+| `examples/experiments/` | Exploratory scripts w demonstrations |
+| `docs/research/` | Mathematical notes w ideas li mazal kaytدرسo |
+| `examples/advanced/` | Standalone advanced mathematics w scientific scripts |
+| `examples/simulations/` | Time-stepped numerical models |
 | `datasets/` | Reference constants w sample inputs |
-| `visualizations/` | Roblox helpers bach t3red numerical results |
+| `examples/visualizations/` | Roblox helpers bach t3red numerical results |
 | Scientific domain folders | Experimental modules l physics, engineering, geometry, optimization, w scientific computing |
 | `VectorForgeShared/` | Shared utility layer wa7da w explicit Core Module registration |
 
@@ -757,7 +757,7 @@ Library mratba f separate mathematical modules, m9soud ykhdmo mosta9illin fin ma
 <details>
 <summary><strong>3lach kaynin folders simulations, datasets, w visualizations?</strong></summary>
 
-Had folders kaynin 7da core library. `simulations/` fiha small time-stepped models, `datasets/` kat7fed reference w sample inputs, w `visualizations/` fiha Roblox helpers bach t3red results. Huma supporting materials w ma kaybdlouch kifach katinstalli core modules.
+Had folders kaynin 7da core library. `examples/simulations/` fiha small time-stepped models, `datasets/` kat7fed reference w sample inputs, w `examples/visualizations/` fiha Roblox helpers bach t3red results. Huma supporting materials w ma kaybdlouch kifach katinstalli core modules.
 
 </details>
 
@@ -771,7 +771,7 @@ Fiha benchmark scripts l selected workloads. Chi wa7din kay7tajo adapters, w com
 <details>
 <summary><strong>Fin n9der nl9a usage examples?</strong></summary>
 
-Chouf `examples/` directory w [examples/README.md](../../examples/README.md). `simulations/` w `visualizations/` 7ta homa fihom focused demonstrations.
+Chouf `examples/` directory w [examples/README.md](../../examples/README.md). `examples/simulations/` w `examples/visualizations/` 7ta homa fihom focused demonstrations.
 
 </details>
 
@@ -811,9 +811,9 @@ La. Extensions ghir research scaffolding. Kol module khas ytdar lih check dyal m
 - [Benchmarking](../../docs/BENCHMARKING.md) — Benchmark methodology w guidance.
 - [Design Decisions](../../docs/DESIGN_DECISIONS.md) — Project design considerations.
 - [Glossary](../../docs/GLOSSARY.md) — Mathematical w technical terminology.
-- [Simulations](../../simulations/README.md) — Numerical models w integration details.
+- [Simulations](../../examples/simulations/README.md) — Numerical models w integration details.
 - [Datasets](../../datasets/README.md) — Reference values, units, w sample data.
-- [Visualizations](../../visualizations/README.md) — Scene-rendering helpers w usage.
+- [Visualizations](../../examples/visualizations/README.md) — Scene-rendering helpers w usage.
 
 Scientific extension folders daba kayوثقو module intent f source-level descriptions w had repository overview. Domain-specific API references w validation reports khas-hom ytزادو mlli modules ytwalliw verified.
 

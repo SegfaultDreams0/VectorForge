@@ -33,6 +33,7 @@ Changes currently under development and not yet associated with a published vers
 - Newton now falls back to a finite-difference Hessian when automatic differentiation cannot evaluate the objective, instead of failing.
 - Backtracking line search now shrinks the step when a trial point evaluates non-finite, instead of aborting the optimization.
 - Removed the template test and example duplicates in `res-tests/` and `re-examples/`; the domain validation backlog now lives in `docs/DOMAIN-VALIDATION-PENDING.md`.
+- Demo folders now live under `examples/` (`experiments/`, `simulations/`, `visualizations/`, `advanced/`), research notes under `docs/research/`, and `examples/README.md` indexes them.
 
 ### Added
 

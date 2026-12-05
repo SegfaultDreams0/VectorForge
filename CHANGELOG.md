@@ -15,6 +15,7 @@ Changes currently under development and not yet associated with a published vers
 - Added StyLua and Selene configuration matching the existing code style.
 - README now documents the module layout and the validation command.
 - Formatted `default.project.json` for readability.
+- Module validation now runs in CI on pushes to `main` and on pull requests.
 
 ### Added
 

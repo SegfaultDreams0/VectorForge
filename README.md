@@ -646,7 +646,7 @@ The module tree itself is checked by `tools/validate.py`, which counts the modul
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
 
-The script reports the module count per area (345 in total), duplicate names, duplicate normalized bodies, unresolved require chains, and compile results. It exits non-zero when any check fails. The compile pass is optional; without `--luau-compile` the structural checks still run.
+The script reports the module count per area (345 in total), duplicate names, duplicate normalized bodies, unresolved require chains, and compile results. It exits non-zero when any check fails. The compile pass is optional; without `--luau-compile` the structural checks still run. The same check runs in CI on pushes to `main` and on pull requests.
 
 ## Performance Considerations
 

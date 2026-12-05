@@ -35,6 +35,7 @@ Changes currently under development and not yet associated with a published vers
 - Removed the template test and example duplicates in `res-tests/` and `re-examples/`; the domain validation backlog now lives in `docs/DOMAIN-VALIDATION-PENDING.md`.
 - Demo folders now live under `examples/` (`experiments/`, `simulations/`, `visualizations/`, `advanced/`), research notes under `docs/research/`, and `examples/README.md` indexes them.
 - README and translation links follow the new folder layout, and `tests/README.md` now documents the Studio test scripts.
+- Renamed `tests/SmallTaster.lua` to `tests/SmallTester.lua`.
 
 ### Added
 

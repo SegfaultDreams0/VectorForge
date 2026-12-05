@@ -2,8 +2,8 @@
 """Validate the VectorForge module tree.
 
 Checks module counts, duplicate names, duplicate normalized bodies,
-static require resolution against the Rojo project tree, and an
-optional Luau compile pass.
+static require resolution against the Rojo project tree, an optional
+Luau compile pass, and the core regression cases.
 """
 
 import argparse
@@ -14,6 +14,9 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import regression_bundle
 
 EXPECTED_MODULES = 345
 SOURCE_EXTENSIONS = (".lua", ".luau")
@@ -210,6 +213,21 @@ def main():
             failed = True
     else:
         print("Compile pass: skipped (no --luau-compile given)")
+
+    if args.luau_compile:
+        compiler_dir = os.path.dirname(os.path.abspath(args.luau_compile))
+        luau_binary = os.path.join(compiler_dir, "luau.exe" if args.luau_compile.endswith(".exe") else "luau")
+        if os.path.isfile(luau_binary):
+            code, output = regression_bundle.run_regressions(args.root, luau_binary)
+            print("Core regressions:")
+            for line in output.splitlines():
+                print("  %s" % line)
+            if code != 0:
+                failed = True
+        else:
+            print("Core regressions: skipped (luau binary not found next to the compiler)")
+    else:
+        print("Core regressions: skipped (no --luau-compile given)")
 
     if failed:
         print("Validation failed")

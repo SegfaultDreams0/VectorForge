@@ -622,6 +622,8 @@ The suite provides an initial regression-testing foundation. It does not constit
 
 See [tests/README.md](tests/README.md).
 
+The module tree itself is checked by `tools/validate.py`, which counts the modules, rejects duplicate names and duplicate bodies, resolves require chains against the Rojo project tree, and can run a Luau compile pass over every module.
+
 ## Performance Considerations
 
 Numerical algorithms can become expensive depending on their input dimensions, iteration counts, and execution frequency.

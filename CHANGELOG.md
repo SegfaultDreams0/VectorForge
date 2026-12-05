@@ -8,6 +8,15 @@ This project follows a simplified changelog structure inspired by Keep a Changel
 
 Changes currently under development and not yet associated with a published version.
 
+### Repository tooling
+
+- Rojo project now maps the shared modules and all fifteen scientific domains into `ReplicatedStorage` alongside the core modules.
+- Added `tools/validate.py` module validation: counts, duplicate checks, require resolution, and an optional Luau compile pass.
+- Added StyLua and Selene configuration matching the existing code style.
+- README now documents the module layout and the validation command.
+- Formatted `default.project.json` for readability.
+- Module validation now runs in CI on pushes to `main` and on pull requests.
+
 ### Added
 
 #### Core Modules

@@ -6,6 +6,57 @@
       "$className": "ReplicatedStorage",
       "VectorForge": {
         "$path": "src/VectorForge"
+      },
+      "VectorForgeDomains": {
+        "$className": "Folder",
+        "ComputationalGeometry": {
+          "$path": "computational-geometry"
+        },
+        "ContinuumMechanics": {
+          "$path": "continuum-mechanics"
+        },
+        "ControlSystems": {
+          "$path": "control-systems"
+        },
+        "DifferentialEquations": {
+          "$path": "differential-equations"
+        },
+        "Electromagnetics": {
+          "$path": "electromagnetics"
+        },
+        "FiniteElementMethods": {
+          "$path": "finite-element-methods"
+        },
+        "FluidDynamics": {
+          "$path": "fluid-dynamics"
+        },
+        "OptimizationMethods": {
+          "$path": "optimization-methods"
+        },
+        "OrbitalMechanics": {
+          "$path": "orbital-mechanics"
+        },
+        "QuantumMechanics": {
+          "$path": "quantum-mechanics"
+        },
+        "RigidBodyPhysics": {
+          "$path": "rigid-body-physics"
+        },
+        "SignalProcessing": {
+          "$path": "signal-processing"
+        },
+        "StochasticProcesses": {
+          "$path": "stochastic-processes"
+        },
+        "TensorCalculus": {
+          "$path": "tensor-calculus"
+        },
+        "Thermodynamics": {
+          "$path": "thermodynamics"
+        }
+      },
+      "VectorForgeShared": {
+        "$path": "VectorForgeShared"
       }
     }
   }

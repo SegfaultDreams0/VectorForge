@@ -1,0 +1,26 @@
+name: Validate modules
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Luau 0.749
+        run: |
+          curl -sL -o luau.zip https://github.com/luau-lang/luau/releases/download/0.749/luau-ubuntu.zip
+          mkdir -p luau
+          unzip -q luau.zip -d luau
+          chmod +x luau/luau-compile
+
+      - name: Validate modules
+        run: python tools/validate.py --luau-compile ./luau/luau-compile

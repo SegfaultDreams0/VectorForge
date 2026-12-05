@@ -122,6 +122,22 @@ local function Run(Registry: { [string]: any })
         )
     end)
 
+    Case("line search backtracks on non-finite trial", function()
+        local Objective = function(Point: { number })
+            local X, Y = Point[1], Point[2]
+            if Y > 3 then
+                return 0 / 0
+            end
+            return (X - 1) ^ 2 + (Y - 2) ^ 2
+        end
+        local Point, Report = Registry.NumericalOptimization.GradientDescent(Objective, {2.4, 0}, {Tolerance = 1e-8})
+        Check(
+            "line search backtracks on non-finite trial",
+            Report.Converged == true and math.abs(Point[1] - 1) < 1e-5 and math.abs(Point[2] - 2) < 1e-5,
+            "point=" .. tostring(Point[1]) .. "," .. tostring(Point[2]) .. " converged=" .. tostring(Report.Converged)
+        )
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

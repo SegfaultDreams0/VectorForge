@@ -131,8 +131,8 @@ local function Backtracking(Function, Point, Value, Direction, GradientValue, Op
     local DirectionalDerivative = LinearAlgebra.Dot(GradientValue, Direction)
     while Alpha >= Minimum do
         local Candidate = Add(Point, Scale(Direction, Alpha))
-        local CandidateValue = Evaluate(Function, Candidate)
-        if CandidateValue <= Value + C1 * Alpha * DirectionalDerivative then
+        local Success, CandidateValue = pcall(Evaluate, Function, Candidate)
+        if Success and CandidateValue <= Value + C1 * Alpha * DirectionalDerivative then
             return Candidate, CandidateValue, Alpha
         end
         Alpha *= Shrink

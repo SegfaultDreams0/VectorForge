@@ -76,6 +76,25 @@ local function Run(Registry: { [string]: any })
         )
     end)
 
+    Case("svd rank threshold", function()
+        local LinearAlgebra = Registry.SpectralLinearAlgebra
+        local Large = {{1e8, 0}, {0, 1e-4}}
+        Check("svd rank relative at large scale", LinearAlgebra.Rank(Large) == 1, "rank=" .. tostring(LinearAlgebra.Rank(Large)))
+        Check("svd rank small scale unchanged", LinearAlgebra.Rank({{1, 0}, {0, 1e-12}}) == 1 and LinearAlgebra.Rank({{3, 0}, {0, 2}}) == 2)
+        local U, SingularValues, V = LinearAlgebra.SVD(Large)
+        local Rank = LinearAlgebra.Rank(Large)
+        local Inverse = LinearAlgebra.Zeros(2, 2)
+        for Index = 1, Rank do
+            Inverse[Index][Index] = 1 / SingularValues[Index]
+        end
+        local PseudoInverse = LinearAlgebra.Multiply(LinearAlgebra.Multiply(V, Inverse), LinearAlgebra.Transpose(U))
+        Check(
+            "svd pseudoinverse truncation matches rank",
+            math.abs(PseudoInverse[2][2]) < 1e-6 and math.abs(PseudoInverse[1][1] - 1e-8) < 1e-12,
+            "pinv22=" .. tostring(PseudoInverse[2][2])
+        )
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

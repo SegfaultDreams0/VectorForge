@@ -22,6 +22,7 @@ Changes currently under development and not yet associated with a published vers
 
 - EKF update now uses the measurement residual callback for the innovation instead of the generic residual callback.
 - Two-sample time parameterization now returns the triangular or trapezoidal profile duration instead of failing on zero segment speed.
+- SVD rank and singular-direction cutoff now share one threshold relative to the largest singular value, so large-scale matrices no longer report noise-level directions as rank.
 
 ### Added
 

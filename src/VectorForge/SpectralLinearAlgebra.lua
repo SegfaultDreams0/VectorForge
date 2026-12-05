@@ -657,6 +657,14 @@ local function GaussSeidel(A, B, InitialGuess, Tolerance, MaximumIterations, Rel
     return X, {Converged = false, Iterations = MaximumIterations or 500, Residual = Norm(SubtractVectorValues(MatrixVector(A, X), B)), Reason = "Maximum iterations reached"}
 end
 
+local function SingularCutoff(SingularValues, Tolerance)
+    local SigmaMax = 0
+    for _, Value in ipairs(SingularValues) do
+        SigmaMax = math.max(SigmaMax, Value)
+    end
+    return (Tolerance or 1e-10) * math.max(SigmaMax, 1)
+end
+
 local function SVD(A, MaximumSweeps, Tolerance)
     local Rows, Columns = Dimensions(A)
     if Rows < Columns then
@@ -726,6 +734,7 @@ local function SVD(A, MaximumSweeps, Tolerance)
         return SingularValues[AIndex] > SingularValues[BIndex]
     end)
     local Count = math.min(Rows, Columns)
+    local Cutoff = SingularCutoff(SingularValues, Tolerance)
     local U = Zeros(Rows, Count)
     local VReduced = Zeros(Columns, Count)
     local SReduced = table.create(Count)
@@ -736,7 +745,7 @@ local function SVD(A, MaximumSweeps, Tolerance)
         for Row = 1, Columns do
             VReduced[Row][NewColumn] = V[Row][OldColumn]
         end
-        if Sigma > Threshold then
+        if Sigma > Cutoff then
             for Row = 1, Rows do
                 U[Row][NewColumn] = B[Row][OldColumn] / Sigma
             end
@@ -778,10 +787,10 @@ end
 
 local function Rank(A, Tolerance)
     local _, SingularValues = SVD(A, nil, Tolerance)
-    local Threshold = Tolerance or 1e-10
+    local Cutoff = SingularCutoff(SingularValues, Tolerance)
     local Result = 0
     for _, Value in ipairs(SingularValues) do
-        if Value > Threshold then
+        if Value > Cutoff then
             Result += 1
         end
     end

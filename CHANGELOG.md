@@ -16,6 +16,16 @@ Changes currently under development and not yet associated with a published vers
 - README now documents the module layout and the validation command.
 - Formatted `default.project.json` for readability.
 - Module validation now runs in CI on pushes to `main` and on pull requests.
+- Added a core regression runner (`tools/regression_bundle.py` with `tests/core_regressions.luau`) that loads the core modules outside Studio.
+- Module validation now runs the core regression cases whenever a Luau compiler is provided, so CI covers them without a workflow change.
+
+### Fixed
+
+- EKF update now uses the measurement residual callback for the innovation instead of the generic residual callback.
+- Two-sample time parameterization now returns the triangular or trapezoidal profile duration instead of failing on zero segment speed.
+- SVD rank and singular-direction cutoff now share one threshold relative to the largest singular value, so large-scale matrices no longer report noise-level directions as rank.
+- Newton now falls back to a finite-difference Hessian when automatic differentiation cannot evaluate the objective, instead of failing.
+- Backtracking line search now shrinks the step when a trial point evaluates non-finite, instead of aborting the optimization.
 
 ### Added
 

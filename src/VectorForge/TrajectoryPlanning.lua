@@ -249,9 +249,18 @@ local function TimeParameterize(Path, MaximumVelocity, MaximumAcceleration, Samp
     local Time = 0
     for Index = 1, Count do
         if Index > 1 then
-            local AverageSpeed = 0.5 * (Speeds[Index - 1] + Speeds[Index])
-            assert(AverageSpeed > 0, "Time parameterization encountered zero segment speed")
-            Time += SegmentLength / AverageSpeed
+            if Count == 2 then
+                local PeakSpeed = math.sqrt(MaximumAcceleration * Length)
+                if PeakSpeed <= MaximumVelocity then
+                    Time += 2 * PeakSpeed / MaximumAcceleration
+                else
+                    Time += Length / MaximumVelocity + MaximumVelocity / MaximumAcceleration
+                end
+            else
+                local AverageSpeed = 0.5 * (Speeds[Index - 1] + Speeds[Index])
+                assert(AverageSpeed > 0, "Time parameterization encountered zero segment speed")
+                Time += SegmentLength / AverageSpeed
+            end
         end
         local Parameter = Path:ParameterAtArcLength(Distances[Index])
         local Position = Path:Evaluate(Parameter)

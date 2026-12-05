@@ -8,6 +8,10 @@ This project follows a simplified changelog structure inspired by Keep a Changel
 
 Changes currently under development and not yet associated with a published version.
 
+### Repository tooling
+
+- Rojo project now maps the shared modules and all fifteen scientific domains into `ReplicatedStorage` alongside the core modules.
+
 ### Added
 
 #### Core Modules

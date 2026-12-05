@@ -77,7 +77,7 @@ ReplicatedStorage
 
 VectorForge includes a Rojo project configuration.
 
-Make sure `default.project.json` maps `src/VectorForge` to `ReplicatedStorage/VectorForge` and the repository root `VectorForgeShared/` directory to `ReplicatedStorage/VectorForgeShared`. Check the project file before relying on the mapping.
+The project file maps the full module tree into `ReplicatedStorage`: `src/VectorForge` as `VectorForge`, the repository root `VectorForgeShared/` directory as `VectorForgeShared`, and the fifteen scientific domain folders under `VectorForgeDomains` with PascalCase node names such as `VectorForgeDomains/ContinuumMechanics`.
 
 Build the project:
 

@@ -1,122 +1,71 @@
- <div align="center">
+<div align="center">
 
 # VectorForge
-
 
 <img width="2048" height="280" alt="github jan banner" src="https://github.com/SegfaultDreams0/VectorForge/blob/main/docs/assets/vectorforge-banner.png" />
 
 ### Advanced Computational Mathematics for Roblox Luau
 
-**English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) · [العربية](docs/readme/README_ar.md) · [MA Darija (9rombo idea)](docs/readme/README_darija.md)
+**English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) ·
+[한국어](docs/readme/README_ko.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) ·
+[العربية](docs/readme/README_ar.md) · [MA Darija (9rombo idea)](docs/readme/README_darija.md)
 
-**Explore numerical methods, geometric computation, and mathematical systems directly inside Roblox.**
-
-VectorForge is an experimental Luau library exploring the implementation of advanced computational mathematics, including Lie group kinematics, numerical linear algebra, Bayesian state estimation, differential geometry, and more.
-
-<p align="center">
-  <a href="https://luau.org/"><img alt="Language" src="https://img.shields.io/badge/Language-Luau-blue?style=flat-square"></a>
-  <a href="https://www.roblox.com/"><img alt="Platform" src="https://img.shields.io/badge/Platform-Roblox-00A2FF?style=flat-square&logo=roblox&logoColor=white"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square"></a>
-  <a href="#project-status"><img alt="Status" src="https://img.shields.io/badge/Status-Experimental-orange?style=flat-square"></a>
-  <br>
-  <img alt="Commit activity" src="https://img.shields.io/github/commit-activity/m/SegfaultDreams0/VectorForge?style=flat-square">
-  <img alt="Last commit" src="https://img.shields.io/github/last-commit/SegfaultDreams0/VectorForge?style=flat-square">
-  <img alt="Contributors" src="https://img.shields.io/github/contributors/SegfaultDreams0/VectorForge?style=flat-square">
-  <img alt="Closed issues" src="https://img.shields.io/github/issues-closed/SegfaultDreams0/VectorForge?style=flat-square">
-</p>
-
-**[Quick Start](#quick-start) · [Core Modules](#core-modules) · [Scientific Extensions](#scientific-extensions) · [Examples](#examples) · [Experiments](#experiments) · [Simulations](#simulations) · [Datasets](#datasets) · [Visualizations](#visualizations) · [Documentation](#documentation)**
+[![Language](https://img.shields.io/badge/Language-Luau-blue?style=flat-square)](https://luau.org/)
+[![Platform](https://img.shields.io/badge/Platform-Roblox-00A2FF?style=flat-square&logo=roblox&logoColor=white)](https://www.roblox.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+![Status](https://img.shields.io/badge/Status-Experimental-orange?style=flat-square)
+![Commit
+activity](https://img.shields.io/github/commit-activity/m/SegfaultDreams0/VectorForge?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/SegfaultDreams0/VectorForge?style=flat-square)
+![Contributors](https://img.shields.io/github/contributors/SegfaultDreams0/VectorForge?style=flat-square)
+![Closed issues](https://img.shields.io/github/issues-closed/SegfaultDreams0/VectorForge?style=flat-square)
 
 </div>
 
----
+VectorForge is a computational mathematics library for Roblox Luau. The core is eight modules in
+`src/VectorForge/`: rotations and poses, linear algebra, state estimation, curve geometry, automatic
+differentiation, rigid-body dynamics, optimization, and trajectory planning. Around that core sits a larger
+experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in
+`VectorForgeShared/`.
 
-## Overview
-
-Roblox provides a convenient environment for building interactive experiences, but some mathematical problems require more specialized numerical techniques.
-
-VectorForge explores how these techniques can be implemented in Luau through a collection of independent mathematical modules. The repository now also includes a larger experimental research layer covering scientific computing topics such as fluid dynamics, finite element methods, quantum mechanics, electromagnetics, continuum mechanics, orbital mechanics, and stochastic processes.
-
-The project covers concepts commonly found in numerical analysis, robotics, computational geometry, classical mechanics, probability, and optimization.
-
-Rather than attempting to replace Roblox's built-in APIs, VectorForge focuses on mathematical operations that extend beyond conventional gameplay scripting.
-
-**The goal is to make advanced mathematical techniques accessible, reusable, and open to experimentation within Roblox.**
+The project is experimental. Core APIs can still change, and the extension modules are research scaffolding
+rather than validated solvers, so check a module's assumptions and units before trusting it in a live
+experience.
 
 ## Quick Start
 
-### Installation
-
-You can install VectorForge manually or use the included Rojo project configuration.
-
-**Manual installation**
-
-1. Open Roblox Studio.
-2. Navigate to `ReplicatedStorage`.
-3. Create a folder named `VectorForge`.
-4. Copy the ModuleScripts from `src/VectorForge/` into that folder.
-5. Create `ReplicatedStorage/VectorForgeShared` and copy the shared utility ModuleScripts into it.
-6. Keep the original ModuleScript names and folder structure.
-
-Your Explorer hierarchy should look like this:
-
-```text
-ReplicatedStorage
-└── VectorForge
-    ├── LieGroupKinematics
-    ├── SpectralLinearAlgebra
-    ├── BayesianStateEstimation
-    ├── DifferentialPathGeometry
-    ├── AutomaticDifferentiation
-    ├── RigidBodyDynamics
-    ├── NumericalOptimization
-    └── TrajectoryPlanning
-```
-
 ### Rojo
-
-VectorForge includes a Rojo project configuration.
-
-The project file maps the full module tree into `ReplicatedStorage`: `src/VectorForge` as `VectorForge`, the repository root `VectorForgeShared/` directory as `VectorForgeShared`, and the fifteen scientific domain folders under `VectorForgeDomains` with PascalCase node names such as `VectorForgeDomains/ContinuumMechanics`.
-
-Build the project:
 
 ```bash
 rojo build default.project.json -o VectorForge.rbxlx
 ```
 
-[Rojo documentation](https://rojo.space/)
+The project file maps `src/VectorForge` to `ReplicatedStorage/VectorForge`, `VectorForgeShared/` to
+`ReplicatedStorage/VectorForgeShared`, and the fifteen domain folders under
+`ReplicatedStorage/VectorForgeDomains` with PascalCase names, matching the paths the modules require at
+runtime.
 
-### Basic usage
+### Manual install
 
-After installation, load the modules using Roblox's `require()` function.
+Copy the ModuleScripts from `src/VectorForge/` into a `VectorForge` folder in `ReplicatedStorage`, and the
+contents of `VectorForgeShared/` into `ReplicatedStorage/VectorForgeShared`, keeping the original names. The
+domain folders are optional; if you use them, place each under
+`ReplicatedStorage/VectorForgeDomains/<PascalCaseDomain>` with its `analysis/`, `models/`, and `solvers/`
+subfolders intact.
+
+### First call
 
 ```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Lie = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("LieGroupKinematics"))
 
-local VectorForge = ReplicatedStorage:WaitForChild("VectorForge")
-local VectorForgeShared = ReplicatedStorage:WaitForChild("VectorForgeShared")
-
-local SharedConstants = require(VectorForgeShared:WaitForChild("Constants"))
-local Lie = require(VectorForge.LieGroupKinematics)
-local LinearAlgebra = require(VectorForge.SpectralLinearAlgebra)
-local StateEstimation = require(VectorForge.BayesianStateEstimation)
-local PathGeometry = require(VectorForge.DifferentialPathGeometry)
-
-local AutomaticDifferentiation =
-    require(VectorForge.AutomaticDifferentiation)
-
-local RigidBodyDynamics =
-    require(VectorForge.RigidBodyDynamics)
-
-local NumericalOptimization =
-    require(VectorForge.NumericalOptimization)
-
-local TrajectoryPlanning =
-    require(VectorForge.TrajectoryPlanning)
+local Rotation = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
+local Rotated = Lie.Quaternion.Rotate(Rotation, Vector3.new(1, 0, 0))
+-- Rotated is (0, 1, 0), up to floating-point error
 ```
 
-Each module exposes its own functionality. Refer to the [API Reference](docs/API.md) for available operations, parameters, and return values.
+Every module is loaded the same way, by name from the `VectorForge` folder. The [API reference](docs/API.md)
+lists the operations, parameters, and return values.
 
 ---
 
@@ -163,7 +112,8 @@ Concepts explored:
 
 **Numerical Linear Algebra · Matrix Computation**
 
-Numerical methods for manipulating matrices, solving linear systems, and performing mathematical decompositions.
+Numerical methods for manipulating matrices, solving linear systems, and performing mathematical
+decompositions.
 
 Concepts explored:
 
@@ -189,7 +139,8 @@ Concepts explored:
 
 **Bayesian Inference · Probability · State Estimation**
 
-Methods for estimating the internal state of a dynamic system when observations are incomplete or affected by uncertainty.
+Methods for estimating the internal state of a dynamic system when observations are incomplete or affected by
+uncertainty.
 
 Concepts explored:
 
@@ -240,7 +191,8 @@ Concepts explored:
 
 **Automatic Differentiation · Numerical Calculus**
 
-Explores derivative computation by propagating derivative information through arithmetic operations and supported computational expressions.
+Explores derivative computation by propagating derivative information through arithmetic operations and
+supported computational expressions.
 
 Concepts explored:
 
@@ -260,7 +212,8 @@ Concepts explored:
 
 **Classical Mechanics · Physical Simulation**
 
-Explores the mathematical description of rigid-body motion under applied forces, torques, and inertial properties.
+Explores the mathematical description of rigid-body motion under applied forces, torques, and inertial
+properties.
 
 Concepts explored:
 
@@ -281,7 +234,8 @@ Concepts explored:
 
 **Numerical Optimization · Iterative Minimization**
 
-Explores numerical techniques for finding solutions that minimize objective functions under supported assumptions and constraints.
+Explores numerical techniques for finding solutions that minimize objective functions under supported
+assumptions and constraints.
 
 Concepts explored:
 
@@ -302,7 +256,8 @@ Concepts explored:
 
 **Motion Planning · Trajectory Generation**
 
-Focuses on constructing and evaluating paths or time-dependent motion profiles between states or spatial targets.
+Focuses on constructing and evaluating paths or time-dependent motion profiles between states or spatial
+targets.
 
 Concepts explored:
 
@@ -323,7 +278,9 @@ Concepts explored:
 
 ## Scientific Extensions
 
-The repository includes a separate experimental extension layer alongside the original eight Core Modules. These additions are organized by scientific domain at the repository root. They are not placed inside `src/VectorForge/`, so the original core library remains distinct from the broader research modules.
+The repository includes a separate experimental extension layer alongside the original eight Core Modules.
+These additions are organized by scientific domain at the repository root. They are not placed inside
+`src/VectorForge/`, so the original core library remains distinct from the broader research modules.
 
 The current extension package is organized around:
 
@@ -334,7 +291,8 @@ The current extension package is organized around:
 - **10 named simulation examples**
 - **10 numerical invariant and validation examples**
 
-That is **357 Lua files** across the extension package, excluding this README. This is a repository inventory count, not a claim that every module is a fully validated scientific solver.
+That is **357 Lua files** across the extension package, excluding this README. This is a repository inventory
+count, not a claim that every module is a fully validated scientific solver.
 
 ### Scientific domains
 
@@ -364,9 +322,11 @@ Each scientific domain contains three subfolders:
 - `models/` — model and state representations
 - `solvers/` — numerical procedures and solver-oriented modules
 
-Each domain folder also contains two additional support modules directly at its root. These provide domain-specific configuration, material data, constants, sampling rules, or helper functions.
+Each domain folder also contains two additional support modules directly at its root. These provide
+domain-specific configuration, material data, constants, sampling rules, or helper functions.
 
-The shared utilities live in the single root folder `VectorForgeShared/`. In Roblox Studio, this folder belongs under `ReplicatedStorage/VectorForgeShared`:
+The shared utilities live in the single root folder `VectorForgeShared/`. In Roblox Studio, this folder
+belongs under `ReplicatedStorage/VectorForgeShared`:
 
 | Module | Responsibility |
 |---|---|
@@ -380,7 +340,8 @@ The shared utilities live in the single root folder `VectorForgeShared/`. In Rob
 
 ### Module layout
 
-The Rojo project maps the whole library into `ReplicatedStorage`, matching the paths the modules require at runtime:
+The Rojo project maps the whole library into `ReplicatedStorage`, matching the paths the modules require at
+runtime:
 
 ```text
 ReplicatedStorage
@@ -392,15 +353,20 @@ ReplicatedStorage
     └── ... (15 domains, each with analysis/, models/, and solvers/)
 ```
 
-Domain modules load shared helpers from `VectorForgeShared`, core modules from `VectorForge`, and sibling domain modules through `VectorForgeDomains/<Domain>`.
+Domain modules load shared helpers from `VectorForgeShared`, core modules from `VectorForge`, and sibling
+domain modules through `VectorForgeDomains/<Domain>`.
 
 ### Integration with the Core Modules
 
-The extension modules are kept separate from `src/VectorForge/`. Their `VectorForgeShared/CoreRegistry.lua` provides a dependency-injection mechanism so a bootstrap script can register the actual Core Module instances.
+The extension modules are kept separate from `src/VectorForge/`. Their `VectorForgeShared/CoreRegistry.lua`
+provides a dependency-injection mechanism so a bootstrap script can register the actual Core Module instances.
 
-The registry does not guess module paths or automatically load the Core Modules. Register only modules that exist in the project and whose public APIs have been checked.
+The registry does not guess module paths or automatically load the Core Modules. Register only modules that
+exist in the project and whose public APIs have been checked.
 
-**Important:** use one shared folder named `VectorForgeShared`. Do not keep parallel copies under `shared`, `Shared`, and `VectorForgeShared`. Domain modules and bootstrap scripts should resolve the same `ReplicatedStorage/VectorForgeShared` instance.
+**Important:** use one shared folder named `VectorForgeShared`. Do not keep parallel copies under `shared`,
+`Shared`, and `VectorForgeShared`. Domain modules and bootstrap scripts should resolve the same
+`ReplicatedStorage/VectorForgeShared` instance.
 
 Example:
 
@@ -418,17 +384,25 @@ CoreRegistry.Configure({
 local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 ```
 
-The extension source represents mathematical states with numeric arrays and does not directly depend on Roblox spatial datatypes. This does not mean every algorithm is a complete physical solver or that every module has been validated against a reference implementation.
+The extension source represents mathematical states with numeric arrays and does not directly depend on Roblox
+spatial datatypes. This does not mean every algorithm is a complete physical solver or that every module has
+been validated against a reference implementation.
 
 ### Examples and validation files
 
-The `examples/` folder contains individually named numerical studies, including damped oscillator response, coupled state evolution, nonlinear response, energy decay, integration stability, and long-horizon state evolution.
+The `examples/` folder contains individually named numerical studies, including damped oscillator response,
+coupled state evolution, nonlinear response, energy decay, integration stability, and long-horizon state
+evolution.
 
-The extension additions in `tests/` include small numerical invariant checks. They are useful starting points for regression tests, but they are not a substitute for analytical benchmarks, dimensional checks, convergence studies, or verification against trusted scientific data.
+The extension additions in `tests/` include small numerical invariant checks. They are useful starting points
+for regression tests, but they are not a substitute for analytical benchmarks, dimensional checks, convergence
+studies, or verification against trusted scientific data.
 
 ### Research and production status
 
-The scientific extensions are experimental research scaffolding. Some modules expose reusable numerical routines and domain-specific calculations; others provide a foundation that still needs a problem-specific discretization, boundary conditions, constitutive laws, units, and solver strategy.
+The scientific extensions are experimental research scaffolding. Some modules expose reusable numerical
+routines and domain-specific calculations; others provide a foundation that still needs a problem-specific
+discretization, boundary conditions, constitutive laws, units, and solver strategy.
 
 Before using an extension in a production experience:
 
@@ -439,15 +413,20 @@ Before using an extension in a production experience:
 5. Profile execution cost in Roblox Studio.
 6. Verify any Core Module integration against the actual public API.
 
-These additions expand the repository's research scope; they do not change the installation steps for the original eight Core Modules.
+These additions expand the repository's research scope; they do not change the installation steps for the
+original eight Core Modules.
 
 ---
 
 ## How VectorForge works
 
-VectorForge provides a set of independent mathematical modules that can be used inside a Roblox experience. You define a problem or mathematical model, select the relevant module, provide the required inputs, and use the returned results in your own system.
+VectorForge provides a set of independent mathematical modules that can be used inside a Roblox experience.
+You define a problem or mathematical model, select the relevant module, provide the required inputs, and use
+the returned results in your own system.
 
-The diagram below gives a high-level overview of this workflow. It is a conceptual explanation of how a developer can use the library; it does not imply that all modules are automatically connected or that VectorForge runs a single fixed pipeline.
+The diagram below gives a high-level overview of this workflow. It is a conceptual explanation of how a
+developer can use the library; it does not imply that all modules are automatically connected or that
+VectorForge runs a single fixed pipeline.
 
 ![How VectorForge works — computation flow and module overview](docs/assets/how-vectorforge-works.png)
 
@@ -471,7 +450,8 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for more details.
 
 ## Examples
 
-The `examples/` directory contains standalone demonstrations showing how selected VectorForge modules can be used inside Roblox.
+The `examples/` directory contains standalone demonstrations showing how selected VectorForge modules can be
+used inside Roblox.
 
 | Example | Description |
 |---|---|
@@ -481,13 +461,15 @@ The `examples/` directory contains standalone demonstrations showing how selecte
 | Least-Squares Regression | Polynomial fitting using numerical linear algebra |
 | Integration Demo | Demonstrations involving the expanded module set |
 
-Each example is intended to be independently understandable and provide a starting point for further experimentation.
+Each example is intended to be independently understandable and provide a starting point for further
+experimentation.
 
 See [examples/README.md](examples/README.md).
 
 ## Experiments
 
-The `experiments/` directory contains exploratory scripts for visualizing mathematical concepts and investigating possible applications.
+The `experiments/` directory contains exploratory scripts for visualizing mathematical concepts and
+investigating possible applications.
 
 | Experiment | Description |
 |---|---|
@@ -499,14 +481,17 @@ The `experiments/` directory contains exploratory scripts for visualizing mathem
 
 These experiments are intended for exploration rather than production-ready simulation.
 
-Some demonstrations use simplified reference calculations or visualization adapters. For example, the celestial and orbital demonstrations use simplified Newtonian models, not general relativity. The Kalman visualization is a simplified smoothing demonstration rather than a complete EKF implementation.
+Some demonstrations use simplified reference calculations or visualization adapters. For example, the
+celestial and orbital demonstrations use simplified Newtonian models, not general relativity. The Kalman
+visualization is a simplified smoothing demonstration rather than a complete EKF implementation.
 
 See [experiments/README.md](experiments/README.md).
 
 
 ## Simulations
 
-The `simulations/` folder is where the project keeps a couple of standalone numerical models. They are useful when testing how a system changes over time without tying the calculation to a Roblox scene.
+The `simulations/` folder is where the project keeps a couple of standalone numerical models. They are useful
+when testing how a system changes over time without tying the calculation to a Roblox scene.
 
 The current scripts cover two different problems:
 
@@ -515,17 +500,24 @@ The current scripts cover two different problems:
 | `TwoBodyOrbit.lua` | Relative motion under a simplified Newtonian gravitational model |
 | `DampedOscillator.lua` | A mass attached to a spring with linear damping |
 
-Both use a fourth-order Runge–Kutta step. The caller supplies the initial state and time step, so the simulation clock and stopping conditions stay under the caller's control.
+Both use a fourth-order Runge–Kutta step. The caller supplies the initial state and time step, so the
+simulation clock and stopping conditions stay under the caller's control.
 
-The orbit example uses SI units: metres, metres per second, seconds, and cubic metres per second squared for the gravitational parameter. The oscillator uses metres, kilograms, seconds, newtons per metre, and newton-seconds per metre.
+The orbit example uses SI units: metres, metres per second, seconds, and cubic metres per second squared for
+the gravitational parameter. The oscillator uses metres, kilograms, seconds, newtons per metre, and
+newton-seconds per metre.
 
-These are intentionally small models. The orbit script does not account for additional bodies, atmospheric drag, collisions, or relativistic effects. The oscillator assumes a linear spring and linear viscous damping. Neither one should be treated as a production physics engine.
+These are intentionally small models. The orbit script does not account for additional bodies, atmospheric
+drag, collisions, or relativistic effects. The oscillator assumes a linear spring and linear viscous damping.
+Neither one should be treated as a production physics engine.
 
 See [simulations/README.md](simulations/README.md) for the setup, parameters, and limitations of each script.
 
 ## Datasets
 
-The `datasets/` folder holds reference values and sample data used by the project's scripts and experiments. Keeping the data separate from the algorithms makes it easier to reuse the same inputs and see exactly what a demonstration is working with.
+The `datasets/` folder holds reference values and sample data used by the project's scripts and experiments.
+Keeping the data separate from the algorithms makes it easier to reuse the same inputs and see exactly what a
+demonstration is working with.
 
 | File | Contents |
 |---|---|
@@ -533,30 +525,39 @@ The `datasets/` folder holds reference values and sample data used by the projec
 | `SolarSystem.lua` | Approximate masses, mean semi-major axes, orbital periods, and derived gravitational parameters for selected planets |
 | `MotionSamples.lua` | A short synthetic sequence of timestamped 2D position observations |
 
-The planetary values are rounded reference data, not precision ephemerides. The motion samples are generated examples, not measurements from a real sensor. Those distinctions matter when using the data in numerical comparisons or state-estimation experiments.
+The planetary values are rounded reference data, not precision ephemerides. The motion samples are generated
+examples, not measurements from a real sensor. Those distinctions matter when using the data in numerical
+comparisons or state-estimation experiments.
 
-If you add more data, include its units and say whether it is measured, synthetic, or approximate. It saves a lot of confusion later.
+If you add more data, include its units and say whether it is measured, synthetic, or approximate. It saves a
+lot of confusion later.
 
 See [datasets/README.md](datasets/README.md) for the data conventions and usage examples.
 
 ## Visualizations
 
-The `visualizations/` folder contains small Roblox helpers for displaying calculated results in a 3D scene. The idea is to keep the math and the drawing separate: a simulation or algorithm produces values, and a renderer turns those values into something you can inspect.
+The `visualizations/` folder contains small Roblox helpers for displaying calculated results in a 3D scene.
+The idea is to keep the math and the drawing separate: a simulation or algorithm produces values, and a
+renderer turns those values into something you can inspect.
 
 | Module | What it displays |
 |---|---|
 | `TrajectoryRenderer.lua` | A sequence of `Vector3` points connected by anchored segments |
 | `VectorFieldRenderer.lua` | Vector samples shown as direction indicators in 3D space |
 
-Both modules create a `Model` under the parent you provide. Their parts are anchored and non-collidable. When you are finished with a visualization, destroy the returned model to clean up the generated instances.
+Both modules create a `Model` under the parent you provide. Their parts are anchored and non-collidable. When
+you are finished with a visualization, destroy the returned model to clean up the generated instances.
 
-These helpers are meant for debugging and small demonstrations, not dense scientific plotting. A large number of parts can become expensive, especially if they are replicated or rebuilt frequently. Keep the sample count reasonable and profile the result in Studio.
+These helpers are meant for debugging and small demonstrations, not dense scientific plotting. A large number
+of parts can become expensive, especially if they are replicated or rebuilt frequently. Keep the sample count
+reasonable and profile the result in Studio.
 
 See [visualizations/README.md](visualizations/README.md) for examples and renderer options.
 
 ## Benchmarking
 
-The `benchmarks/` directory contains workload-oriented scripts for investigating the performance of selected mathematical operations.
+The `benchmarks/` directory contains workload-oriented scripts for investigating the performance of selected
+mathematical operations.
 
 Current benchmark areas include:
 
@@ -568,7 +569,8 @@ Current benchmark areas include:
 
 Benchmark results can vary with hardware, runtime conditions, input dimensions, and implementation details.
 
-Some scripts require adapters to connect their workload callbacks to the verified public APIs. Their presence does not mean comprehensive performance measurements have already been completed.
+Some scripts require adapters to connect their workload callbacks to the verified public APIs. Their presence
+does not mean comprehensive performance measurements have already been completed.
 
 Documentation:
 
@@ -602,7 +604,8 @@ Current topics include:
 - Bayesian state estimation.
 - Potential future algorithms and mathematical extensions.
 
-These notes document theoretical considerations and possible approaches during development. They are supplementary material, not formal mathematical verification.
+These notes document theoretical considerations and possible approaches during development. They are
+supplementary material, not formal mathematical verification.
 
 See [research/README.md](research/README.md).
 
@@ -610,7 +613,8 @@ See [research/README.md](research/README.md).
 
 ## Testing
 
-VectorForge includes regression and comprehensive test scripts covering important operations across its modules.
+VectorForge includes regression and comprehensive test scripts covering important operations across its
+modules.
 
 The current test areas include:
 
@@ -634,11 +638,14 @@ The current test areas include:
 4. Open the Output window.
 5. Inspect the test results.
 
-The suite provides an initial regression-testing foundation. It does not constitute formal mathematical verification or guarantee numerical stability.
+The suite provides an initial regression-testing foundation. It does not constitute formal mathematical
+verification or guarantee numerical stability.
 
 See [tests/README.md](tests/README.md).
 
-The module tree itself is checked by `tools/validate.py`, which counts the modules, rejects duplicate names and duplicate bodies, resolves require chains against the Rojo project tree, and can run a Luau compile pass over every module.
+The module tree itself is checked by `tools/validate.py`, which counts the modules, rejects duplicate names
+and duplicate bodies, resolves require chains against the Rojo project tree, and can run a Luau compile pass
+over every module.
 
 ### Validation
 
@@ -646,11 +653,16 @@ The module tree itself is checked by `tools/validate.py`, which counts the modul
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
 
-The script reports the module count per area (345 in total), duplicate names, duplicate normalized bodies, unresolved require chains, and compile results. When `--luau-compile` is given, it also runs the core regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler. It exits non-zero when any check fails. The compile pass is optional; without `--luau-compile` the structural checks still run. The same check runs in CI on pushes to `main` and on pull requests.
+The script reports the module count per area (345 in total), duplicate names, duplicate normalized bodies,
+unresolved require chains, and compile results. When `--luau-compile` is given, it also runs the core
+regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler. It exits
+non-zero when any check fails. The compile pass is optional; without `--luau-compile` the structural checks
+still run. The same check runs in CI on pushes to `main` and on pull requests.
 
 ## Performance Considerations
 
-Numerical algorithms can become expensive depending on their input dimensions, iteration counts, and execution frequency.
+Numerical algorithms can become expensive depending on their input dimensions, iteration counts, and execution
+frequency.
 
 When using VectorForge, consider:
 
@@ -754,49 +766,57 @@ VectorForge/
 <details>
 <summary><strong>Is VectorForge a replacement for Roblox Vector3 or CFrame?</strong></summary>
 
-No. VectorForge explores mathematical operations that go beyond conventional vector and transformation utilities. Roblox's built-in APIs remain useful and appropriate for many everyday development tasks.
+No. VectorForge explores mathematical operations that go beyond conventional vector and transformation
+utilities. Roblox's built-in APIs remain useful and appropriate for many everyday development tasks.
 
 </details>
 
 <details>
 <summary><strong>Is VectorForge production-ready?</strong></summary>
 
-Not yet. It is an experimental project. APIs, numerical behavior, performance, and implementation details may change.
+Not yet. It is an experimental project. APIs, numerical behavior, performance, and implementation details may
+change.
 
 </details>
 
 <details>
 <summary><strong>Can I use individual modules separately?</strong></summary>
 
-The library is organized into separate mathematical modules, intended to operate independently where practical. Check the API documentation for the available functionality and dependencies.
+The library is organized into separate mathematical modules, intended to operate independently where
+practical. Check the API documentation for the available functionality and dependencies.
 
 </details>
 
 <details>
 <summary><strong>What are the simulations, datasets, and visualizations folders for?</strong></summary>
 
-They sit alongside the core library. `simulations/` contains small time-stepped models, `datasets/` keeps reference and example inputs, and `visualizations/` contains Roblox helpers for displaying results. They are supporting material and do not change how the core modules are installed.
+They sit alongside the core library. `simulations/` contains small time-stepped models, `datasets/` keeps
+reference and example inputs, and `visualizations/` contains Roblox helpers for displaying results. They are
+supporting material and do not change how the core modules are installed.
 
 </details>
 
 <details>
 <summary><strong>Does VectorForge include performance benchmarks?</strong></summary>
 
-It includes benchmark scripts for selected workloads. Some require adapters, and comprehensive benchmark results have not yet been established.
+It includes benchmark scripts for selected workloads. Some require adapters, and comprehensive benchmark
+results have not yet been established.
 
 </details>
 
 <details>
 <summary><strong>Where can I find usage examples?</strong></summary>
 
-Check the `examples/` directory and [examples/README.md](examples/README.md). The `simulations/` and `visualizations/` folders also contain focused demonstrations.
+Check the `examples/` directory and [examples/README.md](examples/README.md). The `simulations/` and
+`visualizations/` folders also contain focused demonstrations.
 
 </details>
 
 <details>
 <summary><strong>Can I contribute?</strong></summary>
 
-Yes. Technical feedback, bug reports, suggestions, and contributions are welcome. Please review the contribution guidelines before submitting changes.
+Yes. Technical feedback, bug reports, suggestions, and contributions are welcome. Please review the
+contribution guidelines before submitting changes.
 
 </details>
 
@@ -806,14 +826,18 @@ Yes. Technical feedback, bug reports, suggestions, and contributions are welcome
 <details>
 <summary><strong>Are the scientific domain folders part of the original Core Modules?</strong></summary>
 
-They are a separate experimental extension layer at the repository root. The original eight Core Modules remain under `src/VectorForge/`. The extensions can be developed and tested independently, with optional Core Module dependencies registered through `VectorForgeShared/CoreRegistry.lua`.
+They are a separate experimental extension layer at the repository root. The original eight Core Modules
+remain under `src/VectorForge/`. The extensions can be developed and tested independently, with optional Core
+Module dependencies registered through `VectorForgeShared/CoreRegistry.lua`.
 
 </details>
 
 <details>
 <summary><strong>Are all scientific extension modules complete and validated solvers?</strong></summary>
 
-No. The extensions are research scaffolding. Each module must be checked for its mathematical assumptions, units, boundary conditions, convergence, numerical stability, and compatibility with the actual Core Module APIs before production use.
+No. The extensions are research scaffolding. Each module must be checked for its mathematical assumptions,
+units, boundary conditions, convergence, numerical stability, and compatibility with the actual Core Module
+APIs before production use.
 
 </details>
 
@@ -832,7 +856,9 @@ The `docs/` directory contains the technical references for VectorForge.
 - [Datasets](datasets/README.md) — Reference values, units, and sample data.
 - [Visualizations](visualizations/README.md) — Scene-rendering helpers and usage.
 
-The scientific extension folders currently document their module intent in source-level descriptions and this repository overview. Domain-specific API references and validation reports should be added as those modules are verified.
+The scientific extension folders currently document their module intent in source-level descriptions and this
+repository overview. Domain-specific API references and validation reports should be added as those modules
+are verified.
 
 ## Contributing
 

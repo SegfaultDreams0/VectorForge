@@ -10,6 +10,7 @@ Changes currently under development and not yet associated with a published vers
 
 ### Repository tooling
 
+- README overview and quick start rewritten in plainer language.
 - Rojo project now maps the shared modules and all fifteen scientific domains into `ReplicatedStorage` alongside the core modules.
 - Added `tools/validate.py` module validation: counts, duplicate checks, require resolution, and an optional Luau compile pass.
 - Added StyLua and Selene configuration matching the existing code style.

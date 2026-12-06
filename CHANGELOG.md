@@ -10,6 +10,10 @@ Changes currently under development and not yet associated with a published vers
 
 ### Repository tooling
 
+- README badges reduced to license, language, and CI status; Darija language link label corrected.
+- Extensions, examples, and repository structure sections trimmed; duplicated structure table removed; added the missing tests/README.md the README links to.
+- Core module sections condensed to short paragraphs with verified usage examples.
+- README overview and quick start rewritten in plainer language.
 - Rojo project now maps the shared modules and all fifteen scientific domains into `ReplicatedStorage` alongside the core modules.
 - Added `tools/validate.py` module validation: counts, duplicate checks, require resolution, and an optional Luau compile pass.
 - Added StyLua and Selene configuration matching the existing code style.

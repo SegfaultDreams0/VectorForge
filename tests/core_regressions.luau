@@ -138,6 +138,76 @@ local function Run(Registry: { [string]: any })
         )
     end)
 
+    Case("numerical integration exponential decay", function()
+        local Integration = Registry.NumericalIntegration
+        local State, Report = Integration.Integrate(function(_Time: number, State: { number })
+            return {-State[1]}
+        end, 0, 1, {1}, {Tolerance = 1e-8})
+        Check(
+            "numerical integration exponential decay",
+            State ~= nil and math.abs(State[1] - math.exp(-1)) < 1e-7 and Report.FinalTime == 1,
+            "state=" .. tostring(State and State[1])
+        )
+        local Fixed = Integration.Integrate(function(_Time: number, State: { number })
+            return {-State[1]}
+        end, 0, 1, {1}, {Method = "RK4", StepSize = 0.01})
+        Check(
+            "numerical integration rk4 decay",
+            Fixed ~= nil and math.abs(Fixed[1] - math.exp(-1)) < 1e-8,
+            "state=" .. tostring(Fixed and Fixed[1])
+        )
+    end)
+
+    Case("numerical integration harmonic period", function()
+        local Integration = Registry.NumericalIntegration
+        local State = Integration.Integrate(function(_Time: number, State: { number })
+            return {State[2], -State[1]}
+        end, 0, 2 * math.pi, {1, 0}, {Tolerance = 1e-9})
+        Check(
+            "numerical integration harmonic period",
+            State ~= nil and math.abs(State[1] - 1) < 1e-6 and math.abs(State[2]) < 1e-6,
+            "state=" .. tostring(State and State[1]) .. "," .. tostring(State and State[2])
+        )
+        local Logistic = Integration.Integrate(function(_Time: number, State: { number })
+            return {State[1] * (1 - State[1])}
+        end, 0, 2, {0.5}, {Tolerance = 1e-9})
+        Check(
+            "numerical integration logistic",
+            Logistic ~= nil and math.abs(Logistic[1] - 1 / (1 + math.exp(-2))) < 1e-7,
+            "state=" .. tostring(Logistic and Logistic[1])
+        )
+    end)
+
+    Case("numerical integration tiny interval", function()
+        local Integration = Registry.NumericalIntegration
+        local State = Integration.Integrate(function(_Time: number, State: { number })
+            return {-State[1]}
+        end, 0, 1e-13, {1}, {Tolerance = 1e-9})
+        Check(
+            "numerical integration tiny interval",
+            State ~= nil and math.abs(State[1] - 1) < 1e-12,
+            "state=" .. tostring(State and State[1])
+        )
+    end)
+
+    Case("numerical integration failure paths", function()
+        local Integration = Registry.NumericalIntegration
+        local State, Failure = Integration.Integrate(function(_Time: number, State: { number })
+            return {-State[1]}
+        end, 0, 10, {1}, {Tolerance = 1e-12, MaximumSteps = 3})
+        Check(
+            "numerical integration maximum steps",
+            State == nil and type(Failure) == "string",
+            "failure=" .. tostring(Failure)
+        )
+        local Success = pcall(function()
+            Integration.StepRK4(function(_Time: number, _State: { number })
+                return {1, 2}
+            end, 0, {1}, 0.1)
+        end)
+        Check("numerical integration derivative dimension", Success == false)
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

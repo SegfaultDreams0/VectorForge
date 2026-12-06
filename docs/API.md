@@ -20,6 +20,7 @@ It serves as a technical reference for developers integrating VectorForge into t
 - [RigidBodyDynamics](#6-rigidbodydynamics)
 - [NumericalOptimization](#7-numericaloptimization)
 - [TrajectoryPlanning](#8-trajectoryplanning)
+- [NumericalIntegration](#9-numericalintegration)
 - [Data Representations](#data-representations)
 - [Numerical Considerations](#numerical-considerations)
 - [Error Handling](#error-handling)
@@ -69,6 +70,7 @@ Modules should be required only when their functionality is needed.
 | RigidBodyDynamics | Classical Mechanics | Rigid-body dynamics calculations |
 | NumericalOptimization | Numerical Optimization | Objective minimization |
 | TrajectoryPlanning | Motion Planning | Planned trajectory construction and evaluation |
+| NumericalIntegration | Numerical Integration | ODE stepping for flat-array states |
 
 ---
 
@@ -500,6 +502,33 @@ Evaluate planned motion at supported parameters or times.
 ### Implementation Considerations
 
 The exact trajectory representation, boundary-condition model, continuity guarantees, and relationship to DifferentialPathGeometry must be verified against the source implementation.
+
+## 9. NumericalIntegration
+
+**Mathematical Domain:** Numerical Integration of Ordinary Differential Equations.
+
+NumericalIntegration steps an ordinary differential equation forward or backward over flat number-array states, the same state shape BayesianStateEstimation uses. `Integrate` adapts its step to a tolerance with the Dormand-Prince RK45 pair; `StepRK4` and `StepRK45` expose single steps for callers whose step size is fixed by a physics tick.
+
+### Mathematical Concepts
+
+- Explicit Runge-Kutta methods (RK4, Dormand-Prince RK45).
+- Adaptive step-size control against a combined absolute/relative tolerance.
+- Step rejection and error-norm estimation.
+- Backward integration over a reversed time interval.
+
+### Core Mathematical Responsibilities
+
+**Adaptive Integration**
+
+`Integrate(Derivative, StartTime, EndTime, InitialState, Configuration)` returns the final state and a report table `{Steps, RejectedSteps, Evaluations, FinalTime, FinalStepSize}`. `Derivative(Time, State)` returns a same-length flat array. Configuration fields: `Method` ("RK45" by default, or "RK4"), `StepSize`, `Tolerance` (default 1e-6), `MaximumSteps` (default 10000).
+
+**Single Steps**
+
+`StepRK4(Derivative, Time, State, StepSize)` returns the next state. `StepRK45(Derivative, Time, State, StepSize, Tolerance)` returns the next state, the error norm (at or below 1 means the step meets the tolerance), and the suggested next step size.
+
+### Implementation Considerations
+
+Failure behavior splits two ways. Exhausting `MaximumSteps` or shrinking the step until time no longer advances returns `nil` plus a message, so check for `nil` before reading the state. Invalid inputs (a derivative returning the wrong dimension or non-finite values, a zero step size, a non-positive tolerance) assert, matching the rest of the core. Neither function yields. Both methods are explicit: stiff systems stay correct but take many small steps, and there is no implicit solver or Vector3 state shortcut yet.
 
 ## Data Representations
 

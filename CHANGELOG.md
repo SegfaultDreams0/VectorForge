@@ -10,6 +10,8 @@ Changes currently under development and not yet associated with a published vers
 
 ### Repository tooling
 
+- Documented `NumericalIntegration` in the README and API reference; module counts updated to nine core and 346 total.
+- Added numerical integration regression cases covering decay, harmonic period, tiny intervals, and failure paths.
 - README badges reduced to license, language, and CI status; Darija language link label corrected.
 - Extensions, examples, and repository structure sections trimmed; duplicated structure table removed; added the missing tests/README.md the README links to.
 - Core module sections condensed to short paragraphs with verified usage examples.
@@ -34,6 +36,7 @@ Changes currently under development and not yet associated with a published vers
 ### Added
 
 #### Core Modules
+- `NumericalIntegration` — RK4 and adaptive Dormand-Prince RK45 ODE stepping for flat-array states.
 - `AutomaticDifferentiation` — experimental automatic differentiation utilities.
 - `RigidBodyDynamics` — rigid-body motion and dynamics calculations.
 - `NumericalOptimization` — numerical optimization methods.

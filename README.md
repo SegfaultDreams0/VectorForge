@@ -16,9 +16,9 @@
 
 </div>
 
-VectorForge is a computational mathematics library for Roblox Luau. The core is eight modules in
+VectorForge is a computational mathematics library for Roblox Luau. The core is nine modules in
 `src/VectorForge/`: rotations and poses, linear algebra, state estimation, curve geometry, automatic
-differentiation, rigid-body dynamics, optimization, and trajectory planning. Around that core sits a larger
+differentiation, rigid-body dynamics, optimization, trajectory planning, and numerical integration. Around that core sits a larger
 experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in
 `VectorForgeShared/`.
 
@@ -75,6 +75,7 @@ lists the operations, parameters, and return values.
 | `RigidBodyDynamics` | Rigid bodies with forces, torques, impulses, and quaternion orientation |
 | `NumericalOptimization` | Gradient descent, Newton, BFGS, and Levenberg-Marquardt minimizers |
 | `TrajectoryPlanning` | Quintic, trapezoidal, and S-curve motion profiles; path time parameterization |
+| `NumericalIntegration` | RK4 and adaptive Dormand-Prince RK45 ODE stepping for flat-array states |
 
 Most modules stand alone. The exceptions are `BayesianStateEstimation` and `NumericalOptimization`, which
 build on `SpectralLinearAlgebra` and `AutomaticDifferentiation`, and `RigidBodyDynamics`, which uses
@@ -217,6 +218,19 @@ local Position, Velocity = Profile:Evaluate(3)
 -- Position is 4 and Velocity is 2: two seconds accelerating, then cruising
 ```
 
+### NumericalIntegration
+
+ODE stepping for flat-array states, the same shape `BayesianStateEstimation` uses. `StepRK4` takes one fixed step. `Integrate` runs to an end time and adapts its step to a tolerance (Dormand-Prince RK45), which is the one to reach for unless your step size is already fixed by a physics tick. It returns the final state plus a report with step and rejection counts, or `nil` plus a message when it runs out of steps or the step underflows, so check for `nil` before reading the state. Both methods are explicit: on a stiff system (fast decay next to slow motion, like a spring with stiffness in the thousands) RK45 stays correct but takes many small steps. There is no implicit solver yet.
+
+```lua
+local Integration = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("NumericalIntegration"))
+
+local State = Integration.Integrate(function(Time, Y)
+    return {Y[2], -Y[1]}
+end, 0, 2 * math.pi, {1, 0}, {Tolerance = 1e-9})
+-- State is {1, 0} again after one full period, within the tolerance
+```
+
 ---
 
 ## Scientific Extensions
@@ -345,15 +359,16 @@ The module tree itself is checked by `tools/validate.py`:
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
 
-It counts modules per area (345 in total), rejects duplicate names and duplicate normalized bodies, resolves
+It counts modules per area (346 in total), rejects duplicate names and duplicate normalized bodies, resolves
 require chains against the Rojo project tree, and, when `--luau-compile` is given, compiles every module and
 runs the core regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler.
 It exits non-zero when any check fails, and the same command runs in CI on pushes to `main` and on pull
 requests.
 
 The regression cases pin down behavior that has broken before: the EKF measurement residual, two-sample time
-parameterization, the SVD rank cutoff at large scale, Newton's finite-difference Hessian fallback, and
-line-search backtracking past non-finite trial points. New core fixes are expected to add a case here that
+parameterization, the SVD rank cutoff at large scale, Newton's finite-difference Hessian fallback,
+line-search backtracking past non-finite trial points, and numerical integration over decay, harmonic,
+tiny-interval, and failure-path cases. New core fixes are expected to add a case here that
 fails without the fix.
 
 ## Performance Notes
@@ -368,7 +383,7 @@ benchmarked.
 
 ```text
 VectorForge/
-├── src/VectorForge/        8 core modules
+├── src/VectorForge/        9 core modules
 ├── VectorForgeShared/      7 shared utility modules
 ├── <15 domain folders>/    330 extension modules (analysis/, models/, solvers/)
 ├── examples/               Studio demonstrations

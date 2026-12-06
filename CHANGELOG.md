@@ -34,6 +34,7 @@ Changes currently under development and not yet associated with a published vers
 ### Added
 
 #### Core Modules
+- `NumericalIntegration` — RK4 and adaptive Dormand-Prince RK45 ODE stepping for flat-array states.
 - `AutomaticDifferentiation` — experimental automatic differentiation utilities.
 - `RigidBodyDynamics` — rigid-body motion and dynamics calculations.
 - `NumericalOptimization` — numerical optimization methods.

@@ -1,126 +1,109 @@
 <div align="center">
-
+ 
 # VectorForge
-
-<img width="2048" height="280" alt="github jan banner" src="https://github.com/SegfaultDreams0/VectorForge/blob/main/docs/assets/vectorforge-banner.png" />
-
-### Advanced Computational Mathematics for Roblox Luau
-
+ 
+<img width="2048" height="280" alt="VectorForge banner" src="docs/assets/vectorforge-banner.png" />
+ 
+### Serious math for Roblox Luau
+ 
 **English** · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) ·
 [한국어](docs/readme/README_ko.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) ·
 [العربية](docs/readme/README_ar.md) · [Darija](docs/readme/README_darija.md)
-
+ 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Language: Luau](https://img.shields.io/badge/Language-Luau-blue?style=flat-square)](https://luau.org/)
 [![Validate modules](https://github.com/SegfaultDreams0/VectorForge/actions/workflows/validate.yml/badge.svg)](https://github.com/SegfaultDreams0/VectorForge/actions/workflows/validate.yml)
-
+ 
 </div>
-
-VectorForge is a computational mathematics library for Roblox Luau. The core is eight modules in
-`src/VectorForge/`: rotations and poses, linear algebra, state estimation, curve geometry, automatic
-differentiation, rigid-body dynamics, optimization, and trajectory planning. Around that core sits a larger
-experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in
-`VectorForgeShared/`.
-
-The project is experimental. Core APIs can still change, and the extension modules are research scaffolding
-rather than validated solvers, so check a module's assumptions and units before trusting it in a live
-experience.
-
-## Quick Start
-
-### Rojo
-
+ 
+Roblox gives you `Vector3` and `CFrame`. After that you're on your own.
+ 
+VectorForge is the stuff I kept needing and kept rewriting: quaternions and Lie groups, linear algebra, Kalman filters, splines, autodiff, rigid-body dynamics, optimizers and trajectory planning. Eight core modules, all in plain Luau, all in `src/VectorForge/`.
+ 
+On top of that there's a big experimental pile: 330 modules across 15 science domains (fluids, quantum, orbital mechanics and so on). Fair warning: that part is rough. More on it [below](#the-experimental-stuff).
+ 
+**Status:** experimental. APIs can change. Don't ship it to a live game without testing your own use case first.
+ 
+---
+ 
+## Install
+ 
+With Rojo:
+ 
 ```bash
 rojo build default.project.json -o VectorForge.rbxlx
 ```
-
-The project file maps `src/VectorForge` to `ReplicatedStorage/VectorForge`, `VectorForgeShared/` to
-`ReplicatedStorage/VectorForgeShared`, and the fifteen domain folders under
-`ReplicatedStorage/VectorForgeDomains` with PascalCase names, matching the paths the modules require at
-runtime.
-
-### Manual install
-
-Copy the ModuleScripts from `src/VectorForge/` into a `VectorForge` folder in `ReplicatedStorage`, and the
-contents of `VectorForgeShared/` into `ReplicatedStorage/VectorForgeShared`, keeping the original names. The
-domain folders are optional; if you use them, place each under
-`ReplicatedStorage/VectorForgeDomains/<PascalCaseDomain>` with its `analysis/`, `models/`, and `solvers/`
-subfolders intact.
-
-### First call
-
+ 
+The project file puts everything where it belongs (`ReplicatedStorage/VectorForge`, `VectorForgeShared`, and `VectorForgeDomains`).
+ 
+Without Rojo: copy the ModuleScripts from `src/VectorForge/` into a `VectorForge` folder in `ReplicatedStorage`, and copy `VectorForgeShared/` next to it. Don't rename anything. The domain folders are optional; if you want them, put each one under `ReplicatedStorage/VectorForgeDomains/<PascalCaseName>` and keep `analysis/`, `models/` and `solvers/` as they are.
+ 
+## Try it
+ 
 ```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Lie = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("LieGroupKinematics"))
-
+ 
 local Rotation = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
 local Rotated = Lie.Quaternion.Rotate(Rotation, Vector3.new(1, 0, 0))
--- Rotated is (0, 1, 0), up to floating-point error
+-- ~(0, 1, 0)
 ```
-
-Every module is loaded the same way, by name from the `VectorForge` folder. The [API reference](docs/API.md)
-lists the operations, parameters, and return values.
-
+ 
+Every other module works the same way: grab it from the `VectorForge` folder and `require` it. Full operations and signatures are in the [API reference](docs/API.md).
+ 
 ---
-
-## Core Modules
-
+ 
+## Core modules
+ 
 | Module | What it does |
 |---|---|
 | `LieGroupKinematics` | Quaternions, SO(3)/SE(3) poses, exp/log maps, slerp |
-| `SpectralLinearAlgebra` | Dense and sparse linear algebra: LU, QR, Cholesky, SVD, eigen, iterative solvers |
-| `BayesianStateEstimation` | EKF and UKF state estimation with measurement gating |
-| `DifferentialPathGeometry` | Hermite, Bezier, Catmull-Rom, and B-spline curves with arc-length tools |
-| `AutomaticDifferentiation` | Forward-mode dual numbers; derivatives, gradients, Jacobians, Hessians |
-| `RigidBodyDynamics` | Rigid bodies with forces, torques, impulses, and quaternion orientation |
-| `NumericalOptimization` | Gradient descent, Newton, BFGS, and Levenberg-Marquardt minimizers |
-| `TrajectoryPlanning` | Quintic, trapezoidal, and S-curve motion profiles; path time parameterization |
-
-Most modules stand alone. The exceptions are `BayesianStateEstimation` and `NumericalOptimization`, which
-build on `SpectralLinearAlgebra` and `AutomaticDifferentiation`, and `RigidBodyDynamics`, which uses
-`SpectralLinearAlgebra` for inertia solves and `LieGroupKinematics` for orientation. Copy those dependencies
-along when installing a single module by hand; the Rojo project already maps everything.
-
+| `SpectralLinearAlgebra` | LU, QR, Cholesky, SVD, eigen, iterative solvers, sparse matrices |
+| `BayesianStateEstimation` | EKF and UKF with measurement gating |
+| `DifferentialPathGeometry` | Hermite, Bezier, Catmull-Rom and B-spline curves, arc-length tools |
+| `AutomaticDifferentiation` | Forward-mode dual numbers: derivatives, gradients, Jacobians, Hessians |
+| `RigidBodyDynamics` | Bodies with forces, torques, impulses and quaternion orientation |
+| `NumericalOptimization` | Gradient descent, Newton, BFGS, Levenberg-Marquardt |
+| `TrajectoryPlanning` | Quintic, trapezoidal and S-curve profiles, path time parameterization |
+ 
+Most of them stand alone. The exceptions:
+ 
+- `BayesianStateEstimation` and `NumericalOptimization` need `SpectralLinearAlgebra` and `AutomaticDifferentiation`.
+- `RigidBodyDynamics` needs `SpectralLinearAlgebra` and `LieGroupKinematics`.
+ 
+If you copy one of those by hand, copy its dependencies too. Rojo handles this for you.
+ 
 ### LieGroupKinematics
-
-Rotations are unit quaternions stored as plain `{W, X, Y, Z}` tables. A pose pairs a rotation with a
-translation, and the module covers the usual SO(3) and SE(3) work: composition, inverse, point and vector
-transforms, exp/log maps between twists and poses, slerp, and conversion to and from `CFrame`.
-
+ 
+Rotations are unit quaternions stored as plain `{W, X, Y, Z}` tables. A pose is a rotation plus a translation. You get composition, inversion, point/vector transforms, exp/log, slerp, and conversion to and from `CFrame`.
+ 
 ```lua
-local Lie = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("LieGroupKinematics"))
-
 local Turn = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
 local Pose = Lie.Pose.New(Turn, Vector3.new(2, 0, 0))
 local Point = Lie.Pose.TransformPoint(Pose, Vector3.new(1, 0, 0))
--- Point is (2, 1, 0): rotated a quarter turn about Z, then translated
+-- (2, 1, 0): rotated a quarter turn about Z, then moved 2 along X
 ```
-
+ 
 ### SpectralLinearAlgebra
-
-Matrices are arrays of row arrays, vectors are flat arrays. `Solve` runs an LU factorization with partial
-pivoting and returns `nil` plus a message for a singular matrix instead of throwing, which makes it easy to
-branch on failure. The module also has QR, Cholesky, SVD with a rank cutoff shared by `Rank`, symmetric eigen
-decomposition, conjugate gradient variants, least squares, and a sparse matrix type.
-
+ 
+Matrices are arrays of rows, vectors are flat arrays. `Solve` uses LU with partial pivoting, and if the matrix is singular it returns `nil` plus an error message instead of throwing. Check for it.
+ 
 ```lua
 local LinearAlgebra = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("SpectralLinearAlgebra"))
-
+ 
 local Solution = LinearAlgebra.Solve({{2, 1}, {1, 3}}, {5, 10})
--- Solution is {1, 3}
+-- {1, 3}
 ```
-
+ 
+Also in here: QR, Cholesky, SVD (`Rank` uses the same cutoff), symmetric eigen, conjugate gradient, least squares.
+ 
 ### BayesianStateEstimation
-
-Two filters share one configuration shape: `new` builds an extended Kalman filter and `UKF.new` an unscented
-one. You supply transition and measurement callbacks plus noise covariances; Jacobians come from finite
-differences by default, or from `AutomaticDifferentiation` with `JacobianMethod = "automatic"`. Updates are
-gated, so a wild observation is rejected instead of dragging the estimate with it, and `FuseEstimates`
-combines independent estimates.
-
+ 
+`new` gives you an EKF, `UKF.new` gives you a UKF. You pass in the transition and measurement functions plus the noise matrices. Jacobians are finite differences by default; set `JacobianMethod = "automatic"` to use autodiff instead. There's also measurement gating (throw out observations that are way off) and `FuseEstimates`.
+ 
 ```lua
 local Bayesian = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("BayesianStateEstimation"))
-
+ 
 local Filter = Bayesian.new({
     InitialState = {0},
     InitialCovariance = {{1}},
@@ -130,290 +113,174 @@ local Filter = Bayesian.new({
 })
 Filter:Update({10})
 local Estimate = Filter:GetEstimate()
--- Estimate.State[1] is close to 10; the measurement pulled it there
+-- Estimate.State[1] ends up close to 10
 ```
-
+ 
 ### DifferentialPathGeometry
-
-`Curve.new` builds a piecewise Hermite curve from points, deriving tangents by finite differences when you do
-not supply them. On top of evaluation and derivatives it provides curvature, torsion, arc length by numerical
-integration, arc-length sampling, parallel-transport frames (which avoid the flips Frenet frames make at
-inflection points), and closest-point lookup. `Bezier`, `CatmullRom`, and `BSpline` constructors build the
-same curve interface from control points.
-
+ 
+`Curve.new` builds a piecewise Hermite curve from points (tangents are estimated if you don't give any). You can evaluate it and its derivatives, get curvature and torsion, measure arc length, sample by arc length, or find the closest point. It also does parallel-transport frames, which don't flip at inflection points the way Frenet frames do. `Bezier`, `CatmullRom` and `BSpline` share the same interface.
+ 
 ```lua
 local PathGeometry = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("DifferentialPathGeometry"))
-
+ 
 local Path = PathGeometry.new({Vector3.new(0, 0, 0), Vector3.new(1, 1, 0), Vector3.new(2, 0, 0)})
 local Length = Path:ArcLength()
 local Midpoint = Path:Evaluate(0.5)
--- Length is a little over 2; Midpoint sits near (1, 1, 0)
+-- Length a bit over 2, Midpoint near (1, 1, 0)
 ```
-
+ 
 ### AutomaticDifferentiation
-
-Forward-mode differentiation with dual numbers: each value carries its derivative through overloaded
-arithmetic, so a function written with dual-compatible operations yields exact derivatives in one pass.
-`Derivative`, `Gradient`, `Jacobian`, and `Hessian` wrap that up for scalar and vector functions. Inside a
-differentiated function, use the module's `Sin`, `Cos`, `Exp`, and friends instead of `math.*`, which would
-drop the derivative part.
-
+ 
+Forward-mode, dual numbers. You get `Derivative`, `Gradient`, `Jacobian` and `Hessian`. One thing that will bite you: inside a function you're differentiating, use the module's own `Sin`, `Cos`, `Exp` etc., not `math.*`. The built-in math functions throw away the derivative.
+ 
 ```lua
 local AD = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("AutomaticDifferentiation"))
-
+ 
 local Slope = AD.Derivative(function(X) return X * X end, 3)
--- Slope is 6
+-- 6
 ```
-
+ 
 ### RigidBodyDynamics
-
-A `Body` holds mass, an inertia tensor (a `Vector3` of principal moments or a symmetric 3x3 matrix), position,
-quaternion orientation, and linear and angular velocity. `ApplyForce` at a world point also accumulates the
-resulting torque; `Step(DeltaTime)` integrates velocity and position, solves for angular acceleration through
-the world inertia, and advances orientation with a quaternion exponential increment. Gravity defaults to
-`workspace.Gravity` and can be overridden per body.
-
+ 
+A `Body` holds mass, inertia, position, orientation and velocities. Inertia can be a `Vector3` of principal moments or a symmetric 3x3 matrix. Apply a force at a world-space point and the torque comes along for free. `Step(dt)` integrates it. Gravity defaults to `workspace.Gravity` and you can override it per body.
+ 
 ```lua
 local RigidBody = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("RigidBodyDynamics"))
-
+ 
 local Body = RigidBody.new({
     Mass = 2,
     Position = Vector3.new(0, 10, 0),
     Gravity = Vector3.new(0, -196.2, 0),
 })
 local State = Body:Step(1 / 60)
--- State.Position.Y is below 10; gravity pulled the body down for one step
+-- State.Position.Y is a little under 10
 ```
-
+ 
 ### NumericalOptimization
-
-Four minimizers over array points: `GradientDescent`, `Newton`, `BFGS`, and `LevenbergMarquardt`. Each takes
-an objective function and returns the point plus a report table with a `Converged` flag. Gradients come from
-`AutomaticDifferentiation` unless you pass your own; when AD cannot evaluate an objective, Newton falls back
-to a finite-difference Hessian, and the line search backtracks instead of aborting when a trial point
-evaluates to NaN or infinity.
-
+ 
+Four minimizers: `GradientDescent`, `Newton`, `BFGS`, `LevenbergMarquardt`. Each returns the point and a report with a `Converged` flag. Gradients come from autodiff unless you pass your own. If autodiff can't handle your function, Newton falls back to a finite-difference Hessian, and the line search backs off when it hits NaN or infinity instead of giving up.
+ 
 ```lua
 local Optimization = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("NumericalOptimization"))
-
+ 
 local Point, Report = Optimization.Newton(function(P)
     return (P[1] - 1) ^ 2 + (P[2] - 2) ^ 2
 end, {0, 0})
--- Report.Converged is true and Point is close to {1, 2}
+-- Report.Converged == true, Point ~ {1, 2}
 ```
-
+ 
 ### TrajectoryPlanning
-
-Scalar motion profiles first: `Quintic` matches position, velocity, and acceleration at both ends,
-`Trapezoidal` and `SCurve` move a distance under velocity, acceleration, and jerk limits. `TimeParameterize`
-then assigns speeds and times to samples along an arc-length path, including the two-sample case, where the
-duration comes from the triangular or trapezoidal profile directly.
-
+ 
+Scalar motion profiles. `Quintic` matches position, velocity and acceleration at both ends. `Trapezoidal` and `SCurve` move you a given distance within velocity, acceleration and jerk limits. `TimeParameterize` puts speeds and timestamps on samples along an arc-length path, including the two-sample case.
+ 
 ```lua
 local Trajectory = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("TrajectoryPlanning"))
-
+ 
 local Profile = Trajectory.Trapezoidal(10, 2, 1)
 local Position, Velocity = Profile:Evaluate(3)
--- Position is 4 and Velocity is 2: two seconds accelerating, then cruising
+-- Position 4, Velocity 2: two seconds speeding up, then cruising
 ```
-
+ 
 ---
-
-## Scientific Extensions
-
-Alongside the core there is a separate extension layer at the repository root: fifteen domain folders, each
-with `analysis/`, `models/`, and `solvers/` subfolders plus two support modules, for 330 modules in total.
-They are not part of `src/VectorForge/` and the core installs without them.
-
-| Domain folder | Covers |
-|---|---|
-| `fluid-dynamics/` | Flow models, momentum equations, transport |
-| `control-systems/` | State-space models, feedback, observers, stability |
-| `finite-element-methods/` | Element formulations, quadrature, assembly |
-| `signal-processing/` | Discrete transforms, filtering, convolution, sampling |
-| `tensor-calculus/` | Tensor storage, contractions, metrics |
-| `differential-equations/` | Initial-value integration, boundary-value problems |
-| `computational-geometry/` | Parametric curves, geometric predicates, mesh concepts |
-| `optimization-methods/` | Gradient methods, line searches, least-squares objectives |
-| `quantum-mechanics/` | Wavefunction representations, probability density |
-| `thermodynamics/` | Equations of state, thermal properties, energy |
-| `electromagnetics/` | Fields, Lorentz force, constants, field sampling |
-| `orbital-mechanics/` | Two-body motion, orbital parameters |
-| `rigid-body-physics/` | Inertia, angular momentum, contact settings |
-| `continuum-mechanics/` | Strain measures, constitutive model foundations |
-| `stochastic-processes/` | Random processes, stochastic stepping, distributions |
-
-Domain modules load shared helpers from `VectorForgeShared` and reach core modules through
-`VectorForgeShared/CoreRegistry.lua`, which a bootstrap script fills with the actual core instances; the
-registry never guesses paths. Use one shared folder named `VectorForgeShared` so every module resolves the
-same instance.
-
-The shared layer is small on purpose:
-
-| Module | Responsibility |
-|---|---|
-| `Constants.lua` | Shared physical and mathematical constants |
-| `CoreRegistry.lua` | Explicit registration and lookup of core modules |
-| `EquationCatalog.lua` | Governing equations kept as references |
-| `LinearAlgebra.lua` | Basic row-array matrix operations |
-| `NumericalGuards.lua` | Finite-value checks, clamping, safe division |
-| `NumericalKernels.lua` | Low-level numerical kernels |
-| `SimulationClock.lua` | Fixed-step simulation timing |
-
-Registering core modules for the extension layer looks like this:
-
+ 
+## The experimental stuff
+ 
+Next to the core there are 15 domain folders, each with `analysis/`, `models/` and `solvers/`, plus a small `VectorForgeShared/` with seven utilities. That's 330 extension modules, and I want to be upfront about them: most are starting points, not finished solvers. You'll still need to pick your own discretization, boundary conditions and units. [DOMAIN-IMPLEMENTATION-STATUS.md](docs/DOMAIN-IMPLEMENTATION-STATUS.md) tracks what's actually been checked.
+ 
+Domains: fluid dynamics, control systems, finite elements, signal processing, tensor calculus, differential equations, computational geometry, optimization, quantum mechanics, thermodynamics, electromagnetics, orbital mechanics, rigid-body physics, continuum mechanics, stochastic processes.
+ 
+The extensions are optional and the core doesn't need them. If you do use them, they get core modules through `CoreRegistry`, which won't guess paths, so register what you have at startup:
+ 
 ```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local VectorForge = ReplicatedStorage:WaitForChild("VectorForge")
 local CoreRegistry = require(ReplicatedStorage:WaitForChild("VectorForgeShared"):WaitForChild("CoreRegistry"))
-
+ 
 CoreRegistry.Configure({
     SpectralLinearAlgebra = require(VectorForge:WaitForChild("SpectralLinearAlgebra")),
     AutomaticDifferentiation = require(VectorForge:WaitForChild("AutomaticDifferentiation")),
     BayesianStateEstimation = require(VectorForge:WaitForChild("BayesianStateEstimation")),
 })
-
+ 
 local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 ```
-
-Register only modules that exist in the project and whose public APIs you have checked; `Require` errors on
-anything unregistered instead of guessing a path.
-
-Treat the extensions as scaffolding. Some modules are reusable routines; others are foundations that still
-need a discretization, boundary conditions, and units chosen for a specific problem.
-[docs/DOMAIN-IMPLEMENTATION-STATUS.md](docs/DOMAIN-IMPLEMENTATION-STATUS.md) tracks what has and has not been
-validated.
-
-![How VectorForge works — computation flow and module overview](docs/assets/how-vectorforge-works.png)
-
-## Examples and Supporting Folders
-
-`examples/server/` holds five standalone demos:
-
-| Example | Shows |
-|---|---|
-| `PoseInterpolation.lua` | Interpolation between rigid-body poses |
-| `DifferentialPath.lua` | Curve sampling and movement along a geometric path |
-| `BayesianMotionTracking.lua` | Estimation from noisy position observations |
-| `LeastSquaresRegression.lua` | Polynomial fitting with the linear algebra core |
-| `IntegrationDemo.lua` | The expanded module set working together |
-
-Each demo is meant to be read on its own as a starting point, not copied as production code.
-
-`experiments/` is exploratory: celestial mechanics and orbital simulation use simplified Newtonian models (not
-general relativity), the Kalman visualization is a smoothing demo rather than a complete EKF, and the
-trajectory and numerical stability labs compare approaches rather than simulate production physics.
-
-`simulations/` keeps two small time-stepped models that run without a Roblox scene: `TwoBodyOrbit.lua`
-(relative motion under Newtonian gravity) and `DampedOscillator.lua` (mass on a linear spring with viscous
-damping). Both step with fourth-order Runge-Kutta and take the initial state and time step from the caller.
-The orbit script works in SI units — metres, metres per second, seconds, and cubic metres per second squared
-for the gravitational parameter; the oscillator uses metres, kilograms, seconds, newtons per metre, and
-newton-seconds per metre. Neither accounts for extra bodies, drag, collisions, or relativistic effects, and
-neither is a production physics engine.
-
-`datasets/` separates reference data from algorithms so demonstrations share the same inputs: physical
-constants in SI units, rounded planetary values (reference data, not precision ephemerides), and a short
-synthetic sequence of timestamped 2D observations. If you add data, state its units and whether it is
-measured, synthetic, or approximate.
-
-`visualizations/` turns numbers into something inspectable: `TrajectoryRenderer` connects `Vector3` points
-with anchored segments and `VectorFieldRenderer` draws vector samples as direction indicators. Both build a
-`Model` under the parent you pass, with anchored non-collidable parts; destroy the returned model when
-finished, and keep sample counts reasonable because part counts get expensive under replication.
-
-`benchmarks/` contains workload scripts for matrix computation, optimization, differential geometry, and state
-estimation. Some still need adapters connecting their workload callbacks to the verified public APIs, and no
-comprehensive benchmark results exist yet; see [docs/BENCHMARKING.md](docs/BENCHMARKING.md).
-
-`research/` holds mathematical notes on Lie groups, numerical stability, and state estimation.
-`computational-research/mathematical-extensions/` is a separate set of standalone Lua 5.4 scripts; they do not
-run in Roblox without porting.
-
-## Testing and Validation
-
-The Studio test scripts cover quaternion operations, matrix decompositions, linear solves, eigen calculations,
-optimization, EKF operations, curve properties, arc length, trajectory boundary conditions, automatic
-differentiation, and rigid-body dynamics. To run them, install the modules in `ReplicatedStorage/VectorForge`,
-place the test runner in `ServerScriptService`, start a Play session, and read the Output window. See
-[tests/README.md](tests/README.md) — note that a green Studio run is a regression check, not a proof of
-numerical correctness.
-
-The module tree itself is checked by `tools/validate.py`:
-
+ 
+Only register modules you actually have. If something isn't registered, `Require` errors out loudly. Also keep exactly one `VectorForgeShared` folder so everything resolves to the same instance.
+ 
+![How VectorForge works: computation flow and module overview](docs/assets/how-vectorforge-works.png)
+ 
+---
+ 
+## Other folders
+ 
+- `examples/server/`: five standalone demos (pose interpolation, path following, Kalman tracking, least-squares regression, and one that uses everything together). Good for learning, not for pasting into a live game.
+- `experiments/`: exploration scripts. The orbit stuff is simple Newtonian, and the Kalman visualization is a smoothing demo, not a full EKF.
+- `simulations/`: `TwoBodyOrbit.lua` (SI units) and `DampedOscillator.lua`, both RK4. No drag, no extra bodies, no relativity. Not a physics engine.
+- `visualizations/`: `TrajectoryRenderer` and `VectorFieldRenderer` draw results in a scene with anchored, non-collidable parts. Destroy the returned model when you're done, and don't throw thousands of samples at it.
+- `datasets/`: constants, rounded planetary values (reference only, not precision ephemerides), and a small synthetic 2D observation sequence.
+- `benchmarks/`: workload scripts. Some still need adapters, and there are no real benchmark results yet. See [docs/BENCHMARKING.md](docs/BENCHMARKING.md).
+- `research/` and `computational-research/`: notes and standalone Lua 5.4 scripts. The scripts need porting before they run in Roblox.
+ 
+## Tests
+ 
+Studio tests: put the modules in `ReplicatedStorage/VectorForge`, drop the test runner in `ServerScriptService`, hit Play and read the Output window. Details in [tests/README.md](tests/README.md). Passing doesn't mean everything is correct, it just means nothing obvious broke.
+ 
+The module tree itself is checked by:
+ 
 ```bash
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
-
-It counts modules per area (345 in total), rejects duplicate names and duplicate normalized bodies, resolves
-require chains against the Rojo project tree, and, when `--luau-compile` is given, compiles every module and
-runs the core regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler.
-It exits non-zero when any check fails, and the same command runs in CI on pushes to `main` and on pull
-requests.
-
-The regression cases pin down behavior that has broken before: the EKF measurement residual, two-sample time
-parameterization, the SVD rank cutoff at large scale, Newton's finite-difference Hessian fallback, and
-line-search backtracking past non-finite trial points. New core fixes are expected to add a case here that
-fails without the fix.
-
-## Performance Notes
-
-Matrix operations allocate tables, so hot loops should reuse factorizations (`LUFactor` with `SolveMultiple`)
-and preallocated buffers where the API allows it. Solver tolerances and iteration limits trade accuracy
-against frame time; profile with representative workloads in Studio before tuning them, and keep authoritative
-calculations on the server when clients only need the results. The library has not been comprehensively
-benchmarked.
-
-## Repository Structure
-
+ 
+It counts modules (345 total), checks for duplicates, verifies require chains against the Rojo tree, and with `--luau-compile` it compiles everything and runs `tests/core_regressions.luau`. CI runs it on every push to `main` and every PR.
+ 
+The regression tests exist because these things actually broke once: the EKF measurement residual, time parameterization with two samples, the SVD rank cutoff at large scales, Newton's finite-difference Hessian fallback, and line-search backtracking on non-finite points. If you fix a core bug, add a case that fails before and passes after.
+ 
+## Performance
+ 
+Matrix ops allocate tables, so doing them inside a hot loop adds up. Reuse factorizations (`LUFactor` + `SolveMultiple`) and preallocated buffers where you can, and keep heavy calculations on the server if clients only need results.
+ 
+I haven't benchmarked this properly yet, so measure on your own workload instead of trusting a guess from me.
+ 
+## Known gaps
+ 
+- No numerical integration methods in the core yet (in progress).
+- API docs are incomplete.
+- Most extension modules haven't been validated.
+- Benchmarks are missing.
+ 
+## Repo layout
+ 
 ```text
 VectorForge/
 ├── src/VectorForge/        8 core modules
-├── VectorForgeShared/      7 shared utility modules
-├── <15 domain folders>/    330 extension modules (analysis/, models/, solvers/)
-├── examples/               Studio demonstrations
-├── experiments/            exploratory visualizations
+├── VectorForgeShared/      7 shared utilities
+├── <15 domain folders>/    330 extension modules
+├── examples/               Studio demos
+├── experiments/            exploratory scripts
 ├── simulations/            standalone numerical models
 ├── visualizations/         3D rendering helpers
-├── datasets/               reference constants and sample inputs
+├── datasets/               constants and sample inputs
 ├── benchmarks/             workload scripts
-├── research/               mathematical notes
+├── research/               math notes
 ├── computational-research/ standalone Lua 5.4 scripts
 ├── tests/                  Studio tests and core regressions
-├── tools/                  validation and regression tooling
-├── docs/                   API, architecture, and mathematics references
+├── tools/                  validation tooling
+├── docs/                   API, architecture, math references
 ├── default.project.json    Rojo project
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── LICENSE
 ```
-
-## Status
-
-VectorForge is experimental and not production-ready; APIs, numerical behavior, and performance
-characteristics may change. Modules can be used individually — `BayesianStateEstimation` and
-`NumericalOptimization` need `SpectralLinearAlgebra` and `AutomaticDifferentiation`, `RigidBodyDynamics` needs
-`SpectralLinearAlgebra` and `LieGroupKinematics`, and the rest stand alone. Work in progress includes
-numerical integration methods for the core, more automated tests, and broader API documentation.
-[docs/DOMAIN-IMPLEMENTATION-STATUS.md](docs/DOMAIN-IMPLEMENTATION-STATUS.md) has the detailed picture.
-
-## Documentation
-
-- [API Reference](docs/API.md) — operations, parameters, and return values
-- [Architecture](docs/ARCHITECTURE.md) — module organization and design
-- [Mathematics](docs/MATHEMATICS.md) — concepts and foundations
-- [Numerical Validation](docs/NUMERICAL_VALIDATION.md) — validation strategies and tolerance selection
-- [Benchmarking](docs/BENCHMARKING.md) — methodology and reproducibility
-- [Design Decisions](docs/DESIGN_DECISIONS.md) — principles and recorded decisions
-- [Glossary](docs/GLOSSARY.md) — terminology used across the project
-- [Simulations](simulations/README.md), [Datasets](datasets/README.md), [Visualizations](visualizations/README.md) — per-folder setup and limitations
-
+ 
+## More docs
+ 
+[API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Mathematics](docs/MATHEMATICS.md) · [Numerical validation](docs/NUMERICAL_VALIDATION.md) · [Benchmarking](docs/BENCHMARKING.md) · [Design decisions](docs/DESIGN_DECISIONS.md) · [Glossary](docs/GLOSSARY.md)
+ 
 ## Contributing
-
-Bug reports and technical feedback are welcome. Include the affected module, a minimal reproducible example,
-the expected mathematical behavior, what actually happened, and any Roblox Studio Output errors. See
-[CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
-
+ 
+Found a bug? Open an issue with the module name, a small snippet that reproduces it, what you expected, what happened, and any Output errors from Studio. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a PR.
+ 
 ## License
-
-VectorForge is distributed under the MIT License. See [LICENSE](LICENSE) for the complete text.
+ 
+MIT. See [LICENSE](LICENSE).
+ 

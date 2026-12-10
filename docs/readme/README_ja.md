@@ -476,7 +476,7 @@ VectorForge は Roblox 体験内で使用できる独立した数学モジュー
 <a id="experiments"></a>
 ## 実験
 
-`experiments/` ディレクトリには、数学的概念を可視化し、応用の可能性を調べるための探索的スクリプトが含まれています。
+`examples/experiments/` ディレクトリには、数学的概念を可視化し、応用の可能性を調べるための探索的スクリプトが含まれています。
 
 | 実験 | 説明 |
 |---|---|
@@ -490,13 +490,13 @@ VectorForge は Roblox 体験内で使用できる独立した数学モジュー
 
 一部のデモでは、単純化した参照計算や可視化アダプターを使用します。たとえば、天体および軌道のデモは一般相対性理論ではなく、単純化したニュートン力学モデルを使います。カルマン可視化は簡略化された平滑化デモであり、完全な EKF 実装ではありません。
 
-[experiments/README.md](../../experiments/README.md) を参照してください。
+[experiments/README.md](../../examples/experiments/README.md) を参照してください。
 
 
 <a id="simulations"></a>
 ## シミュレーション
 
-`simulations/` フォルダーには、独立した数値モデルがいくつか保存されています。Roblox シーンに計算を結び付けずに、システムが時間とともにどのように変化するかを試す際に便利です。
+`examples/simulations/` フォルダーには、独立した数値モデルがいくつか保存されています。Roblox シーンに計算を結び付けずに、システムが時間とともにどのように変化するかを試す際に便利です。
 
 現在のスクリプトは 2 つの異なる問題を扱います。
 
@@ -511,7 +511,7 @@ VectorForge は Roblox 体験内で使用できる独立した数学モジュー
 
 これらは意図的に小規模なモデルです。軌道スクリプトは、他の天体、大気抵抗、衝突、相対論的効果を考慮しません。振動子は線形ばねと線形粘性減衰を仮定します。どちらも本番向け物理エンジンとして扱うべきではありません。
 
-各スクリプトのセットアップ、パラメーター、制限については [simulations/README.md](../../simulations/README.md) を参照してください。
+各スクリプトのセットアップ、パラメーター、制限については [simulations/README.md](../../examples/simulations/README.md) を参照してください。
 
 <a id="datasets"></a>
 ## データセット
@@ -533,7 +533,7 @@ VectorForge は Roblox 体験内で使用できる独立した数学モジュー
 <a id="visualizations"></a>
 ## 可視化
 
-`visualizations/` フォルダーには、計算結果を 3D シーンに表示するための小規模な Roblox ヘルパーが含まれています。数学と描画を分離することが目的です。シミュレーションやアルゴリズムが値を生成し、レンダラーがそれを確認可能な形に変換します。
+`examples/visualizations/` フォルダーには、計算結果を 3D シーンに表示するための小規模な Roblox ヘルパーが含まれています。数学と描画を分離することが目的です。シミュレーションやアルゴリズムが値を生成し、レンダラーがそれを確認可能な形に変換します。
 
 | モジュール | 表示内容 |
 |---|---|
@@ -544,7 +544,7 @@ VectorForge は Roblox 体験内で使用できる独立した数学モジュー
 
 これらのヘルパーはデバッグや小規模なデモ向けであり、高密度の科学的プロットを目的としていません。パーツ数が多いと、特に頻繁に複製または再構築される場合に負荷が高くなります。サンプル数を適切に保ち、Studio でプロファイルしてください。
 
-使用例とレンダラーのオプションは [visualizations/README.md](../../visualizations/README.md) を参照してください。
+使用例とレンダラーのオプションは [visualizations/README.md](../../examples/visualizations/README.md) を参照してください。
 
 ## ベンチマーク
 
@@ -585,7 +585,7 @@ VectorForge は複数の数学分野を基盤としています。
 
 ## 研究ノート
 
-`research/` ディレクトリには、補足的な数学ノートと探索資料が含まれています。
+`docs/research/` ディレクトリには、補足的な数学ノートと探索資料が含まれています。
 
 現在のトピック：
 
@@ -596,7 +596,7 @@ VectorForge は複数の数学分野を基盤としています。
 
 これらのノートは、開発中の理論的検討や可能なアプローチを記録したものです。補足資料であり、正式な数学的検証ではありません。
 
-[research/README.md](../../research/README.md) を参照してください。
+[research/README.md](../../docs/research/README.md) を参照してください。
 
 ---
 
@@ -650,15 +650,15 @@ VectorForge を使用する際は、次の点を考慮してください。
 ```text
 VectorForge/
 ├── benchmarks/
-├── computational-research/
 ├── datasets/
 ├── docs/
+│   └── research/
 ├── examples/
-│   └── server/
-├── experiments/
-├── research/
-├── simulations/
-├── visualizations/
+│   ├── server/
+│   ├── experiments/
+│   ├── simulations/
+│   ├── visualizations/
+│   └── advanced/
 │
 ├── fluid-dynamics/
 │   ├── analysis/
@@ -720,12 +720,12 @@ VectorForge/
 | `examples/` | コアモジュールの実用デモ |
 | `tests/` | 回帰テストと数値チェック |
 | `benchmarks/` | ワークロードベースの性能測定 |
-| `experiments/` | 探索的スクリプトとデモ |
-| `research/` | 検討中の数学的ノートとアイデア |
-| `computational-research/` | 独立した高度な数学・科学スクリプト |
-| `simulations/` | 時間ステップで進む数値モデル |
+| `examples/experiments/` | 探索的スクリプトとデモ |
+| `docs/research/` | 検討中の数学的ノートとアイデア |
+| `examples/advanced/` | 独立した高度な数学・科学スクリプト |
+| `examples/simulations/` | 時間ステップで進む数値モデル |
 | `datasets/` | 参照定数とサンプル入力 |
-| `visualizations/` | 数値結果を表示する Roblox ヘルパー |
+| `examples/visualizations/` | 数値結果を表示する Roblox ヘルパー |
 | 科学分野フォルダー | 物理、工学、幾何学、最適化、科学計算の実験モジュール |
 | `VectorForgeShared/` | 共有ユーティリティ層と明示的なコアモジュール登録 |
 
@@ -757,7 +757,7 @@ VectorForge/
 <details>
 <summary><strong>simulations、datasets、visualizations フォルダーは何のためのものですか？</strong></summary>
 
-これらのフォルダーはコアライブラリと並列に配置されています。`simulations/` には小規模な時間ステップモデル、`datasets/` には参照データとサンプル入力、`visualizations/` には結果を表示する Roblox ヘルパーが含まれています。これらは補助資料であり、コアモジュールのインストール方法は変わりません。
+これらのフォルダーはコアライブラリと並列に配置されています。`examples/simulations/` には小規模な時間ステップモデル、`datasets/` には参照データとサンプル入力、`examples/visualizations/` には結果を表示する Roblox ヘルパーが含まれています。これらは補助資料であり、コアモジュールのインストール方法は変わりません。
 
 </details>
 
@@ -771,7 +771,7 @@ VectorForge/
 <details>
 <summary><strong>使用例はどこで確認できますか？</strong></summary>
 
-`examples/` ディレクトリと [examples/README.md](../../examples/README.md) を確認してください。`simulations/` と `visualizations/` にも、テーマを絞ったデモがあります。
+`examples/` ディレクトリと [examples/README.md](../../examples/README.md) を確認してください。`examples/simulations/` と `examples/visualizations/` にも、テーマを絞ったデモがあります。
 
 </details>
 
@@ -811,9 +811,9 @@ VectorForge/
 - [ベンチマーク](../../docs/BENCHMARKING.md) — ベンチマーク方法とガイド。
 - [設計上の決定](../../docs/DESIGN_DECISIONS.md) — プロジェクトの設計判断。
 - [用語集](../../docs/GLOSSARY.md) — 数学・技術用語。
-- [シミュレーション](../../simulations/README.md) — 数値モデルと積分の詳細。
+- [シミュレーション](../../examples/simulations/README.md) — 数値モデルと積分の詳細。
 - [データセット](../../datasets/README.md) — 参照値、単位、サンプルデータ。
-- [可視化](../../visualizations/README.md) — シーン描画ヘルパーと使用方法。
+- [可視化](../../examples/visualizations/README.md) — シーン描画ヘルパーと使用方法。
 
 科学分野の拡張フォルダーでは、現在、ソース内の説明とこのリポジトリ概要を通じて各モジュールの意図を説明しています。モジュールの検証が進むにつれて、分野別 API リファレンスと検証レポートを追加する必要があります。
 

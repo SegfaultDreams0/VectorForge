@@ -32,6 +32,12 @@ Changes currently under development and not yet associated with a published vers
 - SVD rank and singular-direction cutoff now share one threshold relative to the largest singular value, so large-scale matrices no longer report noise-level directions as rank.
 - Newton now falls back to a finite-difference Hessian when automatic differentiation cannot evaluate the objective, instead of failing.
 - Backtracking line search now shrinks the step when a trial point evaluates non-finite, instead of aborting the optimization.
+- Removed the template test and example duplicates in `res-tests/` and `re-examples/`; the domain validation backlog now lives in `docs/DOMAIN-VALIDATION-PENDING.md`.
+- Demo folders now live under `examples/` (`experiments/`, `simulations/`, `visualizations/`, `advanced/`), research notes under `docs/research/`, and `examples/README.md` indexes them.
+- README and translation links follow the new folder layout, and `tests/README.md` now documents the Studio test scripts.
+- Renamed `tests/SmallTaster.lua` to `tests/SmallTester.lua`.
+- Added `wally.toml` package metadata, `aftman.toml` toolchain pins, and `.editorconfig`.
+- CONTRIBUTING now documents the toolchain setup, validation command, commit style, and pull request flow.
 
 ### Added
 

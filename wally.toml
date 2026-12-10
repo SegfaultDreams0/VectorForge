@@ -1,0 +1,31 @@
+[package]
+name = "segfaultdreams0/vectorforge"
+description = "Computational mathematics library for Roblox Luau"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+license = "MIT"
+include = [
+    "src/**",
+    "VectorForgeShared/**",
+    "computational-geometry/**",
+    "continuum-mechanics/**",
+    "control-systems/**",
+    "differential-equations/**",
+    "electromagnetics/**",
+    "finite-element-methods/**",
+    "fluid-dynamics/**",
+    "optimization-methods/**",
+    "orbital-mechanics/**",
+    "quantum-mechanics/**",
+    "rigid-body-physics/**",
+    "signal-processing/**",
+    "stochastic-processes/**",
+    "tensor-calculus/**",
+    "thermodynamics/**",
+    "default.project.json",
+    "README.md",
+    "LICENSE",
+]
+
+[dependencies]

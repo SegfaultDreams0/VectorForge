@@ -476,7 +476,7 @@ VectorForge는 Roblox 경험에서 사용할 수 있는 독립적인 수학 모�
 <a id="experiments"></a>
 ## 실험
 
-`experiments/` 디렉터리에는 수학 개념을 시각화하고 가능한 응용 분야를 살펴보는 탐색용 스크립트가 포함됩니다.
+`examples/experiments/` 디렉터리에는 수학 개념을 시각화하고 가능한 응용 분야를 살펴보는 탐색용 스크립트가 포함됩니다.
 
 | 실험 | 설명 |
 |---|---|
@@ -490,13 +490,13 @@ VectorForge는 Roblox 경험에서 사용할 수 있는 독립적인 수학 모�
 
 일부 데모는 단순화된 참조 계산이나 시각화 어댑터를 사용합니다. 예를 들어 천체 및 궤도 데모는 일반 상대성 이론이 아닌 단순화된 뉴턴 역학 모델을 사용합니다. 칼만 시각화는 완전한 EKF 구현이 아니라 단순화된 평활화 데모입니다.
 
-[experiments/README.md](../../experiments/README.md)를 참조하세요.
+[experiments/README.md](../../examples/experiments/README.md)를 참조하세요.
 
 
 <a id="simulations"></a>
 ## 시뮬레이션
 
-`simulations/` 폴더에는 독립 실행형 수치 모델 몇 가지가 저장됩니다. Roblox 장면에 계산을 연결하지 않고 시스템이 시간에 따라 어떻게 변하는지 테스트할 때 유용합니다.
+`examples/simulations/` 폴더에는 독립 실행형 수치 모델 몇 가지가 저장됩니다. Roblox 장면에 계산을 연결하지 않고 시스템이 시간에 따라 어떻게 변하는지 테스트할 때 유용합니다.
 
 현재 스크립트는 두 가지 문제를 다룹니다.
 
@@ -511,7 +511,7 @@ VectorForge는 Roblox 경험에서 사용할 수 있는 독립적인 수학 모�
 
 이는 의도적으로 작은 모델입니다. 궤도 스크립트는 추가 천체, 대기 저항, 충돌 또는 상대론적 효과를 고려하지 않습니다. 진동자는 선형 스프링과 선형 점성 감쇠를 가정합니다. 어느 쪽도 프로덕션 물리 엔진으로 취급해서는 안 됩니다.
 
-각 스크립트의 설정, 매개변수 및 한계는 [simulations/README.md](../../simulations/README.md)를 참조하세요.
+각 스크립트의 설정, 매개변수 및 한계는 [simulations/README.md](../../examples/simulations/README.md)를 참조하세요.
 
 <a id="datasets"></a>
 ## 데이터셋
@@ -533,7 +533,7 @@ VectorForge는 Roblox 경험에서 사용할 수 있는 독립적인 수학 모�
 <a id="visualizations"></a>
 ## 시각화
 
-`visualizations/` 폴더에는 계산 결과를 3D 장면에 표시하는 소규모 Roblox 도우미가 포함됩니다. 수학 계산과 그리기를 분리하는 것이 목적입니다. 시뮬레이션이나 알고리즘이 값을 생성하면 렌더러가 이를 확인할 수 있는 형태로 바꿉니다.
+`examples/visualizations/` 폴더에는 계산 결과를 3D 장면에 표시하는 소규모 Roblox 도우미가 포함됩니다. 수학 계산과 그리기를 분리하는 것이 목적입니다. 시뮬레이션이나 알고리즘이 값을 생성하면 렌더러가 이를 확인할 수 있는 형태로 바꿉니다.
 
 | 모듈 | 표시 내용 |
 |---|---|
@@ -544,7 +544,7 @@ VectorForge는 Roblox 경험에서 사용할 수 있는 독립적인 수학 모�
 
 이 도우미는 디버깅과 소규모 데모를 위한 것이며 밀집된 과학 플로팅을 위한 것이 아닙니다. 특히 파트를 자주 복제하거나 다시 만들면 파트 수가 많을수록 비용이 커질 수 있습니다. 샘플 수를 적절히 유지하고 Studio에서 프로파일링하세요.
 
-예제와 렌더러 옵션은 [visualizations/README.md](../../visualizations/README.md)를 참조하세요.
+예제와 렌더러 옵션은 [visualizations/README.md](../../examples/visualizations/README.md)를 참조하세요.
 
 ## 벤치마킹
 
@@ -585,7 +585,7 @@ VectorForge는 여러 수학 분야를 바탕으로 합니다.
 
 ## 연구 노트
 
-`research/` 디렉터리에는 보조 수학 노트와 탐색 자료가 포함됩니다.
+`docs/research/` 디렉터리에는 보조 수학 노트와 탐색 자료가 포함됩니다.
 
 현재 주제:
 
@@ -596,7 +596,7 @@ VectorForge는 여러 수학 분야를 바탕으로 합니다.
 
 이 노트는 개발 과정에서의 이론적 고려 사항과 가능한 접근법을 기록합니다. 보충 자료이며 공식적인 수학적 검증은 아닙니다.
 
-[research/README.md](../../research/README.md)를 참조하세요.
+[research/README.md](../../docs/research/README.md)를 참조하세요.
 
 ---
 
@@ -650,15 +650,15 @@ VectorForge를 사용할 때 다음을 고려하세요.
 ```text
 VectorForge/
 ├── benchmarks/
-├── computational-research/
 ├── datasets/
 ├── docs/
+│   └── research/
 ├── examples/
-│   └── server/
-├── experiments/
-├── research/
-├── simulations/
-├── visualizations/
+│   ├── server/
+│   ├── experiments/
+│   ├── simulations/
+│   ├── visualizations/
+│   └── advanced/
 │
 ├── fluid-dynamics/
 │   ├── analysis/
@@ -720,12 +720,12 @@ VectorForge/
 | `examples/` | 핵심 모듈의 실제 사용 데모 |
 | `tests/` | 회귀 테스트 및 수치 검사 |
 | `benchmarks/` | 워크로드 기반 성능 측정 |
-| `experiments/` | 탐색용 스크립트 및 데모 |
-| `research/` | 조사 중인 수학 노트 및 아이디어 |
-| `computational-research/` | 독립적인 고급 수학 및 과학 스크립트 |
-| `simulations/` | 시간 단계별 수치 모델 |
+| `examples/experiments/` | 탐색용 스크립트 및 데모 |
+| `docs/research/` | 조사 중인 수학 노트 및 아이디어 |
+| `examples/advanced/` | 독립적인 고급 수학 및 과학 스크립트 |
+| `examples/simulations/` | 시간 단계별 수치 모델 |
 | `datasets/` | 참조 상수 및 샘플 입력 |
-| `visualizations/` | 수치 결과 표시를 위한 Roblox 도우미 |
+| `examples/visualizations/` | 수치 결과 표시를 위한 Roblox 도우미 |
 | 과학 분야 폴더 | 물리, 공학, 기하학, 최적화 및 과학 계산을 위한 실험 모듈 |
 | `VectorForgeShared/` | 단일 공유 유틸리티 계층 및 명시적 핵심 모듈 등록 |
 
@@ -757,7 +757,7 @@ VectorForge/
 <details>
 <summary><strong>simulations, datasets, visualizations 폴더는 어떤 용도인가요?</strong></summary>
 
-이 폴더들은 핵심 라이브러리와 나란히 있습니다. `simulations/`에는 소규모 시간 단계 모델, `datasets/`에는 참조 및 예제 입력, `visualizations/`에는 결과 표시용 Roblox 도우미가 들어 있습니다. 보조 자료이며 핵심 모듈의 설치 방식을 바꾸지 않습니다.
+이 폴더들은 핵심 라이브러리와 나란히 있습니다. `examples/simulations/`에는 소규모 시간 단계 모델, `datasets/`에는 참조 및 예제 입력, `examples/visualizations/`에는 결과 표시용 Roblox 도우미가 들어 있습니다. 보조 자료이며 핵심 모듈의 설치 방식을 바꾸지 않습니다.
 
 </details>
 
@@ -771,7 +771,7 @@ VectorForge/
 <details>
 <summary><strong>사용 예제는 어디에서 찾을 수 있나요?</strong></summary>
 
-`examples/` 디렉터리와 [examples/README.md](../../examples/README.md)를 확인하세요. `simulations/` 및 `visualizations/` 폴더에도 주제별 데모가 있습니다.
+`examples/` 디렉터리와 [examples/README.md](../../examples/README.md)를 확인하세요. `examples/simulations/` 및 `examples/visualizations/` 폴더에도 주제별 데모가 있습니다.
 
 </details>
 
@@ -811,9 +811,9 @@ VectorForge/
 - [벤치마킹](../../docs/BENCHMARKING.md) — 벤치마크 방법론 및 안내.
 - [설계 결정](../../docs/DESIGN_DECISIONS.md) — 프로젝트 설계 고려 사항.
 - [용어집](../../docs/GLOSSARY.md) — 수학 및 기술 용어.
-- [시뮬레이션](../../simulations/README.md) — 수치 모델 및 적분 세부 사항.
+- [시뮬레이션](../../examples/simulations/README.md) — 수치 모델 및 적분 세부 사항.
 - [데이터셋](../../datasets/README.md) — 참조값, 단위 및 샘플 데이터.
-- [시각화](../../visualizations/README.md) — 장면 렌더링 도우미 및 사용법.
+- [시각화](../../examples/visualizations/README.md) — 장면 렌더링 도우미 및 사용법.
 
 과학 확장 폴더는 현재 소스 수준 설명과 이 저장소 개요를 통해 모듈의 의도를 설명합니다. 모듈이 검증됨에 따라 분야별 API 참조 및 검증 보고서를 추가해야 합니다.
 

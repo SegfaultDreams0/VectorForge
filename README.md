@@ -314,11 +314,11 @@ validated.
 
 Each demo is meant to be read on its own as a starting point, not copied as production code.
 
-`experiments/` is exploratory: celestial mechanics and orbital simulation use simplified Newtonian models (not
+`examples/experiments/` is exploratory: celestial mechanics and orbital simulation use simplified Newtonian models (not
 general relativity), the Kalman visualization is a smoothing demo rather than a complete EKF, and the
 trajectory and numerical stability labs compare approaches rather than simulate production physics.
 
-`simulations/` keeps two small time-stepped models that run without a Roblox scene: `TwoBodyOrbit.lua`
+`examples/simulations/` keeps two small time-stepped models that run without a Roblox scene: `TwoBodyOrbit.lua`
 (relative motion under Newtonian gravity) and `DampedOscillator.lua` (mass on a linear spring with viscous
 damping). Both step with fourth-order Runge-Kutta and take the initial state and time step from the caller.
 The orbit script works in SI units — metres, metres per second, seconds, and cubic metres per second squared
@@ -331,7 +331,7 @@ constants in SI units, rounded planetary values (reference data, not precision e
 synthetic sequence of timestamped 2D observations. If you add data, state its units and whether it is
 measured, synthetic, or approximate.
 
-`visualizations/` turns numbers into something inspectable: `TrajectoryRenderer` connects `Vector3` points
+`examples/visualizations/` turns numbers into something inspectable: `TrajectoryRenderer` connects `Vector3` points
 with anchored segments and `VectorFieldRenderer` draws vector samples as direction indicators. Both build a
 `Model` under the parent you pass, with anchored non-collidable parts; destroy the returned model when
 finished, and keep sample counts reasonable because part counts get expensive under replication.
@@ -340,8 +340,8 @@ finished, and keep sample counts reasonable because part counts get expensive un
 estimation. Some still need adapters connecting their workload callbacks to the verified public APIs, and no
 comprehensive benchmark results exist yet; see [docs/BENCHMARKING.md](docs/BENCHMARKING.md).
 
-`research/` holds mathematical notes on Lie groups, numerical stability, and state estimation.
-`computational-research/mathematical-extensions/` is a separate set of standalone Lua 5.4 scripts; they do not
+`docs/research/` holds mathematical notes on Lie groups, numerical stability, and state estimation.
+`examples/advanced/` is a separate set of standalone Lua 5.4 scripts; they do not
 run in Roblox without porting.
 
 ## Testing and Validation
@@ -421,7 +421,7 @@ numerical integration methods for the core, more automated tests, and broader AP
 - [Benchmarking](docs/BENCHMARKING.md) — methodology and reproducibility
 - [Design Decisions](docs/DESIGN_DECISIONS.md) — principles and recorded decisions
 - [Glossary](docs/GLOSSARY.md) — terminology used across the project
-- [Simulations](simulations/README.md), [Datasets](datasets/README.md), [Visualizations](visualizations/README.md) — per-folder setup and limitations
+- [Simulations](examples/simulations/README.md), [Datasets](datasets/README.md), [Visualizations](examples/visualizations/README.md) — per-folder setup and limitations
 
 ## Contributing
 

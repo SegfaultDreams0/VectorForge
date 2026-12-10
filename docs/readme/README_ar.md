@@ -476,7 +476,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 <a id="experiments"></a>
 ## التجارب
 
-يحتوي مجلد `experiments/` على سكربتات استكشافية لتصور المفاهيم الرياضية ودراسة التطبيقات المحتملة.
+يحتوي مجلد `examples/experiments/` على سكربتات استكشافية لتصور المفاهيم الرياضية ودراسة التطبيقات المحتملة.
 
 | التجربة | الوصف |
 |---|---|
@@ -490,13 +490,13 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 
 تستخدم بعض العروض حسابات مرجعية مبسطة أو محولات للتصور. فعلى سبيل المثال، تستخدم عروض الأجرام السماوية والمدارات نماذج نيوتونية مبسطة، وليس النسبية العامة. أما تصور كالمان فهو عرض مبسط للتنعيم وليس تنفيذاً كاملاً لـ EKF.
 
-راجع [experiments/README.md](../../experiments/README.md).
+راجع [experiments/README.md](../../examples/experiments/README.md).
 
 
 <a id="simulations"></a>
 ## المحاكاة
 
-يحتفظ مجلد `simulations/` بعدد من النماذج العددية المستقلة. وهي مفيدة لاختبار تغير النظام مع الزمن من دون ربط الحساب بمشهد Roblox.
+يحتفظ مجلد `examples/simulations/` بعدد من النماذج العددية المستقلة. وهي مفيدة لاختبار تغير النظام مع الزمن من دون ربط الحساب بمشهد Roblox.
 
 تغطي السكربتات الحالية مسألتين مختلفتين:
 
@@ -511,7 +511,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 
 هذه نماذج صغيرة عن قصد. لا يأخذ سكربت المدار في الحسبان الأجرام الإضافية أو مقاومة الغلاف الجوي أو التصادمات أو التأثيرات النسبية. ويفترض المهتز نابضاً خطياً وتخميداً لزجاً خطياً. ولا ينبغي اعتبار أي منهما محركاً فيزيائياً إنتاجياً.
 
-راجع [simulations/README.md](../../simulations/README.md) لمعرفة إعداد كل سكربت ومعلماته وحدوده.
+راجع [simulations/README.md](../../examples/simulations/README.md) لمعرفة إعداد كل سكربت ومعلماته وحدوده.
 
 <a id="datasets"></a>
 ## مجموعات البيانات
@@ -533,7 +533,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 <a id="visualizations"></a>
 ## التصورات
 
-يحتوي مجلد `visualizations/` على أدوات Roblox مساعدة صغيرة لعرض النتائج المحسوبة في مشهد ثلاثي الأبعاد. الفكرة هي فصل الرياضيات عن الرسم: تنتج المحاكاة أو الخوارزمية قيماً، ثم يحولها العارض إلى شيء يمكن فحصه بصرياً.
+يحتوي مجلد `examples/visualizations/` على أدوات Roblox مساعدة صغيرة لعرض النتائج المحسوبة في مشهد ثلاثي الأبعاد. الفكرة هي فصل الرياضيات عن الرسم: تنتج المحاكاة أو الخوارزمية قيماً، ثم يحولها العارض إلى شيء يمكن فحصه بصرياً.
 
 | الوحدة | ما الذي تعرضه |
 |---|---|
@@ -544,7 +544,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 
 هذه الأدوات مخصصة لتصحيح الأخطاء والعروض الصغيرة، وليست للرسم العلمي الكثيف. قد يصبح عدد كبير من الأجزاء مكلفاً، خاصة عند نسخه أو إعادة بنائه كثيراً. حافظ على عدد عينات معقول وقِس الأداء في Studio.
 
-راجع [visualizations/README.md](../../visualizations/README.md) للاطلاع على الأمثلة وخيارات العارض.
+راجع [visualizations/README.md](../../examples/visualizations/README.md) للاطلاع على الأمثلة وخيارات العارض.
 
 ## قياس الأداء
 
@@ -585,7 +585,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 
 ## ملاحظات بحثية
 
-يحتوي مجلد `research/` على ملاحظات رياضية ومواد استكشافية مساندة.
+يحتوي مجلد `docs/research/` على ملاحظات رياضية ومواد استكشافية مساندة.
 
 تشمل الموضوعات الحالية:
 
@@ -596,7 +596,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 
 توثق هذه الملاحظات الاعتبارات النظرية والأساليب المحتملة أثناء التطوير. وهي مواد تكميلية وليست تحققاً رياضياً رسمياً.
 
-راجع [research/README.md](../../research/README.md).
+راجع [research/README.md](../../docs/research/README.md).
 
 ---
 
@@ -650,15 +650,15 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 ```text
 VectorForge/
 ├── benchmarks/
-├── computational-research/
 ├── datasets/
 ├── docs/
+│   └── research/
 ├── examples/
-│   └── server/
-├── experiments/
-├── research/
-├── simulations/
-├── visualizations/
+│   ├── server/
+│   ├── experiments/
+│   ├── simulations/
+│   ├── visualizations/
+│   └── advanced/
 │
 ├── fluid-dynamics/
 │   ├── analysis/
@@ -720,12 +720,12 @@ VectorForge/
 | `examples/` | عروض عملية للوحدات الأساسية |
 | `tests/` | اختبارات الانحدار والفحوص العددية |
 | `benchmarks/` | قياسات أداء قائمة على أحمال العمل |
-| `experiments/` | سكربتات وعروض استكشافية |
-| `research/` | ملاحظات وأفكار رياضية قيد الدراسة |
-| `computational-research/` | سكربتات مستقلة للرياضيات المتقدمة والعلوم |
-| `simulations/` | نماذج عددية ذات خطوات زمنية |
+| `examples/experiments/` | سكربتات وعروض استكشافية |
+| `docs/research/` | ملاحظات وأفكار رياضية قيد الدراسة |
+| `examples/advanced/` | سكربتات مستقلة للرياضيات المتقدمة والعلوم |
+| `examples/simulations/` | نماذج عددية ذات خطوات زمنية |
 | `datasets/` | ثوابت مرجعية ومدخلات نموذجية |
-| `visualizations/` | أدوات Roblox لعرض النتائج العددية |
+| `examples/visualizations/` | أدوات Roblox لعرض النتائج العددية |
 | مجلدات المجالات العلمية | وحدات تجريبية للفيزياء والهندسة والهندسة الرياضية والتحسين والحوسبة العلمية |
 | `VectorForgeShared/` | طبقة أدوات مشتركة واحدة وتسجيل صريح للوحدات الأساسية |
 
@@ -757,7 +757,7 @@ VectorForge/
 <details>
 <summary><strong>ما الغرض من مجلدات simulations وdatasets وvisualizations؟</strong></summary>
 
-تقع هذه المجلدات إلى جانب المكتبة الأساسية. يحتوي `simulations/` على نماذج صغيرة ذات خطوات زمنية، ويحتفظ `datasets/` بمدخلات مرجعية ونموذجية، بينما يضم `visualizations/` أدوات Roblox لعرض النتائج. وهي مواد مساندة لا تغير طريقة تثبيت الوحدات الأساسية.
+تقع هذه المجلدات إلى جانب المكتبة الأساسية. يحتوي `examples/simulations/` على نماذج صغيرة ذات خطوات زمنية، ويحتفظ `datasets/` بمدخلات مرجعية ونموذجية، بينما يضم `examples/visualizations/` أدوات Roblox لعرض النتائج. وهي مواد مساندة لا تغير طريقة تثبيت الوحدات الأساسية.
 
 </details>
 
@@ -771,7 +771,7 @@ VectorForge/
 <details>
 <summary><strong>أين يمكنني العثور على أمثلة الاستخدام؟</strong></summary>
 
-راجع مجلد `examples/` وملف [examples/README.md](../../examples/README.md). كما يحتوي مجلدا `simulations/` و`visualizations/` على عروض مركزة.
+راجع مجلد `examples/` وملف [examples/README.md](../../examples/README.md). كما يحتوي مجلدا `examples/simulations/` و`examples/visualizations/` على عروض مركزة.
 
 </details>
 
@@ -811,9 +811,9 @@ VectorForge/
 - [قياس الأداء](../../docs/BENCHMARKING.md) — منهجية القياس والإرشادات.
 - [قرارات التصميم](../../docs/DESIGN_DECISIONS.md) — اعتبارات تصميم المشروع.
 - [مسرد المصطلحات](../../docs/GLOSSARY.md) — المصطلحات الرياضية والتقنية.
-- [المحاكاة](../../simulations/README.md) — النماذج العددية وتفاصيل التكامل.
+- [المحاكاة](../../examples/simulations/README.md) — النماذج العددية وتفاصيل التكامل.
 - [مجموعات البيانات](../../datasets/README.md) — القيم المرجعية والوحدات والبيانات النموذجية.
-- [التصورات](../../visualizations/README.md) — أدوات عرض المشاهد وطريقة استخدامها.
+- [التصورات](../../examples/visualizations/README.md) — أدوات عرض المشاهد وطريقة استخدامها.
 
 تشرح مجلدات الامتدادات العلمية حالياً نية الوحدات من خلال أوصاف المصدر ونظرة المستودع هذه. وينبغي إضافة مراجع API خاصة بكل مجال وتقارير تحقق مع اعتماد الوحدات والتحقق منها.
 

@@ -16,7 +16,7 @@
 
 </div>
 
-VectorForge is a computational mathematics library for Roblox Luau. The core is ten modules in
+VectorForge is a computational mathematics library for Roblox Luau. The core is eleven modules in
 `src/VectorForge/`: rotations and poses, linear algebra, state estimation, curve geometry, automatic
 differentiation, rigid-body dynamics, optimization, trajectory planning, and numerical integration. Around that core sits a larger
 experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in
@@ -77,6 +77,7 @@ lists the operations, parameters, and return values.
 | `TrajectoryPlanning` | Quintic, trapezoidal, and S-curve motion profiles; path time parameterization |
 | `NumericalIntegration` | RK4 and adaptive Dormand-Prince RK45 ODE stepping for flat-array states |
 | `FourierAnalysis` | Radix-2 FFT and direct DFT transforms, magnitude and phase spectra, Hann, Hamming, and Blackman windows |
+| `ControlTheory` | LQR gains by Riccati sign iteration, controllability checks, PID stepping |
 
 Most modules stand alone. The exceptions are `BayesianStateEstimation` and `NumericalOptimization`, which
 build on `SpectralLinearAlgebra` and `AutomaticDifferentiation`, and `RigidBodyDynamics`, which uses
@@ -253,6 +254,21 @@ local Magnitudes = Fourier.MagnitudeSpectrum(Real, Imaginary)
 
 The regression cases run in CI with the rest of the core: cosine bins, Parseval, round trip, the direct path at length 6 and 499, extreme magnitude scales, phase range, windows, and failure paths.
 
+### ControlTheory
+
+Feedback gains for linear systems in the same matrix shape `SpectralLinearAlgebra` uses. `LQR(A, B, Q, R)` returns the gain `K` for `u = -Kx`, the Riccati solution, and a report with the iteration count and equation residual. It solves the continuous algebraic Riccati equation by matrix sign iteration, which needs no first stabilizing gain to start from; a pair that cannot be stabilized returns `nil` plus a message instead of a gain that only looks right. `IsControllable` checks the rank of the controllability matrix when a refusal needs explaining. `PIDStep` carries the integral and previous error in a state table from `NewPIDState`, and `IntegralLimit` in the gains clamps windup. There is no discrete-time LQR or pole placement yet.
+
+```lua
+local Control = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("ControlTheory"))
+
+local Gain = Control.LQR({{0, 1}, {0, 0}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{1}})
+-- Gain is {{1, 1.732050808}}: the double integrator settles with poles at -0.866 +/- 0.5i
+```
+
+[your sentence here]
+
+The regression cases run in CI with the rest of the core: LQR gains against the known double-integrator and scalar solutions, the unstabilizable refusal, controllability rank, and PID stepping with the integral clamp.
+
 ---
 
 ## Scientific Extensions
@@ -381,7 +397,7 @@ The module tree itself is checked by `tools/validate.py`:
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
 
-It counts modules per area (347 in total), rejects duplicate names and duplicate normalized bodies, resolves
+It counts modules per area (348 in total), rejects duplicate names and duplicate normalized bodies, resolves
 require chains against the Rojo project tree, and, when `--luau-compile` is given, compiles every module and
 runs the core regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler.
 It exits non-zero when any check fails, and the same command runs in CI on pushes to `main` and on pull
@@ -405,7 +421,7 @@ benchmarked.
 
 ```text
 VectorForge/
-├── src/VectorForge/        10 core modules
+├── src/VectorForge/        11 core modules
 ├── VectorForgeShared/      7 shared utility modules
 ├── <15 domain folders>/    330 extension modules (analysis/, models/, solvers/)
 ├── examples/               Studio demonstrations

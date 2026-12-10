@@ -8,6 +8,10 @@ This project follows a simplified changelog structure inspired by Keep a Changel
 
 Changes currently under development and not yet associated with a published version.
 
+### Added
+
+- Added `FourierAnalysis` core module: radix-2 FFT and direct DFT transforms for flat-array signals, magnitude and phase spectra, and Hann, Hamming, and Blackman windows.
+
 ### Repository tooling
 
 - Documented `NumericalIntegration` in the README and API reference; module counts updated to nine core and 346 total.

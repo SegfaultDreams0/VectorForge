@@ -12,6 +12,7 @@ Changes currently under development and not yet associated with a published vers
 
 - Added `FourierAnalysis` core module: radix-2 FFT and direct DFT transforms for flat-array signals, magnitude and phase spectra, and Hann, Hamming, and Blackman windows.
 - Added Fourier analysis regression cases covering cosine bins, Parseval, round trip, the direct DFT path, extreme magnitude scales, phase range, windows, and failure paths.
+- Documented `FourierAnalysis` in the README and API reference; module counts updated to ten core and 347 total.
 
 ### Repository tooling
 

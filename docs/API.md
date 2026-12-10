@@ -21,6 +21,7 @@ It serves as a technical reference for developers integrating VectorForge into t
 - [NumericalOptimization](#7-numericaloptimization)
 - [TrajectoryPlanning](#8-trajectoryplanning)
 - [NumericalIntegration](#9-numericalintegration)
+- [FourierAnalysis](#10-fourieranalysis)
 - [Data Representations](#data-representations)
 - [Numerical Considerations](#numerical-considerations)
 - [Error Handling](#error-handling)
@@ -71,6 +72,7 @@ Modules should be required only when their functionality is needed.
 | NumericalOptimization | Numerical Optimization | Objective minimization |
 | TrajectoryPlanning | Motion Planning | Planned trajectory construction and evaluation |
 | NumericalIntegration | Numerical Integration | ODE stepping for flat-array states |
+| FourierAnalysis | Fourier Analysis | DFT, spectra, and windows for flat-array signals |
 
 ---
 
@@ -529,6 +531,37 @@ NumericalIntegration steps an ordinary differential equation forward or backward
 ### Implementation Considerations
 
 Failure behavior splits two ways. Exhausting `MaximumSteps` or shrinking the step until time no longer advances returns `nil` plus a message, so check for `nil` before reading the state. Invalid inputs (a derivative returning the wrong dimension or non-finite values, a zero step size, a non-positive tolerance) assert, matching the rest of the core. Neither function yields. Both methods are explicit: stiff systems stay correct but take many small steps, and there is no implicit solver or Vector3 state shortcut yet.
+
+## 10. FourierAnalysis
+
+**Mathematical Domain:** Discrete Fourier Analysis of Sampled Signals.
+
+FourierAnalysis transforms a complex signal, given as two flat arrays of real and imaginary parts, into its frequency spectrum and back. Power-of-two lengths take an iterative radix-2 FFT; every other length takes a direct DFT, so no legal input is rejected for its size alone. The inverse is scaled so `InverseTransform(Transform(x))` returns `x`.
+
+### Mathematical Concepts
+
+- Discrete Fourier transform and its inverse, with the 1/N scale on the inverse.
+- Radix-2 Cooley-Tukey FFT with bit-reversal ordering.
+- Magnitude and phase spectra.
+- Hann, Hamming, and Blackman windows against spectral leakage.
+
+### Core Mathematical Responsibilities
+
+**Transforms**
+
+`Transform(Real, Imaginary)` returns two flat arrays, the real and imaginary parts of the spectrum, one entry per bin. Bin 1 is the zero-frequency (mean) component. `InverseTransform(Real, Imaginary)` returns the time-domain signal from a spectrum, scaled by 1/N. Both accept any non-empty length; the direct path costs O(N^2) and says so by being the fallback, not the default.
+
+**Spectra**
+
+`MagnitudeSpectrum(Real, Imaginary)` returns the per-bin magnitude of the signal's spectrum. `PhaseSpectrum(Real, Imaginary)` returns the per-bin phase in radians, in (-pi, pi]. Both take the time-domain signal, the same arguments as `Transform`, and transform it internally.
+
+**Windows**
+
+`Window(Name, Length)` returns `Length` coefficients for "Hann", "Hamming", or "Blackman". The windows are periodic (the denominator is `Length`, not `Length - 1`), which is the form spectral analysis wants; multiply the signal by the coefficients before transforming when a frequency falls between bins. `Window(Name, 1)` returns `{1}`.
+
+### Implementation Considerations
+
+Invalid inputs assert, matching the rest of the core: empty arrays, mismatched lengths, non-finite values, an unknown window name, or a non-positive window length. Nothing here returns `nil` plus a message, because the transform has no runtime failure mode to report. Neither function yields. There is no real-input packing optimization and no multidimensional transform; a real-only signal still passes a zero imaginary array.
 
 ## Data Representations
 

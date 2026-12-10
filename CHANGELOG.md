@@ -12,6 +12,7 @@ Changes currently under development and not yet associated with a published vers
 
 - Added `ProbabilityDistributions` core module: normal, uniform, exponential, Poisson, and binomial densities, cumulative probabilities, and quantiles.
 - Added probability regression cases covering known densities and quantiles, Poisson and binomial sums, and failure paths.
+- Documented `ProbabilityDistributions` in the README and API reference; module counts updated to twelve core and 349 total.
 - Added `ControlTheory` core module: LQR gains from the continuous algebraic Riccati equation by matrix sign iteration, controllability checks, and PID stepping with integral clamping.
 - Added control regression cases covering LQR gains against known solutions, the unstabilizable refusal, controllability, and PID stepping with integral clamping.
 - Documented `ControlTheory` in the README and API reference; module counts updated to eleven core and 348 total.

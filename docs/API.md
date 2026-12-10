@@ -23,6 +23,7 @@ It serves as a technical reference for developers integrating VectorForge into t
 - [NumericalIntegration](#9-numericalintegration)
 - [FourierAnalysis](#10-fourieranalysis)
 - [ControlTheory](#11-controltheory)
+- [ProbabilityDistributions](#12-probabilitydistributions)
 - [Data Representations](#data-representations)
 - [Numerical Considerations](#numerical-considerations)
 - [Error Handling](#error-handling)
@@ -75,6 +76,7 @@ Modules should be required only when their functionality is needed.
 | NumericalIntegration | Numerical Integration | ODE stepping for flat-array states |
 | FourierAnalysis | Fourier Analysis | DFT, spectra, and windows for flat-array signals |
 | ControlTheory | Control Theory | LQR gains, controllability, and PID stepping |
+| ProbabilityDistributions | Probability Distributions | Densities, CDFs, and quantiles for five distributions |
 
 ---
 
@@ -594,6 +596,33 @@ ControlTheory computes state feedback gains for continuous linear systems `dx/dt
 ### Implementation Considerations
 
 The sign iteration inverts a 2n by 2n matrix per step, which suits the small state dimensions of game-side control loops and says so by cost, not by an artificial size cap. A stabilizing solution is accepted only when the Riccati residual is small and the solution is positive semidefinite, so an unstabilizable pair fails loudly instead of returning a plausible gain. There is no discrete-time LQR, no pole placement, and no observer design yet.
+
+## 12. ProbabilityDistributions
+
+**Mathematical Domain:** Probability Distributions and Statistical Functions.
+
+ProbabilityDistributions evaluates densities, cumulative probabilities, and quantiles for the normal, uniform, and exponential distributions, and probability mass and cumulative functions for the Poisson and binomial distributions. Cumulative functions run through the regularized incomplete gamma and beta functions, evaluated by series and continued fractions, so tail probabilities keep their accuracy.
+
+### Mathematical Concepts
+
+- Normal density, cumulative distribution, and inverse cumulative (quantile) functions.
+- Uniform and exponential distributions with closed-form quantiles.
+- Poisson and binomial probability mass functions through log-gamma evaluation.
+- Regularized incomplete gamma and beta functions.
+
+### Core Mathematical Responsibilities
+
+**Continuous distributions**
+
+`NormalPdf(X, Mean, Deviation)`, `NormalCdf(X, Mean, Deviation)`, and `NormalQuantile(P, Mean, Deviation)` default to the standard normal. `UniformPdf`, `UniformCdf`, and `UniformQuantile` take `Minimum` and `Maximum`. `ExponentialPdf`, `ExponentialCdf`, and `ExponentialQuantile` take a positive `Rate`. Quantiles accept probabilities strictly inside the open interval where a finite value exists.
+
+**Discrete distributions**
+
+`PoissonPmf(K, Lambda)` and `PoissonCdf(K, Lambda)` cover event counts at a positive rate. `BinomialPmf(K, Trials, Probability)` and `BinomialCdf(K, Trials, Probability)` cover success counts, with the degenerate probabilities 0 and 1 handled exactly.
+
+### Implementation Considerations
+
+Invalid inputs assert: non-finite values, probabilities outside [0, 1], negative counts, non-positive rates or deviations, and quantile requests at endpoints with no finite value. Mass functions evaluate in log space through a Lanczos log-gamma, so large trial counts do not overflow factorials. There is no random sampling API; quantiles serve inverse-transform sampling with the caller's own uniform source. Beta and gamma distributions are not included yet.
 
 ## Data Representations
 

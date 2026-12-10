@@ -208,6 +208,166 @@ local function Run(Registry: { [string]: any })
         Check("numerical integration derivative dimension", Success == false)
     end)
 
+    Case("fourier cosine bins", function()
+        local Fourier = Registry.FourierAnalysis
+        local Real = {}
+        local Imaginary = {}
+        for Index = 1, 8 do
+            Real[Index] = math.cos(2 * math.pi * (Index - 1) / 8)
+            Imaginary[Index] = 0
+        end
+        local Magnitudes = Fourier.MagnitudeSpectrum(Real, Imaginary)
+        local WorstOther = 0
+        for Index = 1, 8 do
+            if Index ~= 2 and Index ~= 8 then
+                WorstOther = math.max(WorstOther, Magnitudes[Index])
+            end
+        end
+        Check(
+            "fourier cosine bins",
+            math.abs(Magnitudes[2] - 4) < 1e-9 and math.abs(Magnitudes[8] - 4) < 1e-9 and WorstOther < 1e-9,
+            "bin2=" .. tostring(Magnitudes[2]) .. ",bin8=" .. tostring(Magnitudes[8]) .. ",other=" .. tostring(WorstOther)
+        )
+        local DeltaMagnitudes = Fourier.MagnitudeSpectrum({1, 0, 0, 0, 0, 0, 0, 0}, Imaginary)
+        local WorstDelta = 0
+        for Index = 1, 8 do
+            WorstDelta = math.max(WorstDelta, math.abs(DeltaMagnitudes[Index] - 1))
+        end
+        Check(
+            "fourier delta flat spectrum",
+            WorstDelta < 1e-9,
+            "worst=" .. tostring(WorstDelta)
+        )
+    end)
+
+    Case("fourier parseval and round trip", function()
+        local Fourier = Registry.FourierAnalysis
+        local Real = {0.3, -1.2, 0.7, 2.0, -0.5, 0.9, 1.4, -0.1}
+        local Imaginary = {0.0, 0.4, -0.6, 0.2, 1.1, -0.3, 0.0, 0.8}
+        local SpectrumReal, SpectrumImaginary = Fourier.Transform(Real, Imaginary)
+        local TimeEnergy = 0
+        local FrequencyEnergy = 0
+        for Index = 1, 8 do
+            TimeEnergy += Real[Index] ^ 2 + Imaginary[Index] ^ 2
+            FrequencyEnergy += SpectrumReal[Index] ^ 2 + SpectrumImaginary[Index] ^ 2
+        end
+        Check(
+            "fourier parseval",
+            math.abs(TimeEnergy - FrequencyEnergy / 8) < 1e-9,
+            "time=" .. tostring(TimeEnergy) .. ",frequency=" .. tostring(FrequencyEnergy / 8)
+        )
+        local BackReal, BackImaginary = Fourier.InverseTransform(SpectrumReal, SpectrumImaginary)
+        local Worst = 0
+        for Index = 1, 8 do
+            Worst = math.max(Worst, math.abs(BackReal[Index] - Real[Index]), math.abs(BackImaginary[Index] - Imaginary[Index]))
+        end
+        Check(
+            "fourier round trip",
+            Worst < 1e-12,
+            "worst=" .. tostring(Worst)
+        )
+    end)
+
+    Case("fourier direct path and phase", function()
+        local Fourier = Registry.FourierAnalysis
+        local Real = {}
+        local Imaginary = {}
+        for Index = 1, 6 do
+            Real[Index] = math.cos(2 * math.pi * (Index - 1) / 6)
+            Imaginary[Index] = 0
+        end
+        local Magnitudes = Fourier.MagnitudeSpectrum(Real, Imaginary)
+        Check(
+            "fourier length six",
+            math.abs(Magnitudes[2] - 3) < 1e-9 and math.abs(Magnitudes[6] - 3) < 1e-9 and Magnitudes[1] < 1e-9,
+            "bin2=" .. tostring(Magnitudes[2]) .. ",bin6=" .. tostring(Magnitudes[6])
+        )
+        local Shifted = {}
+        local Zeros = {}
+        for Index = 1, 8 do
+            Shifted[Index] = math.cos(2 * math.pi * (Index - 1) / 8 + math.pi / 2)
+            Zeros[Index] = 0
+        end
+        local Phases = Fourier.PhaseSpectrum(Shifted, Zeros)
+        Check(
+            "fourier phase spectrum",
+            math.abs(Phases[2] - math.pi / 2) < 1e-9,
+            "phase=" .. tostring(Phases[2])
+        )
+        local OneReal, OneImaginary = Fourier.Transform({5}, {-2})
+        local BackReal, BackImaginary = Fourier.InverseTransform(OneReal, OneImaginary)
+        Check(
+            "fourier length one",
+            OneReal[1] == 5 and OneImaginary[1] == -2 and BackReal[1] == 5 and BackImaginary[1] == -2,
+            "forward=" .. tostring(OneReal[1]) .. ",back=" .. tostring(BackReal[1])
+        )
+    end)
+
+    Case("fourier magnitude scale and phase range", function()
+        local Fourier = Registry.FourierAnalysis
+        local Big = Fourier.MagnitudeSpectrum({1e200, 1e200}, {0, 0})
+        local Tiny = Fourier.MagnitudeSpectrum({3e-200}, {4e-200})
+        Check(
+            "fourier magnitude extreme scales",
+            Big[1] ~= math.huge and math.abs(Big[1] / 2e200 - 1) < 1e-12
+                and Tiny[1] > 0 and math.abs(Tiny[1] / 5e-200 - 1) < 1e-12,
+            "big=" .. tostring(Big[1]) .. ",tiny=" .. tostring(Tiny[1])
+        )
+        local NegativeZero = -0
+        local Phases = Fourier.PhaseSpectrum({-1}, {NegativeZero})
+        Check(
+            "fourier phase range",
+            Phases[1] == math.pi,
+            "phase=" .. tostring(Phases[1])
+        )
+        local Real = {}
+        local Imaginary = {}
+        for Index = 1, 499 do
+            Real[Index] = math.cos(2 * math.pi * (Index - 1) / 499)
+            Imaginary[Index] = 0
+        end
+        local Magnitudes = Fourier.MagnitudeSpectrum(Real, Imaginary)
+        local WorstOther = 0
+        for Index = 1, 499 do
+            if Index ~= 2 and Index ~= 499 then
+                WorstOther = math.max(WorstOther, Magnitudes[Index])
+            end
+        end
+        Check(
+            "fourier direct angle reduction",
+            math.abs(Magnitudes[2] - 249.5) < 1e-9 and WorstOther < 1e-12,
+            "bin2=" .. tostring(Magnitudes[2]) .. ",other=" .. tostring(WorstOther)
+        )
+    end)
+
+    Case("fourier windows and failure paths", function()
+        local Fourier = Registry.FourierAnalysis
+        local Hann = Fourier.Window("Hann", 4)
+        local Hamming = Fourier.Window("Hamming", 4)
+        local Blackman = Fourier.Window("Blackman", 4)
+        Check(
+            "fourier windows",
+            math.abs(Hann[1]) < 1e-12 and math.abs(Hann[3] - 1) < 1e-12
+                and math.abs(Hamming[1] - 0.08) < 1e-12 and math.abs(Hamming[3] - 1) < 1e-12
+                and math.abs(Blackman[2] - 0.34) < 1e-12 and math.abs(Blackman[3] - 1) < 1e-12,
+            "hann=" .. tostring(Hann[2]) .. ",blackman=" .. tostring(Blackman[2])
+        )
+        local Mismatched = pcall(function()
+            Fourier.Transform({1, 2}, {0})
+        end)
+        local Empty = pcall(function()
+            Fourier.Transform({}, {})
+        end)
+        local UnknownWindow = pcall(function()
+            Fourier.Window("Kaiser", 4)
+        end)
+        Check(
+            "fourier failure paths",
+            not Mismatched and not Empty and not UnknownWindow,
+            "mismatched=" .. tostring(Mismatched) .. ",empty=" .. tostring(Empty) .. ",window=" .. tostring(UnknownWindow)
+        )
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

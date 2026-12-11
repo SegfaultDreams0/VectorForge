@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documentation - VectorForge</title>
+<link rel="icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="landing-header">
+    <nav class="landing-nav">
+      <a class="landing-logo" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28" style="border-radius:6px" /> VectorForge</a>
+      <div class="landing-nav-links">
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="download.html">Download</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <button class="search-btn" data-search-open>Search <span class="kbd">Ctrl K</span></button>
+      </div>
+    </nav>
+  </header>
+  <div class="layout" style="padding-top:65px">
+    <aside class="sidebar" style="top:65px;height:calc(100vh - 65px)">
+      <button class="search-trigger" data-search-open><span>Search...</span><span class="kbd">Ctrl K</span></button>
+      <nav class="sidebar-nav"><div class="nav-group"><span class="nav-group-label" style="font-weight:600;color:var(--text-primary);padding:8px 12px 4px;font-size:.875rem">Getting Started</span><div class="nav-children"><a class="nav-link" href="#getting-started">Getting Started</a></div></div><div class="nav-group"><span class="nav-group-label" style="font-weight:600;color:var(--text-primary);padding:8px 12px 4px;font-size:.875rem">Core Modules</span><div class="nav-children"><a class="nav-link" href="#automatic-differentiation">AutomaticDifferentiation</a><a class="nav-link" href="#bayesian-state-estimation">BayesianStateEstimation</a><a class="nav-link" href="#control-theory">ControlTheory</a><a class="nav-link" href="#differential-path-geometry">DifferentialPathGeometry</a><a class="nav-link" href="#fourier-analysis">FourierAnalysis</a><a class="nav-link" href="#lie-group-kinematics">LieGroupKinematics</a><a class="nav-link" href="#numerical-integration">NumericalIntegration</a><a class="nav-link" href="#numerical-optimization">NumericalOptimization</a><a class="nav-link" href="#probability-distributions">ProbabilityDistributions</a><a class="nav-link" href="#rigid-body-dynamics">RigidBodyDynamics</a><a class="nav-link" href="#spectral-linear-algebra">SpectralLinearAlgebra</a><a class="nav-link" href="#trajectory-planning">TrajectoryPlanning</a></div></div><div class="nav-group"><span class="nav-group-label" style="font-weight:600;color:var(--text-primary);padding:8px 12px 4px;font-size:.875rem">Beyond the Core</span><div class="nav-children"><a class="nav-link" href="#extensions">Scientific Extensions</a></div></div></nav>
+    </aside>
+    <main class="content">
+      <section class="doc-section" id="getting-started"><h1>Getting Started</h1><h2 id="getting-started">Getting Started</h2>
+<p>VectorForge is a computational mathematics library for Roblox Luau. The core is twelve modules in <code>src/VectorForge/</code>: rotations and poses, linear algebra, state estimation, curve geometry, automatic differentiation, rigid-body dynamics, optimization, trajectory planning, and numerical integration. Around that core sits a larger experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in <code>VectorForgeShared/</code>.</p>
+<p>The project is experimental. Core APIs can still change, and the extension modules are research scaffolding rather than validated solvers, so check a module&#x27;s assumptions and units before trusting it in a live experience.</p>
+<h3 id="quick-start">Quick Start</h3>
+<h4 id="rojo">Rojo</h4>
+<pre><code>rojo build default.project.json -o VectorForge.rbxlx</code></pre>
+<p>The project file maps <code>src/VectorForge</code> to <code>ReplicatedStorage/VectorForge</code>, <code>VectorForgeShared/</code> to <code>ReplicatedStorage/VectorForgeShared</code>, and the fifteen domain folders under <code>ReplicatedStorage/VectorForgeDomains</code> with PascalCase names, matching the paths the modules require at runtime.</p>
+<h4 id="manual-install">Manual install</h4>
+<p>Copy the ModuleScripts from <code>src/VectorForge/</code> into a <code>VectorForge</code> folder in <code>ReplicatedStorage</code>, and the contents of <code>VectorForgeShared/</code> into <code>ReplicatedStorage/VectorForgeShared</code>, keeping the original names. The domain folders are optional; if you use them, place each under <code>ReplicatedStorage/VectorForgeDomains/&lt;PascalCaseDomain&gt;</code> with its <code>analysis/</code>, <code>models/</code>, and <code>solvers/</code> subfolders intact.</p>
+<h4 id="first-call">First call</h4>
+<pre><code>local ReplicatedStorage = game:GetService(&quot;ReplicatedStorage&quot;)
+local Lie = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;LieGroupKinematics&quot;))
+
+local Rotation = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
+local Rotated = Lie.Quaternion.Rotate(Rotation, Vector3.new(1, 0, 0))
+-- Rotated is (0, 1, 0), up to floating-point error</code></pre>
+<p>Every module is loaded the same way, by name from the <code>VectorForge</code> folder. The <a href="api.md">API reference</a> lists the operations, parameters, and return values.</p>
+<p>---</p>
+<h3 id="quick-start">Quick Start</h3>
+<h4 id="rojo">Rojo</h4>
+<pre><code>rojo build default.project.json -o VectorForge.rbxlx</code></pre>
+<p>The project file maps <code>src/VectorForge</code> to <code>ReplicatedStorage/VectorForge</code>, <code>VectorForgeShared/</code> to <code>ReplicatedStorage/VectorForgeShared</code>, and the fifteen domain folders under <code>ReplicatedStorage/VectorForgeDomains</code> with PascalCase names, matching the paths the modules require at runtime.</p>
+<h4 id="manual-install">Manual install</h4>
+<p>Copy the ModuleScripts from <code>src/VectorForge/</code> into a <code>VectorForge</code> folder in <code>ReplicatedStorage</code>, and the contents of <code>VectorForgeShared/</code> into <code>ReplicatedStorage/VectorForgeShared</code>, keeping the original names. The domain folders are optional; if you use them, place each under <code>ReplicatedStorage/VectorForgeDomains/&lt;PascalCaseDomain&gt;</code> with its <code>analysis/</code>, <code>models/</code>, and <code>solvers/</code> subfolders intact.</p>
+<h4 id="first-call">First call</h4>
+<pre><code>local ReplicatedStorage = game:GetService(&quot;ReplicatedStorage&quot;)
+local Lie = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;LieGroupKinematics&quot;))
+
+local Rotation = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
+local Rotated = Lie.Quaternion.Rotate(Rotation, Vector3.new(1, 0, 0))
+-- Rotated is (0, 1, 0), up to floating-point error</code></pre>
+<p>Every module is loaded the same way, by name from the <code>VectorForge</code> folder. The <a href="api.md">API reference</a> lists the operations, parameters, and return values.</p>
+<p>---</p>
+<h3 id="where-to-go-next">Where to go next</h3>
+<ul>
+<li>The <a href="core/lie-group-kinematics">Core Modules</a> pages explain each of the twelve core modules with a runnable example.</li>
+<li>The <a href="api">API Reference</a> lists every public function with its mathematical background.</li>
+<li>The <a href="extensions">Scientific Extensions</a> page maps the fifteen domain folders beyond the core.</li>
+</ul></section><section class="doc-section" id="automatic-differentiation"><h2>AutomaticDifferentiation</h2><h2 id="automaticdifferentiation">AutomaticDifferentiation</h2>
+<p>Forward-mode differentiation with dual numbers: each value carries its derivative through overloaded arithmetic, so a function written with dual-compatible operations yields exact derivatives in one pass. <code>Derivative</code>, <code>Gradient</code>, <code>Jacobian</code>, and <code>Hessian</code> wrap that up for scalar and vector functions. Inside a differentiated function, use the module&#x27;s <code>Sin</code>, <code>Cos</code>, <code>Exp</code>, and friends instead of <code>math.*</code>, which would drop the derivative part.</p>
+<pre><code>local AD = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;AutomaticDifferentiation&quot;))
+
+local Slope = AD.Derivative(function(X) return X * X end, 3)
+-- Slope is 6</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Automatic Differentiation and Numerical Calculus.</p>
+<p>AutomaticDifferentiation is intended to compute derivative information by propagating derivatives through supported operations.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Forward-mode automatic differentiation.</li>
+<li>Derivative propagation.</li>
+<li>Computational expressions.</li>
+<li>Sensitivity analysis.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Derivative Evaluation</strong></p>
+<p>Evaluate supported expressions while tracking derivative information.</p>
+<p><strong>Sensitivity Analysis</strong></p>
+<p>Provide derivative information that can help determine how outputs change in response to input variations.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Supported value types, operation coverage, derivative conventions, and exact public interfaces must be confirmed against the module implementation. This overview does not define function signatures.</p></section><section class="doc-section" id="bayesian-state-estimation"><h2>BayesianStateEstimation</h2><h2 id="bayesianstateestimation">BayesianStateEstimation</h2>
+<p>Two filters share one configuration shape: <code>new</code> builds an extended Kalman filter and <code>UKF.new</code> an unscented one. You supply transition and measurement callbacks plus noise covariances; Jacobians come from finite differences by default, or from <code>AutomaticDifferentiation</code> with <code>JacobianMethod = &quot;automatic&quot;</code>. Updates are gated, so a wild observation is rejected instead of dragging the estimate with it, and <code>FuseEstimates</code> combines independent estimates.</p>
+<pre><code>local Bayesian = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;BayesianStateEstimation&quot;))
+
+local Filter = Bayesian.new({
+    InitialState = {0},
+    InitialCovariance = {{1}},
+    Transition = function(State) return {State[1]} end,
+    Measurement = function(State) return {State[1]} end,
+    MeasurementNoise = {{0.01}},
+})
+Filter:Update({10})
+local Estimate = Filter:GetEstimate()
+-- Estimate.State[1] is close to 10; the measurement pulled it there</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Bayesian Inference, Probability Theory, and Dynamic State Estimation.</p>
+<p>BayesianStateEstimation explores mathematical methods for estimating the internal state of a dynamic system from uncertain or noisy observations.</p>
+<p>The module focuses on prediction and measurement correction using an Extended Kalman Filter.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Bayesian state estimation.</li>
+<li>Extended Kalman Filtering.</li>
+<li>State-transition functions.</li>
+<li>Measurement functions.</li>
+<li>Covariance propagation.</li>
+<li>Numerical Jacobians.</li>
+<li>Innovation calculation.</li>
+<li>Measurement correction.</li>
+<li>Innovation gating.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>State Prediction</strong></p>
+<p>Estimate the next system state using a mathematical transition model.</p>
+<p><strong>Uncertainty Propagation</strong></p>
+<p>Propagate the covariance matrix to represent uncertainty in the predicted state.</p>
+<p><strong>Measurement Prediction</strong></p>
+<p>Estimate the observation expected from the predicted state.</p>
+<p><strong>Measurement Correction</strong></p>
+<p>Compare actual observations against predicted measurements and update the state estimate.</p>
+<p><strong>Innovation Analysis</strong></p>
+<p>Calculate the difference between observed and predicted measurements.</p>
+<p><strong>Measurement Gating</strong></p>
+<p>Evaluate whether a measurement is sufficiently consistent with the predicted state before accepting it.</p>
+<h4 id="general-state-representation">General State Representation</h4>
+<p>A state vector may contain information such as position and velocity.</p>
+<p>For example:</p>
+<pre><code>local InitialState = {
+    0,
+    8,
+    0,
+    5,
+    0,
+    2
+}</code></pre>
+<p>The exact meaning of each state component depends on the transition and measurement models supplied to the estimator.</p>
+<h4 id="potential-applications">Potential Applications</h4>
+<ul>
+<li>Noisy position tracking.</li>
+<li>Motion estimation.</li>
+<li>Object trajectory prediction.</li>
+<li>Simulated sensor systems.</li>
+<li>Dynamic system modeling.</li>
+<li>Autonomous movement experiments.</li>
+</ul>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>The quality of an estimation system depends on its transition model, measurement model, process noise, and measurement noise assumptions.</p>
+<p>Incorrect noise assumptions can produce unreliable estimates.</p>
+<p>The numerical Jacobian and covariance calculations should also be validated against representative and degenerate inputs.</p>
+<p>---</p></section><section class="doc-section" id="control-theory"><h2>ControlTheory</h2><h2 id="controltheory">ControlTheory</h2>
+<p>Feedback gains for linear systems in the same matrix shape <code>SpectralLinearAlgebra</code> uses. <code>LQR(A, B, Q, R)</code> returns the gain <code>K</code> for <code>u = -Kx</code>, the Riccati solution, and a report with the iteration count and equation residual. It solves the continuous algebraic Riccati equation by matrix sign iteration, which needs no first stabilizing gain to start from; a pair that cannot be stabilized returns <code>nil</code> plus a message instead of a gain that only looks right. <code>IsControllable</code> checks the rank of the controllability matrix when a refusal needs explaining. <code>PIDStep</code> carries the integral and previous error in a state table from <code>NewPIDState</code>, and <code>IntegralLimit</code> in the gains clamps windup. There is no discrete-time LQR or pole placement yet.</p>
+<pre><code>local Control = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;ControlTheory&quot;))
+
+local Gain = Control.LQR({{0, 1}, {0, 0}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{1}})
+-- Gain is {{1, 1.732050808}}: the double integrator settles with poles at -0.866 +/- 0.5i</code></pre>
+<p>The regression cases run in CI with the rest of the core: LQR gains against the known double-integrator and scalar solutions, the unstabilizable refusal, controllability rank, and PID stepping with the integral clamp.</p>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Linear Feedback Control and Optimal Regulation.</p>
+<p>ControlTheory computes state feedback gains for continuous linear systems <code>dx/dt = Ax + Bu</code> in the matrix representation <code>SpectralLinearAlgebra</code> defines. <code>LQR</code> solves the continuous algebraic Riccati equation <code>A^T P + PA - PBR^-1B^T P + Q = 0</code> by matrix sign iteration on the Hamiltonian matrix, so it needs no initial stabilizing gain. The returned gain <code>K = R^-1 B^T P</code> minimizes the integral of <code>x^T Q x + u^T R u</code>.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Continuous algebraic Riccati equation and the Hamiltonian matrix sign function.</li>
+<li>Stabilizability and controllability rank.</li>
+<li>Proportional-integral-derivative stepping with integral clamping.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Optimal gains</strong></p>
+<p><code>LQR(A, B, Q, R, Options)</code> returns <code>Gain</code>, <code>Solution</code>, and a report table with <code>Iterations</code> and <code>Residual</code>, or <code>nil</code> plus a message when the sign iteration fails to converge or the pair admits no stabilizing solution. <code>Options</code> accepts <code>Tolerance</code> and <code>MaximumIterations</code>. <code>Q</code> must be symmetric, <code>R</code> symmetric positive definite; invalid shapes and weights assert.</p>
+<p><strong>Controllability</strong></p>
+<p><code>ControllabilityMatrix(A, B)</code> returns <code>[B AB ... A^(n-1)B]</code>. <code>IsControllable(A, B)</code> reports whether its rank equals the state dimension.</p>
+<p><strong>PID stepping</strong></p>
+<p><code>NewPIDState()</code> returns the state <code>PIDStep(State, Error, DeltaTime, Gains)</code> consumes and returns updated. <code>Gains</code> carries <code>Proportional</code>, <code>Integral</code>, and <code>Derivative</code>, plus an optional <code>IntegralLimit</code> that clamps the integral term against windup. The first step has no derivative kick because there is no previous error.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>The sign iteration inverts a 2n by 2n matrix per step, which suits the small state dimensions of game-side control loops and says so by cost, not by an artificial size cap. A stabilizing solution is accepted only when the Riccati residual is small and the solution is positive semidefinite, so an unstabilizable pair fails loudly instead of returning a plausible gain. There is no discrete-time LQR, no pole placement, and no observer design yet.</p></section><section class="doc-section" id="differential-path-geometry"><h2>DifferentialPathGeometry</h2><h2 id="differentialpathgeometry">DifferentialPathGeometry</h2>
+<p><code>Curve.new</code> builds a piecewise Hermite curve from points, deriving tangents by finite differences when you do not supply them. On top of evaluation and derivatives it provides curvature, torsion, arc length by numerical integration, arc-length sampling, parallel-transport frames (which avoid the flips Frenet frames make at inflection points), and closest-point lookup. <code>Bezier</code>, <code>CatmullRom</code>, and <code>BSpline</code> constructors build the same curve interface from control points.</p>
+<pre><code>local PathGeometry = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;DifferentialPathGeometry&quot;))
+
+local Path = PathGeometry.new({Vector3.new(0, 0, 0), Vector3.new(1, 1, 0), Vector3.new(2, 0, 0)})
+local Length = Path:ArcLength()
+local Midpoint = Path:Evaluate(0.5)
+-- Length is a little over 2; Midpoint sits near (1, 1, 0)</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Differential Geometry and Computational Curve Analysis.</p>
+<p>DifferentialPathGeometry focuses on mathematical representations and analysis of parameterized curves in three-dimensional space.</p>
+<p>The module explores the geometric properties of curves through their derivatives, curvature, torsion, arc length, and local coordinate frames.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Hermite curve interpolation.</li>
+<li>Differential calculus.</li>
+<li>Curve derivatives.</li>
+<li>Curvature.</li>
+<li>Torsion.</li>
+<li>Arc-length integration.</li>
+<li>Arc-length parameterization.</li>
+<li>Frenet frames.</li>
+<li>Parallel-transport frames.</li>
+<li>Closest-point estimation.</li>
+<li>Minimum-jerk trajectories.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Curve Evaluation</strong></p>
+<p>Calculate positions along parameterized curves.</p>
+<p><strong>Differential Analysis</strong></p>
+<p>Evaluate derivative-based properties of curves.</p>
+<p><strong>Curvature</strong></p>
+<p>Measure the rate at which the direction of a curve changes relative to its arc length.</p>
+<p><strong>Torsion</strong></p>
+<p>Measure the spatial twisting behaviour of a three-dimensional curve.</p>
+<p><strong>Arc-Length Calculation</strong></p>
+<p>Estimate the distance travelled along a curve using numerical integration.</p>
+<p><strong>Arc-Length Parameterization</strong></p>
+<p>Convert between curve parameters and travelled distance.</p>
+<p><strong>Coordinate Frames</strong></p>
+<p>Construct local frames using Frenet or parallel-transport methods.</p>
+<p><strong>Trajectory Generation</strong></p>
+<p>Explore smooth trajectories using minimum-jerk interpolation.</p>
+<h4 id="expected-data-types">Expected Data Types</h4>
+<p>Data · Representation</p>
+<p>Control points · <code>Vector3</code></p>
+<p>Curve positions · <code>Vector3</code></p>
+<p>Tangents · <code>Vector3</code></p>
+<p>Normals · <code>Vector3</code></p>
+<p>Binormals · <code>Vector3</code></p>
+<p>Curve parameters · Numeric Luau values</p>
+<h4 id="potential-applications">Potential Applications</h4>
+<ul>
+<li>Procedural path generation.</li>
+<li>Camera rail systems.</li>
+<li>Smooth NPC movement.</li>
+<li>Vehicle trajectories.</li>
+<li>Procedural animation.</li>
+<li>Three-dimensional geometric modeling.</li>
+</ul>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Curve derivatives may become degenerate in certain configurations.</p>
+<p>Frenet frames can become unstable where curvature approaches zero. Parallel-transport frames provide an alternative for constructing smoothly varying orientations.</p>
+<p>Arc-length calculations are numerical approximations and depend on the integration method and sampling configuration.</p>
+<p>---</p></section><section class="doc-section" id="fourier-analysis"><h2>FourierAnalysis</h2><h2 id="fourieranalysis">FourierAnalysis</h2>
+<p>Frequency-domain transforms for flat-array signals. <code>Transform</code> takes the real and imaginary parts as two arrays and returns the spectrum the same way; lengths that are powers of two take a radix-2 FFT, other lengths take a direct DFT, so a length-6 signal works and costs O(N^2). <code>InverseTransform</code> returns the original signal, scaled so the round trip lands back on the input. Bin 1 is the mean. For a frequency that falls between bins, multiply by <code>Window(&quot;Hann&quot;, N)</code> first or the energy smears across the spectrum. There is no real-input shortcut yet: a real signal passes a zero imaginary array.</p>
+<pre><code>local Fourier = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;FourierAnalysis&quot;))
+
+local Real = {}
+local Imaginary = {}
+for Index = 1, 8 do
+    Real[Index] = math.cos(2 * math.pi * (Index - 1) / 8)
+    Imaginary[Index] = 0
+end
+local Magnitudes = Fourier.MagnitudeSpectrum(Real, Imaginary)
+-- Magnitudes[2] and Magnitudes[8] are 4, the rest are 0: one cosine, two bins</code></pre>
+<p>The regression cases run in CI with the rest of the core: cosine bins, Parseval, round trip, the direct path at length 6 and 499, extreme magnitude scales, phase range, windows, and failure paths.</p>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Discrete Fourier Analysis of Sampled Signals.</p>
+<p>FourierAnalysis transforms a complex signal, given as two flat arrays of real and imaginary parts, into its frequency spectrum and back. Power-of-two lengths take an iterative radix-2 FFT; every other length takes a direct DFT, so no legal input is rejected for its size alone. The inverse is scaled so <code>InverseTransform(Transform(x))</code> returns <code>x</code>.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Discrete Fourier transform and its inverse, with the 1/N scale on the inverse.</li>
+<li>Radix-2 Cooley-Tukey FFT with bit-reversal ordering.</li>
+<li>Magnitude and phase spectra.</li>
+<li>Hann, Hamming, and Blackman windows against spectral leakage.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Transforms</strong></p>
+<p><code>Transform(Real, Imaginary)</code> returns two flat arrays, the real and imaginary parts of the spectrum, one entry per bin. Bin 1 is the zero-frequency (mean) component. <code>InverseTransform(Real, Imaginary)</code> returns the time-domain signal from a spectrum, scaled by 1/N. Both accept any non-empty length; the direct path costs O(N^2) and says so by being the fallback, not the default.</p>
+<p><strong>Spectra</strong></p>
+<p><code>MagnitudeSpectrum(Real, Imaginary)</code> returns the per-bin magnitude of the signal&#x27;s spectrum. <code>PhaseSpectrum(Real, Imaginary)</code> returns the per-bin phase in radians, in (-pi, pi]. Both take the time-domain signal, the same arguments as <code>Transform</code>, and transform it internally.</p>
+<p><strong>Windows</strong></p>
+<p><code>Window(Name, Length)</code> returns <code>Length</code> coefficients for &quot;Hann&quot;, &quot;Hamming&quot;, or &quot;Blackman&quot;. The windows are periodic (the denominator is <code>Length</code>, not <code>Length - 1</code>), which is the form spectral analysis wants; multiply the signal by the coefficients before transforming when a frequency falls between bins. <code>Window(Name, 1)</code> returns <code>{1}</code>.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Invalid inputs assert, matching the rest of the core: empty arrays, mismatched lengths, non-finite values, an unknown window name, or a non-positive window length. Nothing here returns <code>nil</code> plus a message, because the transform has no runtime failure mode to report. Neither function yields. There is no real-input packing optimization and no multidimensional transform; a real-only signal still passes a zero imaginary array.</p></section><section class="doc-section" id="lie-group-kinematics"><h2>LieGroupKinematics</h2><h2 id="liegroupkinematics">LieGroupKinematics</h2>
+<p>Rotations are unit quaternions stored as plain <code>{W, X, Y, Z}</code> tables. A pose pairs a rotation with a translation, and the module covers the usual SO(3) and SE(3) work: composition, inverse, point and vector transforms, exp/log maps between twists and poses, slerp, and conversion to and from <code>CFrame</code>.</p>
+<pre><code>local Lie = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;LieGroupKinematics&quot;))
+
+local Turn = Lie.Quaternion.Exp(Vector3.new(0, 0, math.pi / 2))
+local Pose = Lie.Pose.New(Turn, Vector3.new(2, 0, 0))
+local Point = Lie.Pose.TransformPoint(Pose, Vector3.new(1, 0, 0))
+-- Point is (2, 1, 0): rotated a quarter turn about Z, then translated</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Lie Groups, Quaternion Algebra, and Rigid-Body Kinematics.</p>
+<p>LieGroupKinematics provides mathematical representations and operations for three-dimensional rotations and rigid transformations.</p>
+<p>The module explores quaternion-based orientation representations and Lie-group operations for manipulating spatial poses.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Quaternion algebra.</li>
+<li>SO(3) rotation group.</li>
+<li>SE(3) rigid transformation group.</li>
+<li>Exponential and logarithmic maps.</li>
+<li>Spherical Linear Interpolation (SLERP).</li>
+<li>Pose composition.</li>
+<li>Pose inversion.</li>
+<li>Spatial transformations.</li>
+<li>Twist representations.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Rotation Representation</strong></p>
+<p>Represent three-dimensional orientations using quaternion mathematics.</p>
+<p><strong>Rotation Interpolation</strong></p>
+<p>Interpolate between two orientations using spherical interpolation rather than relying exclusively on component-wise interpolation.</p>
+<p><strong>Rigid Transformations</strong></p>
+<p>Represent transformations combining rotation and translation.</p>
+<p><strong>Pose Operations</strong></p>
+<p>Support mathematical operations involving spatial poses, including composition, inversion, and point transformations.</p>
+<p><strong>Lie Algebra Operations</strong></p>
+<p>Explore exponential and logarithmic mappings between local algebra representations and their corresponding group representations.</p>
+<h4 id="expected-data-types">Expected Data Types</h4>
+<p>Data · Representation</p>
+<p>Spatial vectors · <code>Vector3</code></p>
+<p>Rotations · Module-defined quaternion representation</p>
+<p>Translations · <code>Vector3</code></p>
+<p>Poses · Module-defined pose representation</p>
+<p>Twists · Module-defined angular and linear components</p>
+<h4 id="potential-applications">Potential Applications</h4>
+<ul>
+<li>Camera orientation.</li>
+<li>Robotics-inspired movement.</li>
+<li>Spatial animation.</li>
+<li>Rigid-body pose interpolation.</li>
+<li>Procedural transformations.</li>
+<li>Three-dimensional kinematics.</li>
+</ul>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Quaternion ordering, normalization behaviour, coordinate conventions, and transform composition order must be confirmed against the implementation.</p>
+<p>Rotation angles should be interpreted according to the conventions documented by the corresponding functions.</p>
+<p>---</p></section><section class="doc-section" id="numerical-integration"><h2>NumericalIntegration</h2><h2 id="numericalintegration">NumericalIntegration</h2>
+<p>ODE stepping for flat-array states, the same shape <code>BayesianStateEstimation</code> uses. <code>StepRK4</code> takes one fixed step. <code>Integrate</code> runs to an end time and adapts its step to a tolerance (Dormand-Prince RK45), which is the one to reach for unless your step size is already fixed by a physics tick. It returns the final state plus a report with step and rejection counts, or <code>nil</code> plus a message when it runs out of steps or the step underflows, so check for <code>nil</code> before reading the state. Both methods are explicit: on a stiff system (fast decay next to slow motion, like a spring with stiffness in the thousands) RK45 stays correct but takes many small steps. There is no implicit solver yet.</p>
+<pre><code>local Integration = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;NumericalIntegration&quot;))
+
+local State = Integration.Integrate(function(Time, Y)
+    return {Y[2], -Y[1]}
+end, 0, 2 * math.pi, {1, 0}, {Tolerance = 1e-9})
+-- State is {1, 0} again after one full period, within the tolerance</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Numerical Integration of Ordinary Differential Equations.</p>
+<p>NumericalIntegration steps an ordinary differential equation forward or backward over flat number-array states, the same state shape BayesianStateEstimation uses. <code>Integrate</code> adapts its step to a tolerance with the Dormand-Prince RK45 pair; <code>StepRK4</code> and <code>StepRK45</code> expose single steps for callers whose step size is fixed by a physics tick.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Explicit Runge-Kutta methods (RK4, Dormand-Prince RK45).</li>
+<li>Adaptive step-size control against a combined absolute/relative tolerance.</li>
+<li>Step rejection and error-norm estimation.</li>
+<li>Backward integration over a reversed time interval.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Adaptive Integration</strong></p>
+<p><code>Integrate(Derivative, StartTime, EndTime, InitialState, Configuration)</code> returns the final state and a report table <code>{Steps, RejectedSteps, Evaluations, FinalTime, FinalStepSize}</code>. <code>Derivative(Time, State)</code> returns a same-length flat array. Configuration fields: <code>Method</code> (&quot;RK45&quot; by default, or &quot;RK4&quot;), <code>StepSize</code>, <code>Tolerance</code> (default 1e-6), <code>MaximumSteps</code> (default 10000).</p>
+<p><strong>Single Steps</strong></p>
+<p><code>StepRK4(Derivative, Time, State, StepSize)</code> returns the next state. <code>StepRK45(Derivative, Time, State, StepSize, Tolerance)</code> returns the next state, the error norm (at or below 1 means the step meets the tolerance), and the suggested next step size.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Failure behavior splits two ways. Exhausting <code>MaximumSteps</code> or shrinking the step until time no longer advances returns <code>nil</code> plus a message, so check for <code>nil</code> before reading the state. Invalid inputs (a derivative returning the wrong dimension or non-finite values, a zero step size, a non-positive tolerance) assert, matching the rest of the core. Neither function yields. Both methods are explicit: stiff systems stay correct but take many small steps, and there is no implicit solver or Vector3 state shortcut yet.</p></section><section class="doc-section" id="numerical-optimization"><h2>NumericalOptimization</h2><h2 id="numericaloptimization">NumericalOptimization</h2>
+<p>Four minimizers over array points: <code>GradientDescent</code>, <code>Newton</code>, <code>BFGS</code>, and <code>LevenbergMarquardt</code>. Each takes an objective function and returns the point plus a report table with a <code>Converged</code> flag. Gradients come from <code>AutomaticDifferentiation</code> unless you pass your own; when AD cannot evaluate an objective, Newton falls back to a finite-difference Hessian, and the line search backtracks instead of aborting when a trial point evaluates to NaN or infinity.</p>
+<pre><code>local Optimization = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;NumericalOptimization&quot;))
+
+local Point, Report = Optimization.Newton(function(P)
+    return (P[1] - 1) ^ 2 + (P[2] - 2) ^ 2
+end, {0, 0})
+-- Report.Converged is true and Point is close to {1, 2}</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Numerical Optimization and Iterative Minimization.</p>
+<p>NumericalOptimization is intended to provide methods for improving candidate parameters with respect to an objective function.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Objective functions.</li>
+<li>Iterative minimization.</li>
+<li>Gradient-based methods.</li>
+<li>Convergence criteria.</li>
+<li>Parameter estimation.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Objective Minimization</strong></p>
+<p>Search for parameter values that reduce an objective according to the selected algorithm.</p>
+<p><strong>Convergence Evaluation</strong></p>
+<p>Use method-specific stopping criteria to determine when an iterative process should stop.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>The available algorithms, gradient requirements, constraint handling, line-search behaviour, and convergence guarantees depend on the implementation. Do not assume a specific optimizer or API signature without checking the source.</p></section><section class="doc-section" id="probability-distributions"><h2>ProbabilityDistributions</h2><h2 id="probabilitydistributions">ProbabilityDistributions</h2>
+<p>Densities, cumulative probabilities, and quantiles for the five distributions game code reaches for most. Normal, uniform, and exponential carry <code>Pdf</code>, <code>Cdf</code>, and <code>Quantile</code> functions; Poisson and binomial carry <code>Pmf</code> and <code>Cdf</code>. The normal CDF runs through the regularized incomplete gamma function, the same machinery the Poisson CDF uses, and binomial CDFs run through the regularized incomplete beta function, so the tails stay accurate where a polynomial approximation would drift. Quantiles double as inverse-transform samplers: feed one a uniform random number and the result follows the distribution. There is no seeded sampler and no beta or gamma distribution yet.</p>
+<pre><code>local Probability = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;ProbabilityDistributions&quot;))
+
+local Critical = Probability.NormalQuantile(0.975)
+-- Critical is 1.959963985: the two-sided 95 percent point</code></pre>
+<p>The regression cases run in CI with the rest of the core: known densities and quantiles, Poisson and binomial probability sums, CDFs against the PMF sums, and failure paths.</p>
+<p>---</p>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Probability Distributions and Statistical Functions.</p>
+<p>ProbabilityDistributions evaluates densities, cumulative probabilities, and quantiles for the normal, uniform, and exponential distributions, and probability mass and cumulative functions for the Poisson and binomial distributions. Cumulative functions run through the regularized incomplete gamma and beta functions, evaluated by series and continued fractions, so tail probabilities keep their accuracy.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Normal density, cumulative distribution, and inverse cumulative (quantile) functions.</li>
+<li>Uniform and exponential distributions with closed-form quantiles.</li>
+<li>Poisson and binomial probability mass functions through log-gamma evaluation.</li>
+<li>Regularized incomplete gamma and beta functions.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Continuous distributions</strong></p>
+<p><code>NormalPdf(X, Mean, Deviation)</code>, <code>NormalCdf(X, Mean, Deviation)</code>, and <code>NormalQuantile(P, Mean, Deviation)</code> default to the standard normal. <code>UniformPdf</code>, <code>UniformCdf</code>, and <code>UniformQuantile</code> take <code>Minimum</code> and <code>Maximum</code>. <code>ExponentialPdf</code>, <code>ExponentialCdf</code>, and <code>ExponentialQuantile</code> take a positive <code>Rate</code>. Quantiles accept probabilities strictly inside the open interval where a finite value exists.</p>
+<p><strong>Discrete distributions</strong></p>
+<p><code>PoissonPmf(K, Lambda)</code> and <code>PoissonCdf(K, Lambda)</code> cover event counts at a positive rate. <code>BinomialPmf(K, Trials, Probability)</code> and <code>BinomialCdf(K, Trials, Probability)</code> cover success counts, with the degenerate probabilities 0 and 1 handled exactly.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Invalid inputs assert: non-finite values, probabilities outside [0, 1], negative counts, non-positive rates or deviations, and quantile requests at endpoints with no finite value. Mass functions evaluate in log space through a Lanczos log-gamma, so large trial counts do not overflow factorials. There is no random sampling API; quantiles serve inverse-transform sampling with the caller&#x27;s own uniform source. Beta and gamma distributions are not included yet.</p></section><section class="doc-section" id="rigid-body-dynamics"><h2>RigidBodyDynamics</h2><h2 id="rigidbodydynamics">RigidBodyDynamics</h2>
+<p>A <code>Body</code> holds mass, an inertia tensor (a <code>Vector3</code> of principal moments or a symmetric 3x3 matrix), position, quaternion orientation, and linear and angular velocity. <code>ApplyForce</code> at a world point also accumulates the resulting torque; <code>Step(DeltaTime)</code> integrates velocity and position, solves for angular acceleration through the world inertia, and advances orientation with a quaternion exponential increment. Gravity defaults to <code>workspace.Gravity</code> and can be overridden per body.</p>
+<pre><code>local RigidBody = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;RigidBodyDynamics&quot;))
+
+local Body = RigidBody.new({
+    Mass = 2,
+    Position = Vector3.new(0, 10, 0),
+    Gravity = Vector3.new(0, -196.2, 0),
+})
+local State = Body:Step(1 / 60)
+-- State.Position.Y is below 10; gravity pulled the body down for one step</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Classical Mechanics and Rigid-Body Dynamics.</p>
+<p>RigidBodyDynamics is intended to represent and evaluate quantities associated with rigid-body motion.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Linear motion.</li>
+<li>Angular motion.</li>
+<li>Forces and torques.</li>
+<li>Mass and inertia.</li>
+<li>Translational and rotational dynamics.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Dynamic Quantities</strong></p>
+<p>Represent or calculate supported quantities involved in rigid-body motion.</p>
+<p><strong>Motion Evaluation</strong></p>
+<p>Evaluate dynamic behaviour according to the models and inputs supported by the implementation.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>The exact state representation, units, integration method, force conventions, and inertia representation must be checked against the source code.</p></section><section class="doc-section" id="spectral-linear-algebra"><h2>SpectralLinearAlgebra</h2><h2 id="spectrallinearalgebra">SpectralLinearAlgebra</h2>
+<p>Matrices are arrays of row arrays, vectors are flat arrays. <code>Solve</code> runs an LU factorization with partial pivoting and returns <code>nil</code> plus a message for a singular matrix instead of throwing, which makes it easy to branch on failure. The module also has QR, Cholesky, SVD with a rank cutoff shared by <code>Rank</code>, symmetric eigen decomposition, conjugate gradient variants, least squares, and a sparse matrix type.</p>
+<pre><code>local LinearAlgebra = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;SpectralLinearAlgebra&quot;))
+
+local Solution = LinearAlgebra.Solve({{2, 1}, {1, 3}}, {5, 10})
+-- Solution is {1, 3}</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Numerical Linear Algebra and Matrix Computation.</p>
+<p>SpectralLinearAlgebra provides a collection of matrix operations and numerical algorithms for solving mathematical problems involving linear systems, matrix decompositions, and least-squares estimation.</p>
+<p>It is also intended to provide reusable numerical foundations for other VectorForge modules.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Matrix algebra.</li>
+<li>LU decomposition.</li>
+<li>Cholesky decomposition.</li>
+<li>Householder QR decomposition.</li>
+<li>Eigenvalue approximation.</li>
+<li>Linear-system solving.</li>
+<li>Conjugate Gradient.</li>
+<li>Least-squares estimation.</li>
+<li>Numerical matrix operations.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Matrix Operations</strong></p>
+<p>Perform fundamental operations such as multiplication and transposition.</p>
+<p><strong>LU Decomposition</strong></p>
+<p>Factorize suitable matrices into lower and upper triangular components, with pivoting where supported by the implementation.</p>
+<p><strong>Cholesky Decomposition</strong></p>
+<p>Factorize suitable symmetric positive-definite matrices.</p>
+<p><strong>QR Decomposition</strong></p>
+<p>Construct orthogonal and triangular factors using Householder transformations.</p>
+<p><strong>Eigenvalue Approximation</strong></p>
+<p>Estimate eigenvalues and associated eigenvectors for supported matrix configurations.</p>
+<p><strong>Conjugate Gradient</strong></p>
+<p>Iteratively solve suitable linear systems using residual-based convergence criteria.</p>
+<p><strong>Least-Squares Estimation</strong></p>
+<p>Estimate unknown parameters by minimizing the squared residual between observations and model predictions.</p>
+<h4 id="expected-data-types">Expected Data Types</h4>
+<p>Data · Representation</p>
+<p>Matrix · Nested numeric Luau tables</p>
+<p>Vector · Numeric Luau array</p>
+<p>Scalar · Luau number</p>
+<p>Factorization result · Module-defined numeric tables</p>
+<h4 id="potential-applications">Potential Applications</h4>
+<ul>
+<li>Polynomial regression.</li>
+<li>Numerical optimization.</li>
+<li>Parameter estimation.</li>
+<li>Computational simulation.</li>
+<li>Matrix-based transformations.</li>
+<li>Mathematical modeling.</li>
+<li>Foundation for estimation algorithms.</li>
+</ul>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>Matrix dimensions must be compatible with the requested operation.</p>
+<p>Cholesky decomposition requires suitable positive-definite input matrices. Conjugate Gradient is intended for symmetric positive-definite systems.</p>
+<p>Singular matrices, poorly conditioned systems, and numerical precision limitations require particular attention.</p>
+<p>---</p></section><section class="doc-section" id="trajectory-planning"><h2>TrajectoryPlanning</h2><h2 id="trajectoryplanning">TrajectoryPlanning</h2>
+<p>Scalar motion profiles first: <code>Quintic</code> matches position, velocity, and acceleration at both ends, <code>Trapezoidal</code> and <code>SCurve</code> move a distance under velocity, acceleration, and jerk limits. <code>TimeParameterize</code> then assigns speeds and times to samples along an arc-length path, including the two-sample case, where the duration comes from the triangular or trapezoidal profile directly.</p>
+<pre><code>local Trajectory = require(ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;):WaitForChild(&quot;TrajectoryPlanning&quot;))
+
+local Profile = Trajectory.Trapezoidal(10, 2, 1)
+local Position, Velocity = Profile:Evaluate(3)
+-- Position is 4 and Velocity is 2: two seconds accelerating, then cruising</code></pre>
+<h3 id="api">API</h3>
+<p><strong>Mathematical Domain:</strong> Motion Planning and Trajectory Generation.</p>
+<p>TrajectoryPlanning is intended to construct and evaluate motion trajectories between supported states or targets.</p>
+<h4 id="mathematical-concepts">Mathematical Concepts</h4>
+<ul>
+<li>Trajectory construction.</li>
+<li>Motion profiles.</li>
+<li>Boundary conditions.</li>
+<li>Smooth motion.</li>
+<li>Time-dependent path evaluation.</li>
+</ul>
+<h4 id="core-mathematical-responsibilities">Core Mathematical Responsibilities</h4>
+<p><strong>Trajectory Construction</strong></p>
+<p>Generate a trajectory using the constraints and parameters supported by the implementation.</p>
+<p><strong>Trajectory Evaluation</strong></p>
+<p>Evaluate planned motion at supported parameters or times.</p>
+<h4 id="implementation-considerations">Implementation Considerations</h4>
+<p>The exact trajectory representation, boundary-condition model, continuity guarantees, and relationship to DifferentialPathGeometry must be verified against the source implementation.</p></section><section class="doc-section" id="extensions"><h2>Scientific Extensions</h2><h2 id="scientific-extensions">Scientific Extensions</h2>
+<p>Alongside the core there is a separate extension layer at the repository root: fifteen domain folders, each with <code>analysis/</code>, <code>models/</code>, and <code>solvers/</code> subfolders plus two support modules, for 330 modules in total. They are not part of <code>src/VectorForge/</code> and the core installs without them.</p>
+<p>Domain folder · Covers</p>
+<p><code>fluid-dynamics/</code> · Flow models, momentum equations, transport</p>
+<p><code>control-systems/</code> · State-space models, feedback, observers, stability</p>
+<p><code>finite-element-methods/</code> · Element formulations, quadrature, assembly</p>
+<p><code>signal-processing/</code> · Discrete transforms, filtering, convolution, sampling</p>
+<p><code>tensor-calculus/</code> · Tensor storage, contractions, metrics</p>
+<p><code>differential-equations/</code> · Initial-value integration, boundary-value problems</p>
+<p><code>computational-geometry/</code> · Parametric curves, geometric predicates, mesh concepts</p>
+<p><code>optimization-methods/</code> · Gradient methods, line searches, least-squares objectives</p>
+<p><code>quantum-mechanics/</code> · Wavefunction representations, probability density</p>
+<p><code>thermodynamics/</code> · Equations of state, thermal properties, energy</p>
+<p><code>electromagnetics/</code> · Fields, Lorentz force, constants, field sampling</p>
+<p><code>orbital-mechanics/</code> · Two-body motion, orbital parameters</p>
+<p><code>rigid-body-physics/</code> · Inertia, angular momentum, contact settings</p>
+<p><code>continuum-mechanics/</code> · Strain measures, constitutive model foundations</p>
+<p><code>stochastic-processes/</code> · Random processes, stochastic stepping, distributions</p>
+<p>Domain modules load shared helpers from <code>VectorForgeShared</code> and reach core modules through <code>VectorForgeShared/CoreRegistry.lua</code>, which a bootstrap script fills with the actual core instances; the registry never guesses paths. Use one shared folder named <code>VectorForgeShared</code> so every module resolves the same instance.</p>
+<p>The shared layer is small on purpose:</p>
+<p>Module · Responsibility</p>
+<p><code>Constants.lua</code> · Shared physical and mathematical constants</p>
+<p><code>CoreRegistry.lua</code> · Explicit registration and lookup of core modules</p>
+<p><code>EquationCatalog.lua</code> · Governing equations kept as references</p>
+<p><code>LinearAlgebra.lua</code> · Basic row-array matrix operations</p>
+<p><code>NumericalGuards.lua</code> · Finite-value checks, clamping, safe division</p>
+<p><code>NumericalKernels.lua</code> · Low-level numerical kernels</p>
+<p><code>SimulationClock.lua</code> · Fixed-step simulation timing</p>
+<p>Registering core modules for the extension layer looks like this:</p>
+<pre><code>local ReplicatedStorage = game:GetService(&quot;ReplicatedStorage&quot;)
+local VectorForge = ReplicatedStorage:WaitForChild(&quot;VectorForge&quot;)
+local CoreRegistry = require(ReplicatedStorage:WaitForChild(&quot;VectorForgeShared&quot;):WaitForChild(&quot;CoreRegistry&quot;))
+
+CoreRegistry.Configure({
+    SpectralLinearAlgebra = require(VectorForge:WaitForChild(&quot;SpectralLinearAlgebra&quot;)),
+    AutomaticDifferentiation = require(VectorForge:WaitForChild(&quot;AutomaticDifferentiation&quot;)),
+    BayesianStateEstimation = require(VectorForge:WaitForChild(&quot;BayesianStateEstimation&quot;)),
+})
+
+local LinearAlgebraCore = CoreRegistry.Require(&quot;SpectralLinearAlgebra&quot;)</code></pre>
+<p>Register only modules that exist in the project and whose public APIs you have checked; <code>Require</code> errors on anything unregistered instead of guessing a path.</p>
+<p>Treat the extensions as scaffolding. Some modules are reusable routines; others are foundations that still need a discretization, boundary conditions, and units chosen for a specific problem. <a href="https://github.com/SegfaultDreams0/VectorForge/blob/main/docs/DOMAIN-IMPLEMENTATION-STATUS.md">docs/DOMAIN-IMPLEMENTATION-STATUS.md</a> tracks what has and has not been validated.</p>
+<p>!<a href="https://raw.githubusercontent.com/SegfaultDreams0/VectorForge/main/docs/assets/How-VectorForge-Fits-Together.png">How VectorForge works — computation flow and module overview</a></p></section>
+      <div class="doc-footer"><p>VectorForge documentation. The full API reference lives in the repository at docs/API.md.</p></div>
+    </main>
+  </div>
+</div>
+<div class="modal-backdrop" id="search-modal" hidden>
+  <div class="modal">
+    <div class="modal-header"><input class="modal-input" id="search-input" placeholder="Search documentation..." /></div>
+    <div class="modal-results" id="search-results"></div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

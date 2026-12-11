@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VectorForge - Computational Mathematics for Roblox</title>
+<link rel="icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="landing-header">
+    <nav class="landing-nav">
+      <a class="landing-logo" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28" style="border-radius:6px" /> VectorForge</a>
+      <div class="landing-nav-links">
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="download.html">Download</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <button class="search-btn" data-search-open>Search <span class="kbd">Ctrl K</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="hero-logo" src="assets/logo.png" alt="VectorForge" />
+    <h1>VectorForge</h1>
+    <p class="hero-tagline">Computational Mathematics for Roblox</p>
+    <p class="hero-desc">A regression-tested Luau mathematics library: twelve core modules for kinematics, estimation, integration, transforms, and control, with 349 modules in total.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="download.html">Download</a>
+      <a class="btn-secondary" href="docs.html">Documentation</a>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Twelve Core Modules</h3>
+        <p>Lie groups, spectral linear algebra, Bayesian estimation, ODE integration, Fourier transforms, LQR control, and probability distributions, in one require each.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3>Regression-Tested</h3>
+        <p>Every core module ships with regression cases that run in CI on each pull request, including the failure paths and the bugs that already bit once.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Honest Failure Modes</h3>
+        <p>Invalid inputs assert at the boundary. Runtime failures, like an unstabilizable LQR pair, return nil plus a message instead of a plausible wrong answer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+        <h3>Flat Arrays, No Framework</h3>
+        <p>States and signals are plain Luau arrays. Modules stand alone unless a dependency is named, and the Rojo project maps everything in one sync.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <h3>349 Modules Deep</h3>
+        <p>Beyond the core sit fifteen scientific domains with analysis, model, and solver modules, from fluid dynamics to control systems.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <h3>Physics-Ready</h3>
+        <p>Convex collision queries, broadphase trees, and soft-body constraint solving are landing as the next core and domain modules, proven in Studio first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-preview">
+    <h2>Quick Example</h2>
+    <p class="section-subtitle" style="text-align:center;color:var(--text-tertiary);margin:0 0 24px">Integrate a harmonic oscillator for one full period and land back where it started.</p>
+    <pre><code>local Integration = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("NumericalIntegration"))
+
+local State = Integration.Integrate(function(Time, Y)
+    return {Y[2], -Y[1]}
+end, 0, 2 * math.pi, {1, 0}, {Tolerance = 1e-9})
+-- State is {1, 0} again after one full period, within the tolerance</code></pre>
+  </section>
+
+  <section class="api-overview">
+    <h2>API at a Glance</h2>
+    <div class="api-grid">
+      <div class="api-card">
+        <h4>Transforms</h4>
+        <ul>
+          <li><code>NumericalIntegration.Integrate</code></li>
+          <li><code>FourierAnalysis.Transform</code></li>
+          <li><code>FourierAnalysis.MagnitudeSpectrum</code></li>
+          <li><code>FourierAnalysis.Window</code></li>
+        </ul>
+      </div>
+      <div class="api-card">
+        <h4>Control</h4>
+        <ul>
+          <li><code>ControlTheory.LQR</code></li>
+          <li><code>ControlTheory.PIDStep</code></li>
+          <li><code>ControlTheory.IsControllable</code></li>
+          <li><code>BayesianStateEstimation EKF / UKF</code></li>
+        </ul>
+      </div>
+      <div class="api-card">
+        <h4>Geometry</h4>
+        <ul>
+          <li><code>LieGroupKinematics Slerp</code></li>
+          <li><code>RigidBodyDynamics Body:Step</code></li>
+          <li><code>DifferentialPathGeometry splines</code></li>
+          <li><code>TrajectoryPlanning profiles</code></li>
+        </ul>
+      </div>
+      <div class="api-card">
+        <h4>Algebra</h4>
+        <ul>
+          <li><code>SpectralLinearAlgebra.SVD</code></li>
+          <li><code>AutomaticDifferentiation gradients</code></li>
+          <li><code>ProbabilityDistributions.NormalQuantile</code></li>
+          <li><code>NumericalOptimization BFGS</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="landing-footer-content">
+      <div class="landing-footer-logo"><img src="assets/logo.png" alt="" width="24" height="24" /> VectorForge</div>
+      <p>Computational Mathematics for Roblox</p>
+    </div>
+  </footer>
+</div>
+<div class="modal-backdrop" id="search-modal" hidden>
+  <div class="modal">
+    <div class="modal-header"><input class="modal-input" id="search-input" placeholder="Search documentation..." /></div>
+    <div class="modal-results" id="search-results"></div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

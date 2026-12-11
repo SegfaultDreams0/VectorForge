@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FAQ - VectorForge</title>
+<link rel="icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="landing-header">
+    <nav class="landing-nav">
+      <a class="landing-logo" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28" style="border-radius:6px" /> VectorForge</a>
+      <div class="landing-nav-links">
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="download.html">Download</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <button class="search-btn" data-search-open>Search <span class="kbd">Ctrl K</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-content" style="max-width:800px;margin:0 auto;padding:140px 32px 64px">
+    <div class="page-hero">
+      <h1 style="font-size:2.25rem;font-weight:700;margin:0 0 12px">Frequently Asked Questions</h1>
+      <p style="color:var(--text-tertiary);margin:0">Common questions about VectorForge.</p>
+    </div>
+
+    <div class="faq-section">
+      <div class="download-card" style="padding:0;overflow:hidden">
+        <button class="faq-question" data-faq>Do I need all 349 modules?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer" hidden><p>No. The twelve core modules stand alone unless a dependency is named in their docs. Copy only the modules you use, or sync everything with Rojo and require by name.</p></div>
+      </div>
+      <div class="download-card" style="padding:0;overflow:hidden">
+        <button class="faq-question" data-faq>How are the modules tested?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer" hidden><p>Every core module ships with regression cases that run in CI on each pull request. The cases include the failure paths and the specific bugs that already bit once, so a fix cannot silently regress.</p></div>
+      </div>
+      <div class="download-card" style="padding:0;overflow:hidden">
+        <button class="faq-question" data-faq>What happens on invalid input?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer" hidden><p>Invalid inputs assert at the boundary with the offending values attached. Runtime failures that are not programmer errors, like an unstabilizable LQR pair, return nil plus a message instead of a plausible wrong answer.</p></div>
+      </div>
+      <div class="download-card" style="padding:0;overflow:hidden">
+        <button class="faq-question" data-faq>Is Wally supported?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer" hidden><p>Wally publishing is being set up. Until the scope is registered, use the Rojo project or a manual copy from the download page.</p></div>
+      </div>
+      <div class="download-card" style="padding:0;overflow:hidden">
+        <button class="faq-question" data-faq>Can I use it in a live experience?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer" hidden><p>The project is experimental and core APIs can still change. The core modules are regression-tested, but check a module's assumptions and units before trusting it in a live experience. The extension domains are research scaffolding rather than validated solvers.</p></div>
+      </div>
+    </div>
+
+    <div class="next-steps">
+      <h3 style="margin:0 0 8px;font-size:1.125rem">More Questions?</h3>
+      <p style="color:var(--text-secondary);margin:0 0 20px">Open an issue on GitHub with the module name, a minimal reproduction, and the Output text.</p>
+      <a class="btn-primary" href="https://github.com/SegfaultDreams0/VectorForge/issues">GitHub Issues</a>
+    </div>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-footer-content">
+      <div class="landing-footer-logo"><img src="assets/logo.png" alt="" width="24" height="24" /> VectorForge</div>
+      <p>Computational Mathematics for Roblox</p>
+    </div>
+  </footer>
+</div>
+<div class="modal-backdrop" id="search-modal" hidden>
+  <div class="modal">
+    <div class="modal-header"><input class="modal-input" id="search-input" placeholder="Search documentation..." /></div>
+    <div class="modal-results" id="search-results"></div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

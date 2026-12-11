@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Install - VectorForge</title>
+<link rel="icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="landing-header">
+    <nav class="landing-nav">
+      <a class="landing-logo" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28" style="border-radius:6px" /> VectorForge</a>
+      <div class="landing-nav-links">
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="download.html">Download</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <button class="search-btn" data-search-open>Search <span class="kbd">Ctrl K</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-content" style="max-width:800px;margin:0 auto;padding:140px 32px 64px">
+    <div class="page-hero">
+      <h1 style="font-size:2.25rem;font-weight:700;margin:0 0 12px">Installation Guide</h1>
+      <p style="color:var(--text-tertiary);margin:0">Step-by-step instructions to get VectorForge running in your project.</p>
+    </div>
+
+    <section class="install-section">
+      <h2>Method 1: Rojo (Recommended)</h2>
+      <p style="color:var(--text-secondary)">If you are using Rojo for your project, this is the cleanest approach.</p>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+          <h3 style="margin:0 0 8px;font-size:1rem">Clone the repository</h3>
+          <p style="color:var(--text-secondary);margin:0 0 12px">Get the library from the <a href="download.html" style="text-decoration:underline">download page</a> or clone it directly:</p>
+          <pre><code>git clone https://github.com/SegfaultDreams0/VectorForge.git</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+          <h3 style="margin:0 0 8px;font-size:1rem">Sync with Rojo</h3>
+          <p style="color:var(--text-secondary);margin:0 0 12px">The included project file maps the library into ReplicatedStorage:</p>
+          <pre><code>VectorForge/
+├── src/
+│   └── VectorForge/
+│       ├── LieGroupKinematics.lua
+│       ├── SpectralLinearAlgebra.lua
+│       ├── NumericalIntegration.lua
+│       ├── FourierAnalysis.lua
+│       ├── ControlTheory.lua
+│       ├── ProbabilityDistributions.lua
+│       └── ... (twelve core modules)
+└── default.project.json</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+          <h3 style="margin:0 0 8px;font-size:1rem">Require a module</h3>
+          <p style="color:var(--text-secondary);margin:0 0 12px">Every module loads the same way, by name from the VectorForge folder:</p>
+          <pre><code>local Integration = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("NumericalIntegration"))
+
+local State = Integration.Integrate(function(Time, Y)
+    return {Y[2], -Y[1]}
+end, 0, 2 * math.pi, {1, 0}, {Tolerance = 1e-9})</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="install-section">
+      <h2>Method 2: Manual Copy</h2>
+      <p style="color:var(--text-secondary)">No Rojo needed. Works in any place.</p>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+          <h3 style="margin:0 0 8px;font-size:1rem">Create the folder</h3>
+          <p style="color:var(--text-secondary);margin:0">In Studio, add a Folder named VectorForge under ReplicatedStorage.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+          <h3 style="margin:0 0 8px;font-size:1rem">Copy the modules</h3>
+          <p style="color:var(--text-secondary);margin:0">Download the .zip from the <a href="download.html" style="text-decoration:underline">download page</a>, open src/VectorForge, and paste the modules you need as ModuleScripts with their file names. Modules that depend on another core module say so in their docs; copy those too.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+          <h3 style="margin:0 0 8px;font-size:1rem">Require and use</h3>
+          <p style="color:var(--text-secondary);margin:0">The require path is identical to the Rojo setup, so examples from the docs run as written.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="next-steps">
+      <h3 style="margin:0 0 8px;font-size:1.125rem">Next Steps</h3>
+      <p style="color:var(--text-secondary);margin:0 0 20px">Work through the core module guides, each with a runnable example and its regression cases.</p>
+      <a class="btn-primary" href="docs.html">Getting Started</a>
+    </div>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-footer-content">
+      <div class="landing-footer-logo"><img src="assets/logo.png" alt="" width="24" height="24" /> VectorForge</div>
+      <p>Computational Mathematics for Roblox</p>
+    </div>
+  </footer>
+</div>
+<div class="modal-backdrop" id="search-modal" hidden>
+  <div class="modal">
+    <div class="modal-header"><input class="modal-input" id="search-input" placeholder="Search documentation..." /></div>
+    <div class="modal-results" id="search-results"></div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

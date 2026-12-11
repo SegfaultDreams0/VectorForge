@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Download - VectorForge</title>
+<link rel="icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="landing-header">
+    <nav class="landing-nav">
+      <a class="landing-logo" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28" style="border-radius:6px" /> VectorForge</a>
+      <div class="landing-nav-links">
+        <a class="nav-link" href="docs.html">Docs</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="download.html">Download</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+        <button class="search-btn" data-search-open>Search <span class="kbd">Ctrl K</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-content" style="max-width:1000px;margin:0 auto;padding:140px 32px 64px">
+    <div class="page-hero">
+      <h1 style="font-size:2.25rem;font-weight:700;margin:0 0 12px">Download VectorForge</h1>
+      <p style="color:var(--text-tertiary);margin:0">Get the latest version of VectorForge for your project.</p>
+    </div>
+
+    <section class="download-section">
+      <div class="download-card">
+        <div class="download-card-header"><h3>Latest Source</h3><span class="version-badge">main</span></div>
+        <p>The current library from the main branch: twelve core modules and all fifteen domains, regression-tested in CI.</p>
+        <div class="download-actions">
+          <a class="btn-primary" href="https://github.com/SegfaultDreams0/VectorForge/archive/refs/heads/main.zip">Download .zip</a>
+          <a class="btn-secondary" href="https://github.com/SegfaultDreams0/VectorForge">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section">
+      <div class="download-options">
+        <div class="download-card">
+          <h4>Rojo Project</h4>
+          <p>Clone the repo and sync with Rojo. The project file maps the whole library into ReplicatedStorage in one sync.</p>
+          <span class="wally-code">git clone https://github.com/SegfaultDreams0/VectorForge.git</span>
+        </div>
+        <div class="download-card">
+          <h4>Manual Copy</h4>
+          <p>Copy the module files you need from src/VectorForge into a VectorForge folder in ReplicatedStorage.</p>
+          <a class="btn-outline" href="install.html">Copy steps</a>
+        </div>
+        <div class="download-card">
+          <h4>Wally Package</h4>
+          <p>Wally publishing is being set up. Until the scope is registered, use the Rojo project or a manual copy.</p>
+          <span class="wally-code">vectorforge = "coming soon"</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-notes">
+      <h2 style="font-size:1.375rem;font-weight:600;margin:0 0 16px">Release Notes</h2>
+      <div class="release">
+        <div class="release-header"><span class="version-badge">Core 12</span><span class="release-date">Latest core additions</span></div>
+        <ul style="color:var(--text-secondary);line-height:1.8;margin:0;padding-left:20px">
+          <li>FourierAnalysis: FFT with a direct DFT fallback, magnitude and phase spectra, Hann/Hamming/Blackman windows</li>
+          <li>ControlTheory: LQR by Hamiltonian matrix sign iteration, controllability checks, PID stepping with an integral clamp</li>
+          <li>ProbabilityDistributions: Normal, Uniform, Exponential, Poisson, and Binomial PDFs, CDFs, and quantiles</li>
+          <li>Every core module regression-tested in CI on each pull request</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="next-steps">
+      <h3 style="margin:0 0 8px;font-size:1.125rem">Next Steps</h3>
+      <p style="color:var(--text-secondary);margin:0 0 20px">After downloading, follow the installation guide to set up VectorForge in your project.</p>
+      <a class="btn-primary" href="install.html">Installation Guide</a>
+    </div>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-footer-content">
+      <div class="landing-footer-logo"><img src="assets/logo.png" alt="" width="24" height="24" /> VectorForge</div>
+      <p>Computational Mathematics for Roblox</p>
+    </div>
+  </footer>
+</div>
+<div class="modal-backdrop" id="search-modal" hidden>
+  <div class="modal">
+    <div class="modal-header"><input class="modal-input" id="search-input" placeholder="Search documentation..." /></div>
+    <div class="modal-results" id="search-results"></div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

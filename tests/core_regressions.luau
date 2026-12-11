@@ -428,6 +428,63 @@ local function Run(Registry: { [string]: any })
         Check("control pid zero delta time asserts", Success == false)
     end)
 
+    Case("probability normal distribution", function()
+        local Probability = Registry.ProbabilityDistributions
+        Check("probability normal pdf", math.abs(Probability.NormalPdf(0) - 0.3989422804014327) < 1e-9, "pdf=" .. tostring(Probability.NormalPdf(0)))
+        Check("probability normal cdf", math.abs(Probability.NormalCdf(1.96) - 0.9750021048517795) < 1e-6, "cdf=" .. tostring(Probability.NormalCdf(1.96)))
+        Check("probability normal symmetry", math.abs(Probability.NormalCdf(-1.5) + Probability.NormalCdf(1.5) - 1) < 1e-9)
+        Check("probability normal quantile", math.abs(Probability.NormalQuantile(0.975) - 1.959963984540054) < 1e-6, "quantile=" .. tostring(Probability.NormalQuantile(0.975)))
+        Check("probability normal round trip", math.abs(Probability.NormalCdf(Probability.NormalQuantile(0.01)) - 0.01) < 1e-9)
+    end)
+
+    Case("probability uniform and exponential", function()
+        local Probability = Registry.ProbabilityDistributions
+        Check("probability uniform cdf", math.abs(Probability.UniformCdf(0.5, 0, 2) - 0.25) < 1e-12)
+        Check("probability uniform quantile", math.abs(Probability.UniformQuantile(0.25, 0, 2) - 0.5) < 1e-12)
+        Check("probability exponential cdf", math.abs(Probability.ExponentialCdf(1, 2) - 0.8646647167633873) < 1e-9, "cdf=" .. tostring(Probability.ExponentialCdf(1, 2)))
+        Check("probability exponential median", math.abs(Probability.ExponentialQuantile(0.5, 2) - math.log(2) / 2) < 1e-12)
+    end)
+
+    Case("probability poisson distribution", function()
+        local Probability = Registry.ProbabilityDistributions
+        Check("probability poisson pmf", math.abs(Probability.PoissonPmf(2, 3) - 0.22404180765538775) < 1e-9, "pmf=" .. tostring(Probability.PoissonPmf(2, 3)))
+        Check("probability poisson cdf", math.abs(Probability.PoissonCdf(2, 3) - 0.42319008112684364) < 1e-9, "cdf=" .. tostring(Probability.PoissonCdf(2, 3)))
+        Check("probability poisson cdf tail", math.abs(Probability.PoissonCdf(10, 5) - 0.9863047314016171) < 1e-9, "cdf=" .. tostring(Probability.PoissonCdf(10, 5)))
+        local Sum = 0
+        for K = 0, 40 do
+            Sum += Probability.PoissonPmf(K, 5)
+        end
+        Check("probability poisson sums to one", math.abs(Sum - 1) < 1e-9, "sum=" .. tostring(Sum))
+    end)
+
+    Case("probability binomial distribution", function()
+        local Probability = Registry.ProbabilityDistributions
+        Check("probability binomial pmf", math.abs(Probability.BinomialPmf(3, 10, 0.3) - 0.26682793199999977) < 1e-9, "pmf=" .. tostring(Probability.BinomialPmf(3, 10, 0.3)))
+        Check("probability binomial cdf", math.abs(Probability.BinomialCdf(2, 10, 0.3) - 0.3827827863999998) < 1e-9, "cdf=" .. tostring(Probability.BinomialCdf(2, 10, 0.3)))
+        Check("probability binomial cdf large", math.abs(Probability.BinomialCdf(50, 100, 0.5) - 0.5397946186935895) < 1e-9, "cdf=" .. tostring(Probability.BinomialCdf(50, 100, 0.5)))
+        local Sum = 0
+        for K = 0, 7 do
+            Sum += Probability.BinomialPmf(K, 20, 0.4)
+        end
+        Check("probability binomial cdf matches pmf", math.abs(Probability.BinomialCdf(7, 20, 0.4) - Sum) < 1e-9)
+    end)
+
+    Case("probability failure paths", function()
+        local Probability = Registry.ProbabilityDistributions
+        local Success = pcall(function()
+            Probability.NormalQuantile(1)
+        end)
+        Check("probability quantile endpoint asserts", Success == false)
+        local CountSuccess = pcall(function()
+            Probability.PoissonPmf(-1, 3)
+        end)
+        Check("probability negative count asserts", CountSuccess == false)
+        local ProbabilitySuccess = pcall(function()
+            Probability.BinomialCdf(1, 10, 1.5)
+        end)
+        Check("probability above one asserts", ProbabilitySuccess == false)
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

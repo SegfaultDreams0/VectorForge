@@ -27,6 +27,7 @@ MODULE_ORDER = [
     "NumericalIntegration",
     "FourierAnalysis",
     "ControlTheory",
+    "ProbabilityDistributions",
 ]
 
 REQUIRE = re.compile(r'require\(script\.Parent:WaitForChild\("(\w+)"\)\)')

@@ -16,7 +16,7 @@
 
 </div>
 
-VectorForge is a computational mathematics library for Roblox Luau. The core is eleven modules in
+VectorForge is a computational mathematics library for Roblox Luau. The core is twelve modules in
 `src/VectorForge/`: rotations and poses, linear algebra, state estimation, curve geometry, automatic
 differentiation, rigid-body dynamics, optimization, trajectory planning, and numerical integration. Around that core sits a larger
 experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in
@@ -78,6 +78,7 @@ lists the operations, parameters, and return values.
 | `NumericalIntegration` | RK4 and adaptive Dormand-Prince RK45 ODE stepping for flat-array states |
 | `FourierAnalysis` | Radix-2 FFT and direct DFT transforms, magnitude and phase spectra, Hann, Hamming, and Blackman windows |
 | `ControlTheory` | LQR gains by Riccati sign iteration, controllability checks, PID stepping |
+| `ProbabilityDistributions` | Normal, uniform, exponential, Poisson, and binomial densities, CDFs, and quantiles |
 
 Most modules stand alone. The exceptions are `BayesianStateEstimation` and `NumericalOptimization`, which
 build on `SpectralLinearAlgebra` and `AutomaticDifferentiation`, and `RigidBodyDynamics`, which uses
@@ -269,6 +270,21 @@ local Gain = Control.LQR({{0, 1}, {0, 0}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{1}})
 
 The regression cases run in CI with the rest of the core: LQR gains against the known double-integrator and scalar solutions, the unstabilizable refusal, controllability rank, and PID stepping with the integral clamp.
 
+### ProbabilityDistributions
+
+Densities, cumulative probabilities, and quantiles for the five distributions game code reaches for most. Normal, uniform, and exponential carry `Pdf`, `Cdf`, and `Quantile` functions; Poisson and binomial carry `Pmf` and `Cdf`. The normal CDF runs through the regularized incomplete gamma function, the same machinery the Poisson CDF uses, and binomial CDFs run through the regularized incomplete beta function, so the tails stay accurate where a polynomial approximation would drift. Quantiles double as inverse-transform samplers: feed one a uniform random number and the result follows the distribution. There is no seeded sampler and no beta or gamma distribution yet.
+
+```lua
+local Probability = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("ProbabilityDistributions"))
+
+local Critical = Probability.NormalQuantile(0.975)
+-- Critical is 1.959963985: the two-sided 95 percent point
+```
+
+[your sentence here]
+
+The regression cases run in CI with the rest of the core: known densities and quantiles, Poisson and binomial probability sums, CDFs against the PMF sums, and failure paths.
+
 ---
 
 ## Scientific Extensions
@@ -397,7 +413,7 @@ The module tree itself is checked by `tools/validate.py`:
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
 
-It counts modules per area (348 in total), rejects duplicate names and duplicate normalized bodies, resolves
+It counts modules per area (349 in total), rejects duplicate names and duplicate normalized bodies, resolves
 require chains against the Rojo project tree, and, when `--luau-compile` is given, compiles every module and
 runs the core regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler.
 It exits non-zero when any check fails, and the same command runs in CI on pushes to `main` and on pull
@@ -421,7 +437,7 @@ benchmarked.
 
 ```text
 VectorForge/
-├── src/VectorForge/        11 core modules
+├── src/VectorForge/        12 core modules
 ├── VectorForgeShared/      7 shared utility modules
 ├── <15 domain folders>/    330 extension modules (analysis/, models/, solvers/)
 ├── examples/               Studio demonstrations

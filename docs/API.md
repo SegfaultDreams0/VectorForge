@@ -22,6 +22,8 @@ It serves as a technical reference for developers integrating VectorForge into t
 - [TrajectoryPlanning](#8-trajectoryplanning)
 - [NumericalIntegration](#9-numericalintegration)
 - [FourierAnalysis](#10-fourieranalysis)
+- [ControlTheory](#11-controltheory)
+- [ProbabilityDistributions](#12-probabilitydistributions)
 - [Data Representations](#data-representations)
 - [Numerical Considerations](#numerical-considerations)
 - [Error Handling](#error-handling)
@@ -73,6 +75,8 @@ Modules should be required only when their functionality is needed.
 | TrajectoryPlanning | Motion Planning | Planned trajectory construction and evaluation |
 | NumericalIntegration | Numerical Integration | ODE stepping for flat-array states |
 | FourierAnalysis | Fourier Analysis | DFT, spectra, and windows for flat-array signals |
+| ControlTheory | Control Theory | LQR gains, controllability, and PID stepping |
+| ProbabilityDistributions | Probability Distributions | Densities, CDFs, and quantiles for five distributions |
 
 ---
 
@@ -562,6 +566,63 @@ FourierAnalysis transforms a complex signal, given as two flat arrays of real an
 ### Implementation Considerations
 
 Invalid inputs assert, matching the rest of the core: empty arrays, mismatched lengths, non-finite values, an unknown window name, or a non-positive window length. Nothing here returns `nil` plus a message, because the transform has no runtime failure mode to report. Neither function yields. There is no real-input packing optimization and no multidimensional transform; a real-only signal still passes a zero imaginary array.
+
+## 11. ControlTheory
+
+**Mathematical Domain:** Linear Feedback Control and Optimal Regulation.
+
+ControlTheory computes state feedback gains for continuous linear systems `dx/dt = Ax + Bu` in the matrix representation `SpectralLinearAlgebra` defines. `LQR` solves the continuous algebraic Riccati equation `A^T P + PA - PBR^-1B^T P + Q = 0` by matrix sign iteration on the Hamiltonian matrix, so it needs no initial stabilizing gain. The returned gain `K = R^-1 B^T P` minimizes the integral of `x^T Q x + u^T R u`.
+
+### Mathematical Concepts
+
+- Continuous algebraic Riccati equation and the Hamiltonian matrix sign function.
+- Stabilizability and controllability rank.
+- Proportional-integral-derivative stepping with integral clamping.
+
+### Core Mathematical Responsibilities
+
+**Optimal gains**
+
+`LQR(A, B, Q, R, Options)` returns `Gain`, `Solution`, and a report table with `Iterations` and `Residual`, or `nil` plus a message when the sign iteration fails to converge or the pair admits no stabilizing solution. `Options` accepts `Tolerance` and `MaximumIterations`. `Q` must be symmetric, `R` symmetric positive definite; invalid shapes and weights assert.
+
+**Controllability**
+
+`ControllabilityMatrix(A, B)` returns `[B AB ... A^(n-1)B]`. `IsControllable(A, B)` reports whether its rank equals the state dimension.
+
+**PID stepping**
+
+`NewPIDState()` returns the state `PIDStep(State, Error, DeltaTime, Gains)` consumes and returns updated. `Gains` carries `Proportional`, `Integral`, and `Derivative`, plus an optional `IntegralLimit` that clamps the integral term against windup. The first step has no derivative kick because there is no previous error.
+
+### Implementation Considerations
+
+The sign iteration inverts a 2n by 2n matrix per step, which suits the small state dimensions of game-side control loops and says so by cost, not by an artificial size cap. A stabilizing solution is accepted only when the Riccati residual is small and the solution is positive semidefinite, so an unstabilizable pair fails loudly instead of returning a plausible gain. There is no discrete-time LQR, no pole placement, and no observer design yet.
+
+## 12. ProbabilityDistributions
+
+**Mathematical Domain:** Probability Distributions and Statistical Functions.
+
+ProbabilityDistributions evaluates densities, cumulative probabilities, and quantiles for the normal, uniform, and exponential distributions, and probability mass and cumulative functions for the Poisson and binomial distributions. Cumulative functions run through the regularized incomplete gamma and beta functions, evaluated by series and continued fractions, so tail probabilities keep their accuracy.
+
+### Mathematical Concepts
+
+- Normal density, cumulative distribution, and inverse cumulative (quantile) functions.
+- Uniform and exponential distributions with closed-form quantiles.
+- Poisson and binomial probability mass functions through log-gamma evaluation.
+- Regularized incomplete gamma and beta functions.
+
+### Core Mathematical Responsibilities
+
+**Continuous distributions**
+
+`NormalPdf(X, Mean, Deviation)`, `NormalCdf(X, Mean, Deviation)`, and `NormalQuantile(P, Mean, Deviation)` default to the standard normal. `UniformPdf`, `UniformCdf`, and `UniformQuantile` take `Minimum` and `Maximum`. `ExponentialPdf`, `ExponentialCdf`, and `ExponentialQuantile` take a positive `Rate`. Quantiles accept probabilities strictly inside the open interval where a finite value exists.
+
+**Discrete distributions**
+
+`PoissonPmf(K, Lambda)` and `PoissonCdf(K, Lambda)` cover event counts at a positive rate. `BinomialPmf(K, Trials, Probability)` and `BinomialCdf(K, Trials, Probability)` cover success counts, with the degenerate probabilities 0 and 1 handled exactly.
+
+### Implementation Considerations
+
+Invalid inputs assert: non-finite values, probabilities outside [0, 1], negative counts, non-positive rates or deviations, and quantile requests at endpoints with no finite value. Mass functions evaluate in log space through a Lanczos log-gamma, so large trial counts do not overflow factorials. There is no random sampling API; quantiles serve inverse-transform sampling with the caller's own uniform source. Beta and gamma distributions are not included yet.
 
 ## Data Representations
 

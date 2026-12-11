@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import regression_bundle
 
-EXPECTED_MODULES = 347
+EXPECTED_MODULES = 349
 SOURCE_EXTENSIONS = (".lua", ".luau")
 
 

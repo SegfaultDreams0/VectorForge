@@ -10,6 +10,9 @@ Changes currently under development and not yet associated with a published vers
 
 ### Added
 
+- Added `ControlTheory` core module: LQR gains from the continuous algebraic Riccati equation by matrix sign iteration, controllability checks, and PID stepping with integral clamping.
+- Added control regression cases covering LQR gains against known solutions, the unstabilizable refusal, controllability, and PID stepping with integral clamping.
+- Documented `ControlTheory` in the README and API reference; module counts updated to eleven core and 348 total.
 - Added `FourierAnalysis` core module: radix-2 FFT and direct DFT transforms for flat-array signals, magnitude and phase spectra, and Hann, Hamming, and Blackman windows.
 - Added Fourier analysis regression cases covering cosine bins, Parseval, round trip, the direct DFT path, extreme magnitude scales, phase range, windows, and failure paths.
 - Documented `FourierAnalysis` in the README and API reference; module counts updated to ten core and 347 total.

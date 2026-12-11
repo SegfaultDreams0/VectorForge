@@ -368,6 +368,66 @@ local function Run(Registry: { [string]: any })
         )
     end)
 
+    Case("control lqr double integrator", function()
+        local Control = Registry.ControlTheory
+        local Gain, Solution, Report = Control.LQR({{0, 1}, {0, 0}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{1}})
+        Check(
+            "control lqr gain",
+            Gain ~= nil and math.abs(Gain[1][1] - 1) < 1e-6 and math.abs(Gain[1][2] - 1.732050808) < 1e-6,
+            "gain=" .. tostring(Gain and Gain[1][1]) .. "," .. tostring(Gain and Gain[1][2])
+        )
+        Check(
+            "control lqr solution",
+            Solution ~= nil and math.abs(Solution[1][1] - 1.732050808) < 1e-6 and math.abs(Solution[1][2] - 1) < 1e-6,
+            "solution=" .. tostring(Solution and Solution[1][1])
+        )
+        Check("control lqr residual", Report ~= nil and Report.Residual < 1e-9, "residual=" .. tostring(Report and Report.Residual))
+        local ScalarGain = Control.LQR({{-1}}, {{1}}, {{1}}, {{1}})
+        Check("control lqr scalar", ScalarGain ~= nil and math.abs(ScalarGain[1][1] - 0.414213562) < 1e-6, "gain=" .. tostring(ScalarGain and ScalarGain[1][1]))
+        local HeavyGain = Control.LQR({{0, 1}, {0, 0}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{100}})
+        Check("control lqr input penalty", HeavyGain ~= nil and HeavyGain[1][1] > 0 and HeavyGain[1][1] < 0.2, "gain=" .. tostring(HeavyGain and HeavyGain[1][1]))
+    end)
+
+    Case("control lqr refuses unstabilizable pair", function()
+        local Control = Registry.ControlTheory
+        local Gain, Failure = Control.LQR({{1, 0}, {0, -1}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{1}})
+        Check("control lqr unstabilizable", Gain == nil and type(Failure) == "string", "failure=" .. tostring(Failure))
+        local Success = pcall(function()
+            Control.LQR({{0, 1}, {0, 0}}, {{0}, {1}}, {{1, 0}, {0, 1}}, {{0}})
+        end)
+        Check("control lqr zero R asserts", Success == false)
+    end)
+
+    Case("control controllability", function()
+        local Control = Registry.ControlTheory
+        Check("control controllable", Control.IsControllable({{0, 1}, {0, 0}}, {{0}, {1}}) == true)
+        Check("control uncontrollable", Control.IsControllable({{1, 0}, {0, -1}}, {{0}, {1}}) == false)
+        local Matrix = Control.ControllabilityMatrix({{0, 1}, {0, 0}}, {{0}, {1}})
+        Check("control controllability matrix", #Matrix == 2 and Matrix[1][2] == 1 and Matrix[2][1] == 1)
+    end)
+
+    Case("control pid step", function()
+        local Control = Registry.ControlTheory
+        local Gains = {Proportional = 2, Integral = 0.5, Derivative = 0.1}
+        local State = Control.NewPIDState()
+        local Output
+        Output, State = Control.PIDStep(State, 10, 0.1, Gains)
+        Check("control pid first step", math.abs(Output - 20.5) < 1e-9, "output=" .. tostring(Output))
+        Output, State = Control.PIDStep(State, 8, 0.1, Gains)
+        Check("control pid second step", math.abs(Output - 14.9) < 1e-9, "output=" .. tostring(Output))
+        local ClampState = Control.NewPIDState()
+        local ClampGains = {Proportional = 0, Integral = 1, Derivative = 0, IntegralLimit = 0.5}
+        local Clamped
+        for _ = 1, 100 do
+            Clamped, ClampState = Control.PIDStep(ClampState, 10, 0.1, ClampGains)
+        end
+        Check("control pid integral clamp", math.abs(Clamped - 0.5) < 1e-9, "output=" .. tostring(Clamped))
+        local Success = pcall(function()
+            Control.PIDStep(Control.NewPIDState(), 1, 0, Gains)
+        end)
+        Check("control pid zero delta time asserts", Success == false)
+    end)
+
     if Failures > 0 then
         error(Failures .. " core regression case(s) failed", 0)
     end

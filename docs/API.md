@@ -22,6 +22,7 @@ It serves as a technical reference for developers integrating VectorForge into t
 - [TrajectoryPlanning](#8-trajectoryplanning)
 - [NumericalIntegration](#9-numericalintegration)
 - [FourierAnalysis](#10-fourieranalysis)
+- [ControlTheory](#11-controltheory)
 - [Data Representations](#data-representations)
 - [Numerical Considerations](#numerical-considerations)
 - [Error Handling](#error-handling)
@@ -73,6 +74,7 @@ Modules should be required only when their functionality is needed.
 | TrajectoryPlanning | Motion Planning | Planned trajectory construction and evaluation |
 | NumericalIntegration | Numerical Integration | ODE stepping for flat-array states |
 | FourierAnalysis | Fourier Analysis | DFT, spectra, and windows for flat-array signals |
+| ControlTheory | Control Theory | LQR gains, controllability, and PID stepping |
 
 ---
 
@@ -562,6 +564,36 @@ FourierAnalysis transforms a complex signal, given as two flat arrays of real an
 ### Implementation Considerations
 
 Invalid inputs assert, matching the rest of the core: empty arrays, mismatched lengths, non-finite values, an unknown window name, or a non-positive window length. Nothing here returns `nil` plus a message, because the transform has no runtime failure mode to report. Neither function yields. There is no real-input packing optimization and no multidimensional transform; a real-only signal still passes a zero imaginary array.
+
+## 11. ControlTheory
+
+**Mathematical Domain:** Linear Feedback Control and Optimal Regulation.
+
+ControlTheory computes state feedback gains for continuous linear systems `dx/dt = Ax + Bu` in the matrix representation `SpectralLinearAlgebra` defines. `LQR` solves the continuous algebraic Riccati equation `A^T P + PA - PBR^-1B^T P + Q = 0` by matrix sign iteration on the Hamiltonian matrix, so it needs no initial stabilizing gain. The returned gain `K = R^-1 B^T P` minimizes the integral of `x^T Q x + u^T R u`.
+
+### Mathematical Concepts
+
+- Continuous algebraic Riccati equation and the Hamiltonian matrix sign function.
+- Stabilizability and controllability rank.
+- Proportional-integral-derivative stepping with integral clamping.
+
+### Core Mathematical Responsibilities
+
+**Optimal gains**
+
+`LQR(A, B, Q, R, Options)` returns `Gain`, `Solution`, and a report table with `Iterations` and `Residual`, or `nil` plus a message when the sign iteration fails to converge or the pair admits no stabilizing solution. `Options` accepts `Tolerance` and `MaximumIterations`. `Q` must be symmetric, `R` symmetric positive definite; invalid shapes and weights assert.
+
+**Controllability**
+
+`ControllabilityMatrix(A, B)` returns `[B AB ... A^(n-1)B]`. `IsControllable(A, B)` reports whether its rank equals the state dimension.
+
+**PID stepping**
+
+`NewPIDState()` returns the state `PIDStep(State, Error, DeltaTime, Gains)` consumes and returns updated. `Gains` carries `Proportional`, `Integral`, and `Derivative`, plus an optional `IntegralLimit` that clamps the integral term against windup. The first step has no derivative kick because there is no previous error.
+
+### Implementation Considerations
+
+The sign iteration inverts a 2n by 2n matrix per step, which suits the small state dimensions of game-side control loops and says so by cost, not by an artificial size cap. A stabilizing solution is accepted only when the Riccati residual is small and the solution is positive semidefinite, so an unstabilizable pair fails loudly instead of returning a plausible gain. There is no discrete-time LQR, no pole placement, and no observer design yet.
 
 ## Data Representations
 

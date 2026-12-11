@@ -16,7 +16,7 @@
 
 </div>
 
-VectorForge is a computational mathematics library for Roblox Luau. The core is nine modules in
+VectorForge is a computational mathematics library for Roblox Luau. The core is ten modules in
 `src/VectorForge/`: rotations and poses, linear algebra, state estimation, curve geometry, automatic
 differentiation, rigid-body dynamics, optimization, trajectory planning, and numerical integration. Around that core sits a larger
 experimental layer of 330 modules across fifteen scientific domains, sharing seven utility modules in
@@ -76,6 +76,7 @@ lists the operations, parameters, and return values.
 | `NumericalOptimization` | Gradient descent, Newton, BFGS, and Levenberg-Marquardt minimizers |
 | `TrajectoryPlanning` | Quintic, trapezoidal, and S-curve motion profiles; path time parameterization |
 | `NumericalIntegration` | RK4 and adaptive Dormand-Prince RK45 ODE stepping for flat-array states |
+| `FourierAnalysis` | Radix-2 FFT and direct DFT transforms, magnitude and phase spectra, Hann, Hamming, and Blackman windows |
 
 Most modules stand alone. The exceptions are `BayesianStateEstimation` and `NumericalOptimization`, which
 build on `SpectralLinearAlgebra` and `AutomaticDifferentiation`, and `RigidBodyDynamics`, which uses
@@ -231,6 +232,27 @@ end, 0, 2 * math.pi, {1, 0}, {Tolerance = 1e-9})
 -- State is {1, 0} again after one full period, within the tolerance
 ```
 
+### FourierAnalysis
+
+Frequency-domain transforms for flat-array signals. `Transform` takes the real and imaginary parts as two arrays and returns the spectrum the same way; lengths that are powers of two take a radix-2 FFT, other lengths take a direct DFT, so a length-6 signal works and costs O(N^2). `InverseTransform` returns the original signal, scaled so the round trip lands back on the input. Bin 1 is the mean. For a frequency that falls between bins, multiply by `Window("Hann", N)` first or the energy smears across the spectrum. There is no real-input shortcut yet: a real signal passes a zero imaginary array.
+
+```lua
+local Fourier = require(ReplicatedStorage:WaitForChild("VectorForge"):WaitForChild("FourierAnalysis"))
+
+local Real = {}
+local Imaginary = {}
+for Index = 1, 8 do
+    Real[Index] = math.cos(2 * math.pi * (Index - 1) / 8)
+    Imaginary[Index] = 0
+end
+local Magnitudes = Fourier.MagnitudeSpectrum(Real, Imaginary)
+-- Magnitudes[2] and Magnitudes[8] are 4, the rest are 0: one cosine, two bins
+```
+
+[your sentence here]
+
+The regression cases run in CI with the rest of the core: cosine bins, Parseval, round trip, the direct path at length 6 and 499, extreme magnitude scales, phase range, windows, and failure paths.
+
 ---
 
 ## Scientific Extensions
@@ -359,7 +381,7 @@ The module tree itself is checked by `tools/validate.py`:
 python tools/validate.py --luau-compile /path/to/luau-compile
 ```
 
-It counts modules per area (346 in total), rejects duplicate names and duplicate normalized bodies, resolves
+It counts modules per area (347 in total), rejects duplicate names and duplicate normalized bodies, resolves
 require chains against the Rojo project tree, and, when `--luau-compile` is given, compiles every module and
 runs the core regression cases in `tests/core_regressions.luau` with the `luau` binary next to the compiler.
 It exits non-zero when any check fails, and the same command runs in CI on pushes to `main` and on pull
@@ -383,7 +405,7 @@ benchmarked.
 
 ```text
 VectorForge/
-├── src/VectorForge/        9 core modules
+├── src/VectorForge/        10 core modules
 ├── VectorForgeShared/      7 shared utility modules
 ├── <15 domain folders>/    330 extension modules (analysis/, models/, solvers/)
 ├── examples/               Studio demonstrations

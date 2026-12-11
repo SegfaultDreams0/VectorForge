@@ -436,7 +436,7 @@ VectorForge 提供一组可在 Roblox 体验中使用的独立数学模块。你
 
 下图概述了这一工作流程。它是开发者如何使用该库的概念说明，并不表示所有模块都会自动连接，也不表示 VectorForge 会运行单一固定流程。
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## VectorForge 如何协同组织
 

@@ -352,7 +352,7 @@ need a discretization, boundary conditions, and units chosen for a specific prob
 [docs/DOMAIN-IMPLEMENTATION-STATUS.md](docs/DOMAIN-IMPLEMENTATION-STATUS.md) tracks what has and has not been
 validated.
 
-![How VectorForge works — computation flow and module overview](docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](docs/assets/How-VectorForge-Fits-Together.png)
 
 ## Examples and Supporting Folders
 

@@ -436,7 +436,7 @@ VectorForge cung cấp một tập hợp các mô-đun toán học độc lập 
 
 Sơ đồ bên dưới đưa ra cái nhìn tổng quan về quy trình này. Đây là lời giải thích mang tính khái niệm về cách nhà phát triển có thể sử dụng thư viện; nó không hàm ý rằng tất cả mô-đun được kết nối tự động hoặc VectorForge chạy một quy trình cố định duy nhất.
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## Cách các thành phần VectorForge kết hợp
 

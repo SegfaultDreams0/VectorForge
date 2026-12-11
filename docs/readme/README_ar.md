@@ -436,7 +436,7 @@ local LinearAlgebraCore = CoreRegistry.Require("SpectralLinearAlgebra")
 
 يعرض المخطط أدناه نظرة عامة على سير العمل. وهو شرح مفاهيمي لكيفية استخدام المطور للمكتبة، ولا يعني أن جميع الوحدات متصلة تلقائياً أو أن VectorForge تشغّل خط معالجة ثابتاً واحداً.
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## كيف تتكامل مكونات VectorForge
 

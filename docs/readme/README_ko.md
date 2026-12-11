@@ -436,7 +436,7 @@ VectorForge는 Roblox 경험에서 사용할 수 있는 독립적인 수학 모�
 
 아래 다이어그램은 이 작업 흐름의 개략적인 개요를 보여 줍니다. 이는 개발자가 라이브러리를 사용하는 방법에 대한 개념적 설명이며 모든 모듈이 자동으로 연결되거나 VectorForge가 하나의 고정 파이프라인을 실행한다는 의미는 아닙니다.
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## VectorForge의 구성 방식
 

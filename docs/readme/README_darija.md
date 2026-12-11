@@ -436,7 +436,7 @@ VectorForge kat3ti collection dyal independent mathematical modules li t9der tes
 
 Diagram li ta7t kay3ti high-level overview dyal had workflow. Hada ghir conceptual explanation kifach developer y9der ysta3mel library; ma kay3nich belli kol modules mconnectyin automatiquement ola VectorForge katkhddem b wa7d fixed pipeline.
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## Kifach VectorForge mratba m3a ba3diyatha
 

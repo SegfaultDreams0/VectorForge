@@ -436,7 +436,7 @@ VectorForge は Roblox 体験内で使用できる独立した数学モジュー
 
 以下の図は、このワークフローの概要を示しています。これは開発者によるライブラリの利用方法を概念的に説明したものであり、すべてのモジュールが自動的に接続されることや、VectorForge が単一の固定パイプラインを実行することを示すものではありません。
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## VectorForge の構成
 

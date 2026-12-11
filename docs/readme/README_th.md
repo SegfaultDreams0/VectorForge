@@ -436,7 +436,7 @@ VectorForge มีชุดโมดูลคณิตศาสตร์อิ�
 
 แผนภาพด้านล่างแสดงภาพรวมของเวิร์กโฟลว์นี้ เป็นคำอธิบายเชิงแนวคิดเกี่ยวกับวิธีที่นักพัฒนาใช้ไลบรารี ไม่ได้หมายความว่าโมดูลทั้งหมดเชื่อมต่ออัตโนมัติหรือ VectorForge ทำงานเป็น pipeline แบบตายตัวเพียงชุดเดียว
 
-![How VectorForge works — computation flow and module overview](../../docs/assets/how-vectorforge-works.png)
+![How VectorForge works — computation flow and module overview](../../docs/assets/How-VectorForge-Fits-Together.png)
 
 ## การจัดองค์ประกอบของ VectorForge
 
